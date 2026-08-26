@@ -6,7 +6,7 @@ scope, un cœur, une garde) et le vocabulaire métier (ce qu'est une section, un
 Ce n'est pas un ornement. Un mot qui désigne deux choses coûte un aller-retour à chaque fois qu'on
 l'emploie, et finit par produire une décision fausse. La partie « mots surchargés » ci-dessous existe
 parce que chacun de ces mots a déjà coûté une discussion.
-→ [ADR-0060](./adr/ADR-0060-natures-de-la-documentation.md).
+→ [ADR-0060](./decisions/ADR-0060-natures-de-la-documentation.md).
 
 ## Grammaire du dépôt
 
@@ -19,6 +19,8 @@ parce que chacun de ces mots a déjà coûté une discussion.
 | **Paquet publié** | ce qui sort sur npm, toujours sous `@axiome-apps/*` — le **scope dit qui publie**, le **préfixe du nom dit l'appartenance** : `atelier-` pour le partagé, le produit pour ce qui lui appartient (ADR-0063). Seuls les initializers restent nus, contrainte de `npm create` |
 | **Atelier** | le niveau entre l'organisation et les produits : le lieu où l'on fabrique les outils du web. Ni une marque, ni un produit — il nomme une relation, et il préfixe les paquets partagés publiés |
 | **Garde** | un script qui **refuse** une dérive au lieu de la documenter. Une garde découvre, elle n'énumère jamais |
+| **ADR** | le préfixe de numérotation du journal des décisions, dans `decisions/`. Le sigle est **historique** : la portée du corpus dépasse l'architecture — 30 des 67 premières décisions relèvent du produit, de l'exploitation, d'une convention, de la méthode ou du vocabulaire. C'est le champ `Type` qui le dit. Renommer exigerait de réécrire 1 780 occurrences dans 327 fichiers — dont 138 dans la source de paquets publiés et 136 messages de commit hors d’atteinte : le sigle est un identifiant stable, comme « RFC » (ADR-0068) |
+| **Type** (d'une décision) | quelle **nature** porte l'état courant de cette décision — `Architecture`, `Produit`, `Exploitation`, `Convention`, `Méthode`, `Vocabulaire`. À ne pas confondre avec la **portée**, qui dit où vit le *code* concerné : une destination documentaire d'un côté, une localisation de l'autre |
 | **Surface** | ce qui est exposé et versionné vers l'extérieur — une image, un paquet npm, un contrat |
 | **Recomposition** | la manière dont un produit obtient une capacité : en prenant le paquet, jamais en traversant l'autre produit |
 
@@ -39,11 +41,11 @@ Ces mots ne s'emploient **jamais seuls** dans ce dépôt — chacun désigne au 
 Le nom nu reste à ce que le mot désigne encore ; la partie extraite se qualifie d'un préfixe, **au
 pluriel**, repris du concept scindé — `pages` et `pages-registry`. Le préfixe naît d'une scission,
 jamais d'une taxonomie : on ne préfixe que ce dont le nom, seul, ne dit rien.
-→ [ADR-0059](./adr/ADR-0059-nom-nu-et-prefixe-de-scission.md).
+→ [ADR-0059](./decisions/ADR-0059-nom-nu-et-prefixe-de-scission.md).
 
 ## Vocabulaire du contenu
 
-> **Ratifié** par [ADR-0043](./adr/ADR-0043-lexique-contenu.md), qui ajoute `definition` (une
+> **Ratifié** par [ADR-0043](./decisions/ADR-0043-lexique-contenu.md), qui ajoute `definition` (une
 > entrée du registre) et `content` (la famille), et tranche que `menu` relève de la navigation, pas
 > du contenu.
 
@@ -97,4 +99,4 @@ Une **instance** n'a pas besoin de mot dédié : c'est un `Hero`, c'est un `Arti
 
 - Le nom de l'écran d'administration qui sépare la définition des entités de leur contenu (Directus
   distingue *Data Model* et *Content*). Non tranché — cf.
-  [ADR-0028](./adr/ADR-0028-activation-entites.md).
+  [ADR-0028](./decisions/ADR-0028-activation-entites.md).

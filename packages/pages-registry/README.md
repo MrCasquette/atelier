@@ -10,7 +10,7 @@ Il ne stocke rien, et surtout : il ne **peut** rien stocker.
 
 **`@repo/db` n'est pas dans son `package.json`** — l'import ne résout donc pas. Ce n'est pas une
 consigne qu'on pourrait contourner par distraction, c'est une impossibilité
-([ADR-0059](../../docs-internal/adr/ADR-0059-nom-nu-et-prefixe-de-scission.md)).
+([ADR-0059](../../docs-internal/decisions/ADR-0059-nom-nu-et-prefixe-de-scission.md)).
 
 Le motif est celui d'un CMS config-as-code : **la source d'autorité, ce sont les fichiers du dev ; la
 base n'en est que le miroir.** Un registre se valide donc avant d'être stocké — au build, sur un
@@ -35,17 +35,17 @@ stockage ayant ces colonnes leur convient.
 ## Ce que le paquet ne fait pas
 
 - **Aucun accès base**, cf. ci-dessus. `bun test src` tourne sans `DATABASE_URL`.
-- **Aucune route**, conformément à [ADR-0044](../../docs-internal/adr/ADR-0044-surface-http-paquets-partages.md).
+- **Aucune route**, conformément à [ADR-0044](../../docs-internal/decisions/ADR-0044-surface-http-paquets-partages.md).
 - **Aucune connaissance des entités d'un produit.** `unknownRefTargets` reçoit `knownTargets` en
   argument et se contente de comparer des noms
-  ([ADR-0032](../../docs-internal/adr/ADR-0032-cibles-referencables.md)).
+  ([ADR-0032](../../docs-internal/decisions/ADR-0032-cibles-referencables.md)).
 
 ## Deux points à connaître avant de modifier
 
 **`rowsToRegistry` lève, et c'est voulu.** Un registre stocké invalide est une **corruption**, pas
 une faute métier : il n'y a personne à qui rendre un verdict actionnable. Les fautes métier, elles,
 sont des valeurs de retour — `registryIssues` rend une liste, `checkSection` une union discriminée
-([ADR-0050](../../docs-internal/adr/ADR-0050-exception-jamais-reponse-http.md)).
+([ADR-0050](../../docs-internal/decisions/ADR-0050-exception-jamais-reponse-http.md)).
 
 **`registryIssues` ne compile rien pour diagnostiquer.** Détecter en tentant de compiler faisait
 dépendre le diagnostic de ce qui se trouvait lever en premier, et coûtait une compilation jetée à
@@ -72,4 +72,4 @@ champ déclaré en validateur exécutable, c'est-à-dire le cœur du paquet — 
 
 `definition`, `section`, `component`, `registry` : voir le
 [glossaire](../../docs-internal/glossaire.md), ratifié par
-[ADR-0043](../../docs-internal/adr/ADR-0043-lexique-contenu.md).
+[ADR-0043](../../docs-internal/decisions/ADR-0043-lexique-contenu.md).

@@ -25,5 +25,5 @@ trajectoire à lui, elle rejoindra `docs-internal/roadmap/`, comme les deux prod
 ## Ce qui n'est pas ici
 
 Les tâches de V1 vivent dans les [backlogs](./BACKLOG.md). Les décisions vivent dans les
-[ADR](docs-internal/adr/README.md), et l'état courant du système dans
+[ADR](docs-internal/decisions/README.md), et l'état courant du système dans
 [`docs-internal/architecture/`](docs-internal/architecture/) (ADR-0060).

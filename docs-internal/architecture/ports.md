@@ -1,6 +1,6 @@
 # Ports
 
-Référence d'application de [ADR-0054](../adr/ADR-0054-ports-rang-de-pile.md), qui porte la décision
+Référence d'application de [ADR-0054](../decisions/ADR-0054-ports-rang-de-pile.md), qui porte la décision
 et ses raisons.
 
 ## La grille
@@ -33,7 +33,7 @@ exception.** Le produit ne possède que le port INTERNE ; le mapping vers l'hôt
 l'instance. Le port interne de Postgres est `5432` — celui de Postgres, pas le nôtre —, il n'y a donc
 aucun produit à y encoder. `5433` ne veut rien dire d'autre que « pas 5432 ». Inventer un
 `5100 / 5200` casserait les défauts de `psql`, de Drizzle Studio et de tout client SQL pour porter
-une information qui n'appartient à personne ([ADR-0066](../adr/ADR-0066-ce-qui-execute-nomme-son-produit.md)).
+une information qui n'appartient à personne ([ADR-0066](../decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md)).
 
 Deux ports vivent hors grille, délibérément : `8109` pour `serve-contract` lancé à la main — il ne
 doit viser aucun rang, sinon il meurt en silence sur un rang occupé et le contrat se régénère depuis

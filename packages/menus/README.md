@@ -8,9 +8,9 @@ Des liens ordonnés vers ce que le registre de références déclare. Un menu n'
 
 **Aucune route, aucun plugin Elysia** — le contrat de lecture front appartient au produit, parce
 qu'il décrit ce qu'une route rend
-([ADR-0044](../../docs-internal/adr/ADR-0044-surface-http-paquets-partages.md)). Les définitions de
+([ADR-0044](../../docs-internal/decisions/ADR-0044-surface-http-paquets-partages.md)). Les définitions de
 tables sont livrées comme définitions
-([ADR-0025](../../docs-internal/adr/ADR-0025-deux-produits-un-repo.md)).
+([ADR-0025](../../docs-internal/decisions/ADR-0025-deux-produits-un-repo.md)).
 
 **Aucune entité n'est nommée ici.** Le registre de références est passé en argument, jamais lu depuis
 un module : c'est ce qui permet à `service.ts` de servir deux produits qui n'ont pas les mêmes
@@ -21,7 +21,7 @@ cibles.
 Tant que la cible d'un lien énumérait `product`, `collection`, `category`, la colonne `items` faisait
 entrer le vocabulaire du commerce dans tout socle qui l'aurait accueillie. La cible est désormais un
 **nom**, et le registre dit lesquels existent
-([ADR-0032](../../docs-internal/adr/ADR-0032-cibles-referencables.md)).
+([ADR-0032](../../docs-internal/decisions/ADR-0032-cibles-referencables.md)).
 
 Conséquence directe : le schéma ne peut plus énumérer les cibles, donc **l'existence se vérifie à
 l'écriture** (`unknownTargets`). Sans cette garde, ouvrir `target` en `string` échangerait un couplage

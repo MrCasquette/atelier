@@ -1,7 +1,7 @@
 # `@echoppe/core` — le cœur du produit Échoppe
 
 Le core **appartient au produit et possède la base**
-([ADR-0025](../../docs-internal/adr/ADR-0025-deux-produits-un-repo.md)) : la connexion, le barrel de
+([ADR-0025](../../docs-internal/decisions/ADR-0025-deux-produits-un-repo.md)) : la connexion, le barrel de
 schémas, `drizzle.config.ts`, le dossier de migrations. Un produit = un core = une base.
 
 Ce n'est **pas** le cœur du monorepo. Les paquets partagés le sont ; celui-ci est le cœur d'un des

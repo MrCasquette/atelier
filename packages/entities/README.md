@@ -1,14 +1,14 @@
 # `@repo/entities` — une entité déclarée, sa table dérivée, son journal
 
 Une entité est de la **donnée** : un `Article` garde tout son sens sans le CMS, donc il va en vraies
-colonnes ([ADR-0026](../../docs-internal/adr/ADR-0026-sections-entites.md),
-[ADR-0027](../../docs-internal/adr/ADR-0027-entites-tables-reelles.md)). Ce paquet contient la
+colonnes ([ADR-0026](../../docs-internal/decisions/ADR-0026-sections-entites.md),
+[ADR-0027](../../docs-internal/decisions/ADR-0027-entites-tables-reelles.md)). Ce paquet contient la
 mécanique qui l'y met : traduction déclaration → DDL, comparaison au schéma réel, application.
 
 ## Frontière
 
 **Aucune route** — les codes HTTP sont du produit
-([ADR-0044](../../docs-internal/adr/ADR-0044-surface-http-paquets-partages.md)). La grammaire des
+([ADR-0044](../../docs-internal/decisions/ADR-0044-surface-http-paquets-partages.md)). La grammaire des
 **champs** vient de `@repo/fields` plutôt que d'être réécrite ici : une entité et une section les
 décrivent de la même façon.
 
@@ -16,7 +16,7 @@ décrivent de la même façon.
 
 **Les tables d'entités ne sont dans aucune migration.** La définition du *journal* l'est, comme toute
 définition de table ; les tables dérivées, non — elles sont créées à la poussée. C'est le prix de la
-condition sine qua non d'[ADR-0028](../../docs-internal/adr/ADR-0028-activation-entites.md), et il se
+condition sine qua non d'[ADR-0028](../../docs-internal/decisions/ADR-0028-activation-entites.md), et il se
 paie sur le drift guard.
 
 Le journal (`entity_definition`) est l'équivalent de `__drizzle_migrations` pour les entités : sans
@@ -45,9 +45,9 @@ priorité — et le chemin **destructeur** (`alter`, `drop`) autant que celui qu
 
 ## À lire aussi
 
-[ADR-0039](../../docs-internal/adr/ADR-0039-entites-singleton.md) (cardinalité),
-[ADR-0045](../../docs-internal/adr/ADR-0045-cles-etrangeres-entites.md) (clés étrangères),
-[ADR-0046](../../docs-internal/adr/ADR-0046-entites-referencables.md) (une entité déclare son lien),
+[ADR-0039](../../docs-internal/decisions/ADR-0039-entites-singleton.md) (cardinalité),
+[ADR-0045](../../docs-internal/decisions/ADR-0045-cles-etrangeres-entites.md) (clés étrangères),
+[ADR-0046](../../docs-internal/decisions/ADR-0046-entites-referencables.md) (une entité déclare son lien),
 et [entites.md](../../docs-internal/architecture/entites.md) pour le détail.
 
 ## Dépendances

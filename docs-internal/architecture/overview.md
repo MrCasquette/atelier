@@ -2,7 +2,7 @@
 
 **Ce document décrit l'état courant du dépôt.** Il ne justifie rien : chaque affirmation renvoie à
 l'ADR qui l'a tranchée. Il se remplace quand la structure change, il ne s'amende pas
-([ADR-0060](../adr/ADR-0060-natures-de-la-documentation.md)).
+([ADR-0060](../decisions/ADR-0060-natures-de-la-documentation.md)).
 
 Le détail des routes n'est pas ici : la SSOT est l'**OpenAPI**, servie sur `/-/docs` de l'API et
 dérivée en référence SDK dans `docs/sdk/`. Une liste tenue à la main dériverait.
@@ -19,7 +19,7 @@ dérivée en référence SDK dans `docs/sdk/`. Une liste tenue à la main dériv
 Ils sont frères en dépendance et en priorité, **inégaux en recomposition** : Échoppe recompose les
 mêmes paquets de contenu que Prisme, plus ceux du commerce. Échoppe n'empaquette pas Prisme pour
 autant — aucun des deux n'est traversé par l'autre.
-→ [ADR-0058](../adr/ADR-0058-fraternite-des-produits.md), [ADR-0025](../adr/ADR-0025-deux-produits-un-repo.md).
+→ [ADR-0058](../decisions/ADR-0058-fraternite-des-produits.md), [ADR-0025](../decisions/ADR-0025-deux-produits-un-repo.md).
 
 **Conséquence de placement** : une capacité qui ne parle que de contenu appartient aux paquets
 partagés ; une capacité qui parle de commerce appartient à `echoppe-core`. Le critère est le
@@ -38,7 +38,7 @@ vocabulaire du code, jamais son lieu de naissance — le dépôt a été écrit 
 
 Le dashboard n'a pas d'image propre : une seule image runtime par produit, les surfaces
 d'exploitation sous l'espace réservé `/-/`.
-→ [ADR-0052](../adr/ADR-0052-surfaces-exploitation-image-unique.md).
+→ [ADR-0052](../decisions/ADR-0052-surfaces-exploitation-image-unique.md).
 
 ## Les paquets, en trois familles
 
@@ -48,7 +48,7 @@ d'exploitation sous l'espace réservé `/-/`.
 **Les cœurs produit** — `echoppe-core` et `prisme-core`. Un cœur possède son manifeste de schémas,
 sa `drizzle.config.ts` et ses migrations. **Un produit = un cœur = une base.** Un paquet partagé ne
 porte jamais de migrations : le cœur les emprunte.
-→ [ADR-0025](../adr/ADR-0025-deux-produits-un-repo.md), [ADR-0033](../adr/ADR-0033-organisation-monorepo.md).
+→ [ADR-0025](../decisions/ADR-0025-deux-produits-un-repo.md), [ADR-0033](../decisions/ADR-0033-organisation-monorepo.md).
 
 Ce que la naissance de `prisme-core` a montré : **un cœur peut ne posséder aucune table.** Les
 dix-sept que Prisme migre appartiennent toutes aux paquets partagés — sa liste est celle d'Échoppe
@@ -106,22 +106,22 @@ fichier qui prouve qu'un workspace sait faire quelque chose) ou par déclaration
   publique.
 
 La SSOT du contrat, ce sont les schémas **TypeBox** ; les projections publiques filtrent ce qui a le
-droit de sortir. → [ADR-0007](../adr/ADR-0007-contrat-sdk.md),
-[ADR-0015](../adr/ADR-0015-validation-typebox.md), [ADR-0006](../adr/ADR-0006-visibilite-catalogue.md).
+droit de sortir. → [ADR-0007](../decisions/ADR-0007-contrat-sdk.md),
+[ADR-0015](../decisions/ADR-0015-validation-typebox.md), [ADR-0006](../decisions/ADR-0006-visibilite-catalogue.md).
 
 ## Runtime et distribution
 
 - Runtime **Bun**, jamais Node ni npm. Un `.env` n'est pas hérité : Bun ne lit que le cwd,
   donc tout script de sous-paquet énumère ses fichiers : `--env-file=../../.env.<produit>
   --env-file=../../.env.<produit>.local` (ADR-0065).
-  → [ADR-0003](../adr/ADR-0003-runtime-pm.md).
+  → [ADR-0003](../decisions/ADR-0003-runtime-pm.md).
 - L'API **migre au boot** en production (`RUN_MIGRATIONS`) ; le développement pousse le schéma.
-  → [ADR-0004](../adr/ADR-0004-migrations-release.md).
+  → [ADR-0004](../decisions/ADR-0004-migrations-release.md).
 - Deux canaux : images Docker pour le runtime, npm pour le SDK et les CLI. La boutique réelle vit
   **hors** du dépôt — elle en est le consommateur, pas un morceau.
-  → [ADR-0002](../adr/ADR-0002-distribution.md), détail dans [distribution.md](./distribution.md).
+  → [ADR-0002](../decisions/ADR-0002-distribution.md), détail dans [distribution.md](./distribution.md).
 - Un port publié appartient à l'**instance**, pas au produit. → [ports.md](./ports.md),
-  [ADR-0054](../adr/ADR-0054-ports-rang-de-pile.md).
+  [ADR-0054](../decisions/ADR-0054-ports-rang-de-pile.md).
 
 ## Où continuer
 
@@ -133,4 +133,4 @@ droit de sortir. → [ADR-0007](../adr/ADR-0007-contrat-sdk.md),
 | Comment les variables sont interpolées | [interpolation.md](./interpolation.md) |
 | Comment on écrit du code ici | [conventions.md](../conventions.md) |
 | Ce que les mots veulent dire | [glossaire.md](../glossaire.md) |
-| Pourquoi tout ceci | [les ADR](../adr/README.md) |
+| Pourquoi tout ceci | [les ADR](../decisions/README.md) |

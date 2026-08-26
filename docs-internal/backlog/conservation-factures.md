@@ -15,7 +15,7 @@ deux, et rien ne signale l'écart.
 
 ## Ce qui n'est pas la question
 
-Où le fichier vit. [ADR-0056](../adr/ADR-0056-racine-de-donnees.md) a monté les données sous `/data`,
+Où le fichier vit. [ADR-0056](../decisions/ADR-0056-racine-de-donnees.md) a monté les données sous `/data`,
 ce qui les sort du répertoire que l'image possède — mais un volume ne garantit pas une durée de
 conservation, il garantit une persistance.
 
@@ -31,4 +31,4 @@ Pistes à instruire avant de choisir, sans ordre de préférence :
 - la régénération à la demande depuis la commande, qui déplace la garantie sur la donnée plutôt que
   sur le fichier.
 
-À trancher en ADR. Voir aussi [ADR-0017](../adr/ADR-0017-documents-typst.md) pour la génération.
+À trancher en ADR. Voir aussi [ADR-0017](../decisions/ADR-0017-documents-typst.md) pour la génération.

@@ -15,7 +15,7 @@ le barrel de réexport du cœur — 54 symboles retournés à leur paquet, `bun 
 refuse leur retour — et le singleton de `@repo/communication`, devenu un acteur composé au
 démarrage.
 
-Le troisième est **fait** : [ADR-0059](../adr/ADR-0059-nom-nu-et-prefixe-de-scission.md) a scindé
+Le troisième est **fait** : [ADR-0059](../decisions/ADR-0059-nom-nu-et-prefixe-de-scission.md) a scindé
 `@repo/pages` en `@repo/pages-registry` — vocabulaire et logique, **sans `@repo/db` dans son
 manifeste**, donc l'import ne résout même pas — et `@repo/pages`, qui garde les tables, le cache,
 `syncRegistry`, `page-service` et `reference`. `compileSections` et `definitionToSchema`, que rien ne
@@ -29,7 +29,7 @@ Les quatre étant faits, la tête de file est le [vertical slice Prisme](./prism
 2026-08-24** : son squelette boote, et `product-isolation` garde depuis une vraie frontière au lieu
 de sortir en succès silencieux. Il débloque à lui seul les décisions suspendues à un second
 consommateur — dont la garde des credentials
-([ADR-0051](../adr/ADR-0051-garde-credentials.md)), qui conditionne explicitement son choix à deux
+([ADR-0051](../decisions/ADR-0051-garde-credentials.md)), qui conditionne explicitement son choix à deux
 usages réels.
 
 Le durcissement de la § Sécurité n'attend rien et peut avancer en parallèle : il ne change aucune
@@ -81,15 +81,15 @@ faute de quoi le développeur code à l'aveugle. Ce qui **vérifie** ne nomme au
 **exécute** nomme le sien.
 
 **Profil `release` retiré le 2026-08-25.** Il annonçait, dans `compose.yaml` comme dans
-[ADR-0004](../adr/ADR-0004-migrations-release.md) §2, prouver qu'une image publiée « boote en base
+[ADR-0004](../decisions/ADR-0004-migrations-release.md) §2, prouver qu'une image publiée « boote en base
 vierge ». Vérifié : son service pointait le postgres **du poste**, la base `echoppe` et son volume —
 donc une base déjà migrée par les `db:push` locaux, sans qu'aucun runbook ne demande de la vider. La
 preuve est faite, et plus complètement, par `apps/echoppe-api/scripts/test-image.ts` (Postgres
 éphémère, T2 base vierge, T3 montée depuis `:latest`, T4 parité du contrat, T5 idempotence), qui
 tourne en CI comme gate de publication. C'est l'achèvement d'un déplacement commencé par
-[ADR-0054](../adr/ADR-0054-ports-rang-de-pile.md), non son inversion.
+[ADR-0054](../decisions/ADR-0054-ports-rang-de-pile.md), non son inversion.
 
-Acté par [ADR-0066](../adr/ADR-0066-ce-qui-execute-nomme-son-produit.md), qui porte l'ensemble du
+Acté par [ADR-0066](../decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md), qui porte l'ensemble du
 chantier. ADR-0004 §2 a reçu son pointeur daté.
 
 **Bascule des volumes : on repart à vide, décidé le 2026-08-25.** Une pile par produit veut un nom de
@@ -98,11 +98,21 @@ projet Compose par produit, et le projet actuel (`atelier`, dérivé du nom du d
 base de **développement**, que `db:push` + `db:seed` reconstruisent en quelques secondes. Payer une
 migration pour elle installerait l'idée inverse, qu'elle compte. `dpc_*` n'est jamais touché.
 
+- [ ] 🟢 **Trancher l'ordre des mappages d'infrastructure entre produits.** Aujourd'hui Échoppe a le
+  rang bas — `5432:5432`, `6379:6379` — et Prisme le suivant, `5433:5432`. C'est l'ordre d'écriture
+  du dépôt, pas une décision : l'ordre **logique** est l'inverse, le CMS avant le e-commerce
+  ([ADR-0058](../decisions/ADR-0058-fraternite-des-produits.md)).
+
+  **Sans enjeu technique** : seul le port publié sur l'hôte peut entrer en collision, le port
+  interne du conteneur ne bouge jamais ([ports](../architecture/ports.md)). C'est une question de
+  cohérence de lecture, à trancher vite et à ne pas laisser traîner — chaque service d'infra ajouté
+  d'ici là fige un peu plus l'ordre actuel.
+
 - [ ] 🟠 **Aucun parcours de migration de données pour un exploitant.** Corollaire relevé en actant
   la bascule ci-dessus : le jour où une version renomme un volume, un projet Compose ou une base, une
   boutique installée n'a **aucune procédure** à suivre — le dépôt sait seulement dire « ne jamais
   renommer ». C'est le lot de tout produit qui dure, et ça ne se règle pas au moment où ça arrive.
-  À instruire avant la `1.0`, avec la sauvegarde ([runbook](../runbook/sauvegarde.md)).
+  À instruire avant la `1.0`, avec la sauvegarde ([runbook](../operations/sauvegarde.md)).
 
 ### L'ordre d'exécution
 
@@ -131,8 +141,8 @@ pas de second artefact dont extraire ce qui serait commun.
 
 ## Distribution npm
 
-Tranché par [ADR-0062](../adr/ADR-0062-scope-et-critere-de-publication.md), complété par
-[ADR-0063](../adr/ADR-0063-appartenance-des-paquets.md) — le scope dit qui publie, le nom dit à quoi
+Tranché par [ADR-0062](../decisions/ADR-0062-scope-et-critere-de-publication.md), complété par
+[ADR-0063](../decisions/ADR-0063-appartenance-des-paquets.md) — le scope dit qui publie, le nom dit à quoi
 le paquet appartient. Les renommages sont appliqués et servis par npm, et les anciens noms sont
 dépréciés — onze versions, tout l'historique, pas seulement la dernière. On n'a rien dépublié : une
 suppression casse qui a épinglé et n'apprend rien à qui tombe sur le 404, quand une dépréciation
@@ -152,8 +162,8 @@ libre-service passé 72 heures.
 
 ## Contenu config-as-code
 
-La prose est **branchée** ([ADR-0061](../adr/ADR-0061-prose-directives-declarees.md),
-[ADR-0064](../adr/ADR-0064-frontiere-de-validation-de-la-prose.md)) : moteur publié, administration
+La prose est **branchée** ([ADR-0061](../decisions/ADR-0061-prose-directives-declarees.md),
+[ADR-0064](../decisions/ADR-0064-frontiere-de-validation-de-la-prose.md)) : moteur publié, administration
 qui l'édite, verbe d'authoring livré. Ce qui suit n'est pas un reste du chantier : ce sont les deux
 gardes qu'aucun des deux ADR n'a posées, et des sujets voisins.
 
@@ -227,8 +237,8 @@ c'est la ligne qui suit, et c'est un autre sujet.
   avant deux usages réels. Séparer les packages d'identité humaine, d'authentification et
   d'autorisation/RBAC ; renommer ou déplacer l'actuel `@repo/identity`, qui porte en réalité
   l'identité du site et de son entité légale. Consigner la décision finale en amendant
-  l'[ADR-0051](../adr/ADR-0051-garde-credentials.md) et, si nécessaire,
-  l'[ADR-0008](../adr/ADR-0008-auth-sessions.md).
+  l'[ADR-0051](../decisions/ADR-0051-garde-credentials.md) et, si nécessaire,
+  l'[ADR-0008](../decisions/ADR-0008-auth-sessions.md).
 
 Relevés par l'[audit de couverture documentaire](../audits/audit-couverture-documentaire.md)
 (lot 2, 2026-08-16). Aucun n'est exploité aujourd'hui ; tous reposent sur une propriété
@@ -271,7 +281,7 @@ circonstancielle plutôt que sur une garde.
 ## Documentation et gouvernance
 
 - [ ] 🟠 **Écrire la garde de dérive documentaire**, et elle seule. Son périmètre est **clos** par
-  [ADR-0060 § 4](../adr/ADR-0060-natures-de-la-documentation.md) : une affirmation n'est gardée que
+  [ADR-0060 § 4](../decisions/ADR-0060-natures-de-la-documentation.md) : une affirmation n'est gardée que
   si elle est **dérivable** (sa négation se détecte sans jugement) **et volatile**. Cinq vérifications,
   pas une de plus — tout lien pointe vers un fichier existant ; tout chemin cité dans `architecture/`
   existe ; la liste des paquets d'`overview.md` correspond aux paquets découverts ; toute commande
@@ -310,10 +320,10 @@ circonstancielle plutôt que sur une garde.
   réécrire le statut historique de décision.
 - [ ] 🟡 **Resserrer le maillage documentaire** : liens depuis le code et liens vers les ADR
   successeurs. Les liens morts, eux, sont à zéro depuis la redistribution
-  ([ADR-0060](../adr/ADR-0060-natures-de-la-documentation.md)) — reste à les empêcher de revenir,
+  ([ADR-0060](../decisions/ADR-0060-natures-de-la-documentation.md)) — reste à les empêcher de revenir,
   cf. la garde ci-dessous.
 - [ ] 🟡 Corriger les chemins, versions et exemples devenus obsolètes dans les README actifs.
-- [ ] 🟡 **Passe de nettoyage des commentaires narratifs**, selon le critère d'[ADR-0053](../adr/ADR-0053-commentaire-passe-agissant.md) :
+- [ ] 🟡 **Passe de nettoyage des commentaires narratifs**, selon le critère d'[ADR-0053](../decisions/ADR-0053-commentaire-passe-agissant.md) :
   *si je supprime cette phrase, quelqu'un peut-il refaire l'erreur ?* Un balayage donne une
   trentaine d'occurrences dont la majorité sont des **faux positifs** — « avant le `listen` »,
   « avant l'`ALTER` » sont des antériorités logiques, pas des souvenirs. Restent une dizaine de vrais
@@ -334,7 +344,7 @@ circonstancielle plutôt que sur une garde.
   pour les sérialiser. Latent et non urgent — personne ne déploie en multi-répliques — mais à
   trancher avant que ce soit le cas, par amendement d'ADR-0004.
 - [ ] 🟢 **Garde de découverte des variables d'environnement.** ADR-0055 fait de
-  `docs/guide/configuration.md` la référence des variables, et [ADR-0065](../adr/ADR-0065-configuration-par-nature.md)
+  `docs/guide/configuration.md` la référence des variables, et [ADR-0065](../decisions/ADR-0065-configuration-par-nature.md)
   a remplacé le `.env.example` du contributeur par un fichier versionné par produit — la référence
   peut donc toujours diverger du code sans que rien ne le signale. Une garde scannerait les `process.env.*` d'`apps` et `packages` et échouerait sur toute
   variable que ni le fichier ni la doc ne mentionnent, comme `drift-guard` / `product-isolation` /

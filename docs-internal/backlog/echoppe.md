@@ -13,7 +13,7 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
   les exclut. Restent leur exposition sur les listes scopées, puis les facettes par option →
   [détail](../backlog/facettes-catalogue.md).
 - [ ] 🟡 **Signal low-stock public** : exposer `isLowStock`, jamais le seuil →
-  [détail](../backlog/signal-low-stock.md), [ADR-0006](../adr/ADR-0006-visibilite-catalogue.md).
+  [détail](../backlog/signal-low-stock.md), [ADR-0006](../decisions/ADR-0006-visibilite-catalogue.md).
 
 ### Compte et checkout
 
@@ -44,7 +44,7 @@ Détail : [audit sécurité](../audits/security-audit.md).
 
 ### Stock et paiement
 
-Détail : [ADR-0005](../adr/ADR-0005-panier-stock.md).
+Détail : [ADR-0005](../decisions/ADR-0005-panier-stock.md).
 
 - [ ] 🔴 **Prérequis production** : tester capture manuelle, échecs et idempotence avec Stripe en
   mode test. Vérifier qu'une autorisation ne reste jamais indéfiniment non capturée.
@@ -61,8 +61,8 @@ Détail : [ADR-0005](../adr/ADR-0005-panier-stock.md).
   cleanup et `app.stop()` : ni le client Postgres, ni Redis. Il reste à leur donner leur fermeture.
 - [ ] 🟡 Refactors ciblés : génération de facture et réordonnancement des variantes.
 - [ ] 🔴 **Requalifier ~34 statuts HTTP — dernière rupture connue du contrat HTTP, donc frontière
-  de `1.0.0` ([ADR-0023](../adr/ADR-0023-versioning-tags.md), amendement).** Chantier SÉPARÉ, qui n'a jamais fait partie
-  d'[ADR-0050](../adr/ADR-0050-exception-jamais-reponse-http.md) — celle-ci a fixé la forme des
+  de `1.0.0` ([ADR-0023](../decisions/ADR-0023-versioning-tags.md), amendement).** Chantier SÉPARÉ, qui n'a jamais fait partie
+  d'[ADR-0050](../decisions/ADR-0050-exception-jamais-reponse-http.md) — celle-ci a fixé la forme des
   CORPS, celui-ci change le comportement observable des clients, donc jamais mêlé au précédent.
   Recensé lors du classement des 400, **remesuré le 2026-08-22** : `configuration_missing` → 503
   (13 réponses — 10 sites directs et 3 usages de la constante hissée `ENCRYPTION_MISSING`, que tout
@@ -87,4 +87,4 @@ Détail : [ADR-0005](../adr/ADR-0005-panier-stock.md).
 ## Publication
 
 Avant tout bump : migration committée, SDK régénéré, smoke fresh/upgrade vert et versions alignées.
-Voir [pipeline de publication](../runbook/pipeline-release.md).
+Voir [publication](../operations/release.md).

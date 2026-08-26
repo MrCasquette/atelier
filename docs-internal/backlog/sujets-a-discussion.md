@@ -27,7 +27,7 @@ enregistre depuis Échoppe, et un test verrouille que le socle ne les connaît p
 ### Ce qui protège un paquet partagé n'est pas une garde
 
 *Ouvert : 2026-08-25, en instruisant la séparation des deux produits
-([ADR-0066](../adr/ADR-0066-ce-qui-execute-nomme-son-produit.md)).*
+([ADR-0066](../decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md)).*
 
 Les sept gardes répondent toutes à « qui touche quoi » — un import croisé, une migration manquante,
 un manifeste incomplet. **Aucune ne répond à « ce que fait ce code »**, et c'est leur définition, pas
@@ -90,7 +90,7 @@ topologie d'une pile — il ne se règle pas dans un backlog.
 ### La visibilité du dépôt bloque trois choses à la fois
 
 *Ouvert : 2026-08-24, en héritage du sujet du nom — tranché par
-[ADR-0063](../adr/ADR-0063-appartenance-des-paquets.md) le même jour.*
+[ADR-0063](../decisions/ADR-0063-appartenance-des-paquets.md) le même jour.*
 
 Le dépôt est privé, et trois chantiers butent dessus sans qu'aucun ne le possède :
 
@@ -148,7 +148,7 @@ compte owner devient une cible dont la compromission n'a aucun garde-fou en prof
 
 À trancher : MFA sur les comptes owner et admin, rotation, ou rien tant qu'Échoppe n'est pas
 hébergé. Le sujet touche la garde des credentials
-([ADR-0051](../adr/ADR-0051-garde-credentials.md)) et attend le même second usage réel.
+([ADR-0051](../decisions/ADR-0051-garde-credentials.md)) et attend le même second usage réel.
 
 ### Le CSRF ne tient qu'à `sameSite=strict`
 
@@ -186,9 +186,9 @@ vingt-six** — `PRODUCT`, `CATEGORY`, `COLLECTION`, `VARIANT`, `ORDER`, `CART`,
 `INVOICE`, `STOCK`, `SHIPPING_*`, `PAYMENT_*` — dans ce qui devrait être un vocabulaire d'autorisation
 agnostique. La proportion a baissé, la nature du problème non.
 
-Le sujet est **coincé derrière l'auth** : [ADR-0008](../adr/ADR-0008-auth-sessions.md) et
-[ADR-0013](../adr/ADR-0013-modele-rbac.md) portent tous deux la mention « à relire pour Prisme », et
-la garde des credentials ([ADR-0051](../adr/ADR-0051-garde-credentials.md)) conditionne son choix à
+Le sujet est **coincé derrière l'auth** : [ADR-0008](../decisions/ADR-0008-auth-sessions.md) et
+[ADR-0013](../decisions/ADR-0013-modele-rbac.md) portent tous deux la mention « à relire pour Prisme », et
+la garde des credentials ([ADR-0051](../decisions/ADR-0051-garde-credentials.md)) conditionne son choix à
 deux usages réels. Il ne s'instruit donc pas avant le vertical slice — il s'instruit **pendant**.
 
 ### Le média n'a pas de port de stockage

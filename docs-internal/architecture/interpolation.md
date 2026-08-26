@@ -1,6 +1,6 @@
 # Interpolation de variables
 
-Application d'[ADR-0035](../adr/ADR-0035-interpolation-variables.md), V1 humble.
+Application d'[ADR-0035](../decisions/ADR-0035-interpolation-variables.md), V1 humble.
 
 Une mention légale cite la raison sociale et le SIREN. Sans mécanisme, l'utilisateur les recopie à la
 main et elles se périment en silence.
@@ -51,7 +51,7 @@ inaperçue, `{{ legal.siren }}` affiché tel quel se voit tout de suite. Une var
 renseignée** suit la même règle, pour la même raison.
 
 **Échapper dans le Markdown, pas dans le texte.** Une raison sociale contenant `[` ne doit pas
-fabriquer un lien dans un `richText` ([ADR-0030](../adr/ADR-0030-texte-riche-markdown.md)). Le jeu
+fabriquer un lien dans un `richText` ([ADR-0030](../decisions/ADR-0030-texte-riche-markdown.md)). Le jeu
 échappé est restreint aux caractères spéciaux **où qu'ils soient** — `` \ ` * _ [ ] < > | `` — et
 pas à `.` `-` `#`, qui ne le sont qu'en tête de ligne : les échapper partout rendrait
 `bonjour@atelier\.test`.

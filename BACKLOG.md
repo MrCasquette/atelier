@@ -40,6 +40,6 @@ est une convention : [conventions § Tenue des backlogs](docs-internal/conventio
 
 ## Références transverses
 
-- [Décisions architecturales](docs-internal/adr/README.md)
-- [Pipeline de publication](docs-internal/runbook/pipeline-release.md)
+- [Décisions architecturales](docs-internal/decisions/README.md)
+- [Pipeline de publication](docs-internal/operations/release.md)
 - [Conventions](docs-internal/conventions.md)

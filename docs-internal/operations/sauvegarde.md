@@ -12,7 +12,7 @@ recréent le schéma, jamais les fichiers : sauvegarder l'un sans l'autre casse 
   `gunzip -c … | docker exec -i <db> psql -U echoppe echoppe`.
 - **Uploads** : snapshot du volume monté sur la racine de données. Sauvegarder base **et** uploads
   dans le même geste — sinon les références média pointent dans le vide.
-  → [ADR-0056](../adr/ADR-0056-racine-de-donnees.md).
+  → [ADR-0056](../decisions/ADR-0056-racine-de-donnees.md).
 
 ## L'avertissement qui compte
 

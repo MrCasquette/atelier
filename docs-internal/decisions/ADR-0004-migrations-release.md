@@ -41,4 +41,4 @@ l'image → 500 en base vierge.
 
 ## Détail
 
-→ [release-runbook.md](../runbook/release-runbook.md)
+→ [release.md](../operations/release.md)

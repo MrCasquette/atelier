@@ -11,7 +11,7 @@ Commande, expédition et bienvenue sont inscrits par Échoppe, dans son propre m
 
 Sa seule dépendance à une table métier est `site`, pour le nom et l'URL dans les pieds de page. Elle
 sera remplacée par la surface de variables quand celle-ci existera
-([ADR-0035](../../docs-internal/adr/ADR-0035-interpolation-variables.md)).
+([ADR-0035](../../docs-internal/decisions/ADR-0035-interpolation-variables.md)).
 
 ## L'injection, jusqu'au bout
 

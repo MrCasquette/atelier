@@ -1,7 +1,7 @@
 # Entités — de la déclaration à la table
 
-Référence interne du mécanisme d'[ADR-0027](../adr/ADR-0027-entites-tables-reelles.md) et
-[ADR-0028](../adr/ADR-0028-activation-entites.md). Pour le vocabulaire, voir
+Référence interne du mécanisme d'[ADR-0027](../decisions/ADR-0027-entites-tables-reelles.md) et
+[ADR-0028](../decisions/ADR-0028-activation-entites.md). Pour le vocabulaire, voir
 [lexique-prisme.md](../glossaire.md) ; pour les blocs de page, voir
 [content-module.md](./contenu.md).
 
@@ -149,7 +149,7 @@ jamais à ça.
   (ADR-0045).
 
   Le stockage, lui, **respecte l'ordre déclaré** : `fields` est une **séquence** `[{ name, kind, … }]`
-  et non un dictionnaire ([ADR-0049](../adr/ADR-0049-schema-sequence-de-champs.md)). Un tableau est
+  et non un dictionnaire ([ADR-0049](../decisions/ADR-0049-schema-sequence-de-champs.md)). Un tableau est
   ordonné par construction, donc `jsonb` le préserve — ce qui n'était pas vrai d'un objet, dont il
   trie les clés par longueur puis octet, si bien que le formulaire généré affichait les champs dans
   un ordre que personne n'avait choisi (#46).
@@ -183,7 +183,7 @@ le prix assumé de la condition sine qua non d'ADR-0028, et il se paie ici :
 En développement, `bun run db <produit> push` sur une base qui porte des entités **détruit leurs
 tables**. Utilisez `db <produit> generate` puis `db <produit> migrate`, ou repoussez vos entités
 après coup. C'est pour cette raison que `push` est le seul verbe que `bun run dev <produit>` ne joue
-jamais ([ADR-0066](../adr/ADR-0066-ce-qui-execute-nomme-son-produit.md)) : celui qui édite un schéma
+jamais ([ADR-0066](../decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md)) : celui qui édite un schéma
 l'appelle sciemment.
 
 ## Où vit quoi

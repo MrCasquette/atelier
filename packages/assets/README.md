@@ -7,13 +7,13 @@ pas de route, pas de logique d'upload.
 
 Ce paquet ne possède **aucune migration**. Chaque cœur produit inclut ces tables dans son barrel de
 schémas, et donc dans son propre historique de migrations
-([ADR-0025](../../docs-internal/adr/ADR-0025-deux-produits-un-repo.md)). Le SQL apparaît dans les deux
+([ADR-0025](../../docs-internal/decisions/ADR-0025-deux-produits-un-repo.md)). Le SQL apparaît dans les deux
 historiques : c'est correct, ce sont deux bases indépendantes.
 
 Le stockage physique — arbre de dossiers sur disque local, nommage `UUID.ext` — est décrit par
-[ADR-0018](../../docs-internal/adr/ADR-0018-stockage-media.md). Les dimensions sont exposées mais
+[ADR-0018](../../docs-internal/decisions/ADR-0018-stockage-media.md). Les dimensions sont exposées mais
 aucune image n'est redimensionnée côté serveur
-([ADR-0021](../../docs-internal/adr/ADR-0021-strategie-images.md)).
+([ADR-0021](../../docs-internal/decisions/ADR-0021-strategie-images.md)).
 
 ## Pourquoi ce paquet compte plus que sa taille ne le suggère
 

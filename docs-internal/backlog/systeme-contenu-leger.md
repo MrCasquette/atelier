@@ -4,13 +4,13 @@ Détail des tâches **Système de contenu léger** du [backlog shared](../backlo
 
 > **Superseded 2026-08-01.** Les questions ouvertes de ce document ont été tranchées dans le cadre de
 > **Prisme**, où ce système cesse d'être une fonctionnalité annexe pour devenir le produit :
-> [ADR-0026](../adr/ADR-0026-sections-entites.md) (sections vs entités),
-> [ADR-0027](../adr/ADR-0027-entites-tables-reelles.md) (vraies tables, définies en code),
-> [ADR-0028](../adr/ADR-0028-activation-entites.md) (activation, masquer/supprimer),
-> [ADR-0030](../adr/ADR-0030-texte-riche-markdown.md) (**Markdown**, la décision bloquante ci-dessous),
-> [ADR-0031](../adr/ADR-0031-i18n-champs-localises.md) (i18n).
+> [ADR-0026](../decisions/ADR-0026-sections-entites.md) (sections vs entités),
+> [ADR-0027](../decisions/ADR-0027-entites-tables-reelles.md) (vraies tables, définies en code),
+> [ADR-0028](../decisions/ADR-0028-activation-entites.md) (activation, masquer/supprimer),
+> [ADR-0030](../decisions/ADR-0030-texte-riche-markdown.md) (**Markdown**, la décision bloquante ci-dessous),
+> [ADR-0031](../decisions/ADR-0031-i18n-champs-localises.md) (i18n).
 > Le document reste pour le **reframe** et les consommateurs cibles côté Échoppe, qui n'ont pas changé.
-> Le singleton vs liste est tranché par [ADR-0039](../adr/ADR-0039-entites-singleton.md).
+> Le singleton vs liste est tranché par [ADR-0039](../decisions/ADR-0039-entites-singleton.md).
 > Reste non tranchée : la **surface storefront** (endpoint générique `/content/:type[/:slug]` vs
 > endpoints dédiés).
 
@@ -31,7 +31,7 @@ simples **consommateurs** de ce système. B9 est **absorbé** : le prose est une
 Les deux sont **complémentaires, pas concurrents** — ne pas les confondre :
 
 - Le **page-builder headless** `@axiome-apps/atelier-content`
-  ([ADR-0012](../adr/ADR-0012-module-contenu.md) / [content-module.md](../architecture/contenu.md)) compose
+  ([ADR-0012](../decisions/ADR-0012-module-contenu.md) / [content-module.md](../architecture/contenu.md)) compose
   des **pages en sections/blocs** déclarées config-as-code par le dev du front (mise en page éditoriale,
   rendu côté front).
 - Le **système d'entités léger** crée des **entités de données diverses** (singleton/liste), éditables

@@ -7,11 +7,11 @@ définitions de tables qui vont avec.
 
 **Aucune route, aucun plugin Elysia.** Les gardes (`authPlugin`, `permissionGuard`) appartiennent au
 produit, parce qu'elles traduisent un refus en code HTTP
-([ADR-0044](../../docs-internal/adr/ADR-0044-surface-http-paquets-partages.md)). Ce paquet répond
+([ADR-0044](../../docs-internal/decisions/ADR-0044-surface-http-paquets-partages.md)). Ce paquet répond
 « a-t-il le droit ? » ; le produit décide que la réponse vaut 403.
 
 Les définitions de tables sont livrées **comme définitions** : chaque cœur les inclut dans son barrel
-et donc dans ses migrations ([ADR-0025](../../docs-internal/adr/ADR-0025-deux-produits-un-repo.md)).
+et donc dans ses migrations ([ADR-0025](../../docs-internal/decisions/ADR-0025-deux-produits-un-repo.md)).
 
 **La session client n'est pas ici.** Elle est propre à Échoppe — un CMS n'a pas de clients.
 
@@ -33,16 +33,16 @@ Un « principal », c'est la réponse à *comment* tu es authentifié : session 
 client, clé d'API machine, anonyme. C'était une union fermée de quatre variantes, donc quatre
 branches à traverser à chaque décision — et une branche morte garantie dans tout produit sans
 clients. Le registre remplace l'union
-([ADR-0037](../../docs-internal/adr/ADR-0037-principaux-surfaces.md)) ; l'autorité se lit par un
-prédicat unique ([ADR-0047](../../docs-internal/adr/ADR-0047-autorite-principal.md)).
+([ADR-0037](../../docs-internal/decisions/ADR-0037-principaux-surfaces.md)) ; l'autorité se lit par un
+prédicat unique ([ADR-0047](../../docs-internal/decisions/ADR-0047-autorite-principal.md)).
 
 ## À lire avant de toucher aux droits
 
-- [ADR-0008](../../docs-internal/adr/ADR-0008-auth-sessions.md) — sessions Postgres, pas JWT
-- [ADR-0013](../../docs-internal/adr/ADR-0013-modele-rbac.md) — modèle RBAC
-- [ADR-0038](../../docs-internal/adr/ADR-0038-ressources-ouvertes-delegation.md) — ressources
+- [ADR-0008](../../docs-internal/decisions/ADR-0008-auth-sessions.md) — sessions Postgres, pas JWT
+- [ADR-0013](../../docs-internal/decisions/ADR-0013-modele-rbac.md) — modèle RBAC
+- [ADR-0038](../../docs-internal/decisions/ADR-0038-ressources-ouvertes-delegation.md) — ressources
   ouvertes, délégation, rôles système
-- [ADR-0048](../../docs-internal/adr/ADR-0048-invitation-utilisateur.md) — le créateur ne connaît
+- [ADR-0048](../../docs-internal/decisions/ADR-0048-invitation-utilisateur.md) — le créateur ne connaît
   jamais le mot de passe
 
 Ces deux premiers sont marqués comme **à relire à l'arrivée de Prisme** (ADR-0024) : un ADR socle qui

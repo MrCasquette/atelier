@@ -46,11 +46,11 @@ n'est donc pas de les corriger : c'est de créer l'alternative.
 
 | Nature | Rôle | Où |
 |---|---|---|
-| **ADR** | tranche — pourquoi cette architecture existe | `docs-internal/adr/` |
+| **ADR** | tranche — pourquoi cette architecture existe | `docs-internal/decisions/` |
 | **Architecture** | décrit — quelle est cette architecture aujourd'hui | `docs-internal/architecture/` |
 | **Conventions** | prescrit — comment on écrit du code ici | `docs-internal/conventions.md` |
 | **Glossaire** | nomme — le vocabulaire et la grammaire du dépôt | `docs-internal/glossaire.md` |
-| **Runbook** | exploite — déployer, diagnostiquer, restaurer | `docs-internal/runbook/` |
+| **Runbook** | exploite — déployer, diagnostiquer, restaurer | `docs-internal/operations/` |
 
 ```
 ADR ─────────► Architecture ─────────► Conventions · Glossaire · Runbook

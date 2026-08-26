@@ -59,7 +59,7 @@ for (const hit of SCANNED.scanSync(ROOT)) {
 if (problems.length > 0) {
   console.error('✗ Espace réservé `/-/` (ADR-0052) :\n');
   for (const problem of problems) console.error(`  • ${problem}`);
-  console.error('\nCf. docs-internal/adr/ADR-0052-surfaces-exploitation-image-unique.md');
+  console.error('\nCf. docs-internal/decisions/ADR-0052-surfaces-exploitation-image-unique.md');
   process.exit(1);
 }
 

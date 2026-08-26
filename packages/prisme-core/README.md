@@ -1,6 +1,6 @@
 # `@prisme/core`
 
-> Le cœur du produit **Prisme** : il possède la base et ses migrations ([ADR-0025](../../docs-internal/adr/ADR-0025-deux-produits-un-repo.md)).
+> Le cœur du produit **Prisme** : il possède la base et ses migrations ([ADR-0025](../../docs-internal/decisions/ADR-0025-deux-produits-un-repo.md)).
 
 ## Ce qu'il porte
 
@@ -27,7 +27,7 @@ d'entrée **déclarés** du manifeste — c'est pourquoi le manifeste des migrat
 Deux produits, deux cœurs, **deux bases** — jamais dans le même processus, jamais dans la même base.
 
 Elle est déclarée dans **`.env.prisme`**, versionné, avec une adresse de développement qui marche
-telle quelle ([ADR-0065](../../docs-internal/adr/ADR-0065-configuration-par-nature.md)). Ce qui est
+telle quelle ([ADR-0065](../../docs-internal/decisions/ADR-0065-configuration-par-nature.md)). Ce qui est
 propre à votre machine va dans `.env.prisme.local`, ignoré par git et facultatif. Les scripts lisent
 les deux, dans cet ordre — le poste l'emporte toujours sur le défaut.
 
@@ -36,7 +36,7 @@ n'aurait aucun `DATABASE_URL` et refuserait de démarrer, au lieu de viser silen
 d'Échoppe et de proposer d'en supprimer toutes les tables du commerce.
 
 > Prisme monte **sa** pile — `infra/prisme/compose.yaml`, projet « prisme », Postgres publié sur
-> `5433` ([ADR-0066](../../docs-internal/adr/ADR-0066-ce-qui-execute-nomme-son-produit.md)). Rien à
+> `5433` ([ADR-0066](../../docs-internal/decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md)). Rien à
 > créer à la main : `bun run dev prisme` monte la pile, attend son healthcheck et migre.
 
 ## Commandes

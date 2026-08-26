@@ -6,7 +6,7 @@ Détail de la tâche **Signal low-stock public** du [backlog Échoppe](../backlo
 ## Contrainte
 
 `lowStockThreshold` est **volontairement masqué** du public (`variantPublicSchema`) —
-[ADR-0006](../adr/ADR-0006-visibilite-catalogue.md) : le seuil est une donnée d'exploitation, pas une
+[ADR-0006](../decisions/ADR-0006-visibilite-catalogue.md) : le seuil est une donnée d'exploitation, pas une
 info storefront. On ne l'expose donc **jamais** brut.
 
 ## Décision (à confirmer)

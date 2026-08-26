@@ -12,7 +12,7 @@ qu'une règle est au mauvais endroit.
 
 `atelier` n'est **pas un produit**. C'est le **lieu où l'on fabrique les outils du web** — le niveau
 entre l'organisation et les produits finaux, celui dont les paquets partagés portent le nom en
-préfixe ([ADR-0063](docs-internal/adr/ADR-0063-appartenance-des-paquets.md)). Il héberge deux
+préfixe ([ADR-0063](docs-internal/decisions/ADR-0063-appartenance-des-paquets.md)). Il héberge deux
 produits **frères** — aucun n'est le produit principal :
 
 | Produit | Ce que c'est | Applications |
@@ -25,7 +25,7 @@ produits **frères** — aucun n'est le produit principal :
 pas une intention, c'est gardé — `bun run product-isolation` refuse toute dépendance croisée,
 déclarée **ou seulement importée**.
 
-**Frères, mais pas de même périmètre** ([ADR-0058](docs-internal/adr/ADR-0058-fraternite-des-produits.md)).
+**Frères, mais pas de même périmètre** ([ADR-0058](docs-internal/decisions/ADR-0058-fraternite-des-produits.md)).
 Ils le sont en dépendance et en priorité ; ils ne le sont pas en recomposition — Échoppe recompose
 les mêmes paquets de contenu que Prisme, **plus** ceux du commerce. Échoppe n'empaquette pas Prisme
 pour autant : aucun des deux n'est traversé par l'autre.
@@ -39,25 +39,40 @@ Un chantier se découpe par **portée de décision**, pas par arborescence.
 
 ## Où vit la vérité
 
-La documentation a **cinq natures**, et une seule question mène à chacune
-([ADR-0060](docs-internal/adr/ADR-0060-natures-de-la-documentation.md)) :
+La documentation a **sept natures**, et une seule question mène à chacune
+([ADR-0060](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md),
+[ADR-0068](docs-internal/decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)) :
 
 | Question | Nature | Où |
 |---|---|---|
 | Comment le système est fait **aujourd'hui** | architecture | [`docs-internal/architecture/`](docs-internal/architecture/overview.md) |
-| **Pourquoi** une décision a été prise | ADR | [`docs-internal/adr/`](docs-internal/adr/README.md) |
+| **Pourquoi** une décision a été prise | décisions | [`docs-internal/decisions/`](docs-internal/decisions/README.md) |
+| Ce que le système **garantit** — invariants, règles métier | specifications | *déclarée, sans dossier : naît à sa première page* |
 | Comment on **écrit du code** ici | conventions | [`docs-internal/conventions.md`](docs-internal/conventions.md) |
 | Ce qu'un **mot** veut dire | glossaire | [`docs-internal/glossaire.md`](docs-internal/glossaire.md) |
-| Comment on **publie et exploite** | runbook | [`docs-internal/runbook/`](docs-internal/runbook/pipeline-release.md) |
+| Ce qu'on fait sur une **instance qui tourne** | operations | [`docs-internal/operations/`](docs-internal/operations/release.md) |
+| Ce qui s'est **produit**, et pourquoi | incidents | *déclarée, sans dossier : le seul récit vit dans [`operations/release.md`](docs-internal/operations/release.md)* |
+| Ce qu'on **peut en faire** (consommateur) | `docs/` | gelée jusqu'à la V1 |
 | La charte d'un **paquet** | — | le `README.md` de ce paquet |
 | Ce qu'il reste à faire (V1) | — | [`BACKLOG.md`](BACKLOG.md) → un backlog par périmètre |
 | Ce qui vient après la V1 | — | [`ROADMAP.md`](ROADMAP.md) |
 
-**Un ADR est un journal, pas une référence.** Il ne se réécrit pas : une coquille se corrige, une
-décision qui change s'écrit dans un **nouvel** ADR. Et il **parle au passé daté** — il peut montrer
-une arborescence ou un chemin si c'est la photographie qui rend la décision compréhensible, jamais
-comme l'état courant. Ce qui décrit le présent pour qu'on s'en serve vit dans l'architecture, qui se
-remplace. `backlog/` et `audits/` sont des artefacts de travail, sans autorité.
+**Une nature se déclare, un dossier se mérite** (ADR-0068) : deux natures n'ont pas de dossier, parce
+qu'aucune n'a encore d'ensemble à ranger. Un support monte d'un cran — section, fichier, dossier —
+quand la navigation le réclame, jamais par envie de rangement.
+
+**Une décision est un journal, pas une référence.** Elle ne se réécrit pas : une coquille et un
+**lien mort** se corrigent, une décision qui change s'écrit dans un **nouvel** ADR. Et elle **parle
+au passé daté** — elle peut montrer une arborescence ou un chemin si c'est la photographie qui rend
+la décision compréhensible, jamais comme l'état courant. La règle qui tranche : **un journal est
+immuable dans ses affirmations, pas dans ses pointeurs.** Ce qui décrit le présent pour qu'on s'en
+serve vit dans l'architecture, qui se remplace. `backlog/` et `audits/` sont des artefacts de
+travail, sans autorité.
+
+Le préfixe `ADR-` des fichiers de `decisions/` est un **identifiant**, pas une restriction : 30 des
+67 premières décisions ne relèvent pas de l'architecture. Chacune déclare son **`Type`**, qui dit
+quelle nature porte son état courant — à ne pas confondre avec sa **`Portée`**, qui dit où vit le
+code concerné.
 
 Une règle générale de style ou d'idiome ne s'invente pas ici : elle vient de `~/.code-conform/docs/`
 (philosophie, langages, atomic design), qui est en **lecture seule**. Si `conventions.md` contredit
@@ -75,7 +90,7 @@ compte des dizaines d'ADR en français, et les traduire n'apporterait rien.
 ## Commandes réelles
 
 **Ce qui exécute un produit le nomme ; ce qui vérifie le dépôt n'en nomme aucun**
-([ADR-0066](docs-internal/adr/ADR-0066-ce-qui-execute-nomme-son-produit.md)). Quatre dispatchers
+([ADR-0066](docs-internal/decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md)). Quatre dispatchers
 d'un côté, les vérifications de l'autre. Sans produit, un dispatcher refuse et liste — il découvre
 les produits, les surfaces et les verbes, il ne les énumère pas.
 
@@ -96,7 +111,7 @@ bun run test             # tous les workspaces
 `dev` et `db` **garantissent les prérequis du produit avant de bouger** : une variable déclarée vide
 dans `.env.<produit>` est un prérequis, générée si elle n'admet qu'un tirage aléatoire (marqueur
 `# @genere`), refusée en la nommant si elle exige un choix
-([ADR-0067](docs-internal/adr/ADR-0067-un-prerequis-se-declare.md)). Rien à créer à la main, et
+([ADR-0067](docs-internal/decisions/ADR-0067-un-prerequis-se-declare.md)). Rien à créer à la main, et
 aucun `.env` à la racine.
 
 `db <produit> push` ne fait **jamais** partie de `dev` : sur une base qui porte des entités, il
@@ -105,7 +120,7 @@ détruit leurs tables ([architecture/entites](docs-internal/architecture/entites
 
 Le runtime est **Bun**, jamais Node ni npm. Un `.env` **n'est pas hérité** : Bun ne lit que le cwd,
 donc tout script de sous-paquet énumère ses fichiers. Il en lit **deux**, par produit
-([ADR-0065](docs-internal/adr/ADR-0065-configuration-par-nature.md)) :
+([ADR-0065](docs-internal/decisions/ADR-0065-configuration-par-nature.md)) :
 `--env-file=../../.env.<produit> --env-file=../../.env.<produit>.local`. Le premier est **versionné**
 et porte des défauts qui marchent ; le second est ignoré par git, facultatif, et porte les secrets et
 les écarts de la machine. Rien à copier pour démarrer.

@@ -4,13 +4,13 @@ Ce que le paquet livre : **ce qui est stocké**. Les tables `page`, `section` et
 les accès qui les lisent et les écrivent, et le cache qui garde les validateurs compilés.
 
 Ce qui se **calcule** à partir d'une définition vit dans `@repo/pages-registry`, qui n'a aucune base
-([ADR-0059](../../docs-internal/adr/ADR-0059-nom-nu-et-prefixe-de-scission.md)).
+([ADR-0059](../../docs-internal/decisions/ADR-0059-nom-nu-et-prefixe-de-scission.md)).
 
 ## Frontière
 
 **Aucune route, aucun plugin Elysia** — les schémas de requête et de réponse appartiennent au
 produit, parce qu'ils *sont* le contrat
-([ADR-0044](../../docs-internal/adr/ADR-0044-surface-http-paquets-partages.md)).
+([ADR-0044](../../docs-internal/decisions/ADR-0044-surface-http-paquets-partages.md)).
 
 **Aucune réexportation.** Ni la grammaire de `@repo/fields`, ni la surface de `@repo/pages-registry` :
 un consommateur qui a besoin d'un `Registry` ou d'un champ s'adresse au paquet qui le décrit. Sinon

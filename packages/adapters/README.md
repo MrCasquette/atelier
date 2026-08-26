@@ -1,7 +1,7 @@
 # `@repo/adapters` — la mécanique commune aux familles d'adapters
 
 Ce qui se répétait à l'identique dans les trois familles — paiement, livraison, communication — sans
-aucun provider ni aucune table ([ADR-0011](../../docs-internal/adr/ADR-0011-adapters-providers.md)).
+aucun provider ni aucune table ([ADR-0011](../../docs-internal/decisions/ADR-0011-adapters-providers.md)).
 
 ## Frontière
 

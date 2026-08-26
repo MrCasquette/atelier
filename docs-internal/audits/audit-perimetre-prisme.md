@@ -1,8 +1,8 @@
 # Périmètre Prisme — inventaire du monorepo existant
 
 > **Factuel, aucune décision.** Ce document mesure ce qui, dans le monorepo actuel, constituerait
-> Prisme. Les décisions qui en découlent vivent dans les ADR — [0026](../adr/ADR-0026-sections-entites.md)
-> à [0036](../adr/ADR-0036-cycle-de-vie-contenu.md).
+> Prisme. Les décisions qui en découlent vivent dans les ADR — [0026](../decisions/ADR-0026-sections-entites.md)
+> à [0036](../decisions/ADR-0036-cycle-de-vie-contenu.md).
 >
 > Relevé le 2026-08-01, avant toute extraction.
 
@@ -38,13 +38,13 @@ réels sont **cinq**, et ils sont localisés.
 | 4 | `services/menu-resolve.ts` | fichier entier : importe `product`, `collection`, `category` du core, 3 requêtes de projection |
 | 5 | `composables/content/useCatalogRef.ts` | contrepartie admin |
 
-→ Traités par [ADR-0032](../adr/ADR-0032-cibles-referencables.md), tâche #8.
+→ Traités par [ADR-0032](../decisions/ADR-0032-cibles-referencables.md), tâche #8.
 
 **Deux couplages hors menus :**
 
 - `schema/admin.ts` → `company` mêle identité légale et numérotation de factures
   (`documentPrefix`, `documentNextNumber`, `invoicePrefix`, `invoiceNextNumber`, `taxExempt`).
-  → [ADR-0034](../adr/ADR-0034-identite-referentiel-reglages.md), tâche #9.
+  → [ADR-0034](../decisions/ADR-0034-identite-referentiel-reglages.md), tâche #9.
 - `adapters/communication/templates.ts` code en dur `order-confirmation`, `shipment`, `welcome` ;
   `services/email.ts` expose `sendOrderConfirmation` / `sendShipmentNotification`. L'adapter est
   agnostique, la couche au-dessus ne l'est pas. → tâche #7.
@@ -61,8 +61,8 @@ réels sont **cinq**, et ils sont localisés.
   (l. 29-51), avec un cache `customerRoleId` dédié. `roleScopeEnum = ['admin', 'store']` : le mot
   « store » est dans l'enum DB.
 
-Les deux derniers relèvent du **sujet auth**, traité séparément — [ADR-0008](../adr/ADR-0008-auth-sessions.md)
-et [ADR-0013](../adr/ADR-0013-modele-rbac.md) sont marqués « à relire pour Prisme ».
+Les deux derniers relèvent du **sujet auth**, traité séparément — [ADR-0008](../decisions/ADR-0008-auth-sessions.md)
+et [ADR-0013](../decisions/ADR-0013-modele-rbac.md) sont marqués « à relire pour Prisme ».
 
 ## Hors périmètre — commerce pur
 
@@ -76,12 +76,12 @@ et [ADR-0013](../adr/ADR-0013-modele-rbac.md) sont marqués « à relire pour Pr
 
 | Besoin | État | Décision |
 |---|---|---|
-| Types de contenu répétables | absent — le modèle est `page → sections`, pas de « collection d'articles » | → entités, [ADR-0027](../adr/ADR-0027-entites-tables-reelles.md) |
-| Versionnement / révisions | absent | **écarté**, [ADR-0036](../adr/ADR-0036-cycle-de-vie-contenu.md) |
-| Prévisualisation d'un brouillon | absent | question ouverte, [ADR-0036](../adr/ADR-0036-cycle-de-vie-contenu.md) |
-| i18n de contenu | absent | décidé non implémenté, [ADR-0031](../adr/ADR-0031-i18n-champs-localises.md) |
-| Publication planifiée | absent | hors périmètre, [ADR-0036](../adr/ADR-0036-cycle-de-vie-contenu.md) |
-| Rendu générique du contenu | absent | V2, [ADR-0029](../adr/ADR-0029-rendu-generique.md) |
+| Types de contenu répétables | absent — le modèle est `page → sections`, pas de « collection d'articles » | → entités, [ADR-0027](../decisions/ADR-0027-entites-tables-reelles.md) |
+| Versionnement / révisions | absent | **écarté**, [ADR-0036](../decisions/ADR-0036-cycle-de-vie-contenu.md) |
+| Prévisualisation d'un brouillon | absent | question ouverte, [ADR-0036](../decisions/ADR-0036-cycle-de-vie-contenu.md) |
+| i18n de contenu | absent | décidé non implémenté, [ADR-0031](../decisions/ADR-0031-i18n-champs-localises.md) |
+| Publication planifiée | absent | hors périmètre, [ADR-0036](../decisions/ADR-0036-cycle-de-vie-contenu.md) |
+| Rendu générique du contenu | absent | V2, [ADR-0029](../decisions/ADR-0029-rendu-generique.md) |
 
 ## Méthode retenue
 

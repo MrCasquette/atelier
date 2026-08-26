@@ -3,7 +3,7 @@
 > **Statut (2026-08-16) — terminé.** Les quatre lots sont passés. Ce qui reste ouvert est tracé
 > ailleurs : deux relevés de sécurité et deux dettes d'architecture dans le
 > [backlog socle](../backlog/shared.md), la migration du contrat de faute dans
-> [ADR-0050](../adr/ADR-0050-exception-jamais-reponse-http.md). Aucun de ces chantiers n'a été
+> [ADR-0050](../decisions/ADR-0050-exception-jamais-reponse-http.md). Aucun de ces chantiers n'a été
 > ouvert par l'audit.
 
 ## Ce que l'audit a cherché
@@ -63,7 +63,7 @@ paraphrase partout, et `fields` — le pilote — n'en contenait pas une ligne.
 - **13 README de charte**, sous une convention actée dans
   [conventions.md](../conventions.md) : la charte vit dans le README, le barrel garde la
   règle impérative et y renvoie. Les paquets publiés sont exemptés — leur README est la page npm.
-- **[ADR-0050](../adr/ADR-0050-exception-jamais-reponse-http.md)** et son amendement : une exception
+- **[ADR-0050](../decisions/ADR-0050-exception-jamais-reponse-http.md)** et son amendement : une exception
   ne compose jamais une réponse HTTP.
 - **5 affirmations périmées corrigées**, dont la docstring de `smoke.ts` qui annonçait ne lancer
   qu'un fichier de test là où elle en lance vingt-six.
@@ -96,5 +96,5 @@ l'un ou l'autre des deux états.
 | Oracles d'énumération de `authenticate` (explicite et temporel) | [backlog socle](../backlog/shared.md) § Sécurité |
 | Suppression du singleton de `communication` | [backlog socle](../backlog/shared.md) § Architecture |
 | Séparation pure/connectée de `pages` | [backlog socle](../backlog/shared.md) § Architecture |
-| Migration du contrat de faute | [ADR-0050](../adr/ADR-0050-exception-jamais-reponse-http.md) § Suivi |
+| Migration du contrat de faute | [ADR-0050](../decisions/ADR-0050-exception-jamais-reponse-http.md) § Suivi |
 | README de charte des paquets publiés | Exemptés par convention — leur README est la page npm |

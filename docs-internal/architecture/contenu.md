@@ -85,7 +85,7 @@ Incompatible avec un builder où **le dev** définit les blocs. On l'a remplacé
 ### Deux paquets, et la ligne qui les sépare
 
 Ce qui **calcule** vit dans `@repo/pages-registry`, ce qui **interroge** dans `@repo/pages`
-([ADR-0059](../adr/ADR-0059-nom-nu-et-prefixe-de-scission.md)) :
+([ADR-0059](../decisions/ADR-0059-nom-nu-et-prefixe-de-scission.md)) :
 
 | `@repo/pages-registry` | `@repo/pages` |
 |---|---|

@@ -1,6 +1,6 @@
 # Roadmap Échoppe
 
-> Ce que devient Échoppe après sa V1. Les décisions vivent dans les [ADR](../adr/README.md) ; les
+> Ce que devient Échoppe après sa V1. Les décisions vivent dans les [ADR](../decisions/README.md) ; les
 > travaux concrets de la V1 vivent dans le [backlog Échoppe](../backlog/echoppe.md), et les briques
 > communes dans le [backlog shared](../backlog/shared.md). Ce document fait le lien.
 >

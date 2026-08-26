@@ -147,14 +147,14 @@ bun run dev echoppe
 > Il n'y a **pas** de `.env` à la racine, ni de `.env.example` à copier. Chaque produit a le sien,
 > versionné, avec des valeurs qui marchent ; ce qui est propre à votre machine va dans un
 > `.env.<produit>.local` que le lanceur crée lui-même
-> ([ADR-0067](docs-internal/adr/ADR-0067-un-prerequis-se-declare.md)).
+> ([ADR-0067](docs-internal/decisions/ADR-0067-un-prerequis-se-declare.md)).
 
 **Login dev :** `admin@echoppe.dev` / `admin123`
 
 ### Les commandes
 
 Ce qui **exécute** un produit le nomme ; ce qui **vérifie** le dépôt n'en nomme aucun
-([ADR-0066](docs-internal/adr/ADR-0066-ce-qui-execute-nomme-son-produit.md)). Le dépôt héberge deux
+([ADR-0066](docs-internal/decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md)). Le dépôt héberge deux
 produits frères, et il n'y en a pas de tacite.
 
 | Commande | Description |
@@ -229,13 +229,16 @@ porte sa charte dans son propre `README.md` :
 Le travail ouvert vit dans [`BACKLOG.md`](BACKLOG.md), ce qui vient après la V1 dans
 [`ROADMAP.md`](ROADMAP.md).
 
-La documentation interne a cinq natures, et une seule question mène à chacune
-([ADR-0060](docs-internal/adr/ADR-0060-natures-de-la-documentation.md)) : comment le système est fait
-aujourd'hui → [`architecture/`](docs-internal/architecture/overview.md) · pourquoi il l'est →
-[les ADR](docs-internal/adr/README.md) · comment on écrit du code ici →
-[`conventions.md`](docs-internal/conventions.md) · ce qu'un mot veut dire →
-[`glossaire.md`](docs-internal/glossaire.md) · comment on publie et exploite →
-[`runbook/`](docs-internal/runbook/pipeline-release.md).
+La documentation interne a sept natures, et une seule question mène à chacune
+([ADR-0060](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md),
+[ADR-0068](docs-internal/decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)) : comment
+le système est fait aujourd'hui → [`architecture/`](docs-internal/architecture/overview.md) ·
+pourquoi il l'est → [le journal des décisions](docs-internal/decisions/README.md) · comment on écrit
+du code ici → [`conventions.md`](docs-internal/conventions.md) · ce qu'un mot veut dire →
+[`glossaire.md`](docs-internal/glossaire.md) · ce qu'on fait sur une instance qui tourne →
+[`operations/`](docs-internal/operations/release.md). Les deux dernières — ce que le système
+*garantit* (`specifications`) et ce qui s'est *produit* (`incidents`) — sont déclarées mais n'ont pas
+encore de dossier : une nature se déclare, un dossier se mérite.
 
 Le manuel d'opération destiné aux agents est [`AGENTS.md`](AGENTS.md).
 

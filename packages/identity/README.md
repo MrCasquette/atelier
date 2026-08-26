@@ -1,12 +1,12 @@
 # `@repo/identity` — l'identité d'un site et l'entité légale derrière lui
 
 Trois définitions de tables : `site`, `legalEntity`, `country`
-([ADR-0040](../../docs-internal/adr/ADR-0040-identite-site-entite-legale.md)).
+([ADR-0040](../../docs-internal/decisions/ADR-0040-identite-site-entite-legale.md)).
 
 ## Frontière
 
 Ce paquet ne livre **que des définitions de tables**. Chaque cœur les inclut dans son barrel, et donc
-dans ses migrations ([ADR-0025](../../docs-internal/adr/ADR-0025-deux-produits-un-repo.md)).
+dans ses migrations ([ADR-0025](../../docs-internal/decisions/ADR-0025-deux-produits-un-repo.md)).
 
 Il ne contient volontairement **aucun modèle de validation** : la liste de champs TypeBox vit dans
 l'app, où `conventions.md` la situe, et n'a qu'un seul consommateur tant que `prisme-api` n'existe
@@ -37,7 +37,7 @@ lit la forme dans ce qui est rempli : un auto-entrepreneur laisse `legalForm`, `
 
 Marque, contact public et mentions LCEN dans une même table : des données de natures différentes,
 mais toutes universelles et toutes toujours là. C'est l'argument
-qu'[ADR-0034](../../docs-internal/adr/ADR-0034-identite-referentiel-reglages.md) employait pour garder
+qu'[ADR-0034](../../docs-internal/decisions/ADR-0034-identite-referentiel-reglages.md) employait pour garder
 `company` entière, et il reste valable — ce qui l'invalidait, c'était l'appartenance à un seul
 produit.
 

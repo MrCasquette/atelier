@@ -10,7 +10,7 @@ roadmap, § V2. Les packages réutilisables vivent dans le
 **Le vertical slice vient tôt**, juste après les quatre chantiers de forme du
 [backlog socle](./shared.md#lordre-du-moment). Trois raisons, dans l'ordre de force :
 
-1. **Il débloque l'identité.** [ADR-0051](../adr/ADR-0051-garde-credentials.md) conditionne
+1. **Il débloque l'identité.** [ADR-0051](../decisions/ADR-0051-garde-credentials.md) conditionne
    explicitement le choix du mode — garde locale, OIDC, service géré — à l'existence de **deux
    usages réels**. Prisme est ce second usage : sans lui, la décision ne s'instruit pas, quel que
    soit le temps qu'on y passe.
@@ -20,7 +20,7 @@ roadmap, § V2. Les packages réutilisables vivent dans le
    scope possède une application — la frontière entre produits n'est donc pas vérifiée aujourd'hui.
 
 Il ne conditionne en revanche **pas** la V1 stable d'Échoppe, qui ne promet que ses surfaces
-publiées ([ADR-0023](../adr/ADR-0023-versioning-tags.md), amendement). Prisme prouve l'architecture,
+publiées ([ADR-0023](../decisions/ADR-0023-versioning-tags.md), amendement). Prisme prouve l'architecture,
 pas le contrat.
 
 
@@ -31,7 +31,7 @@ pas le contrat.
 
   Restent, dans cet ordre : **auth admin** (et l'extraction des en-têtes de sécurité, dont c'est la
   deuxième occurrence), **le contrat de faute de Prisme** — celui d'Échoppe appartient à Échoppe
-  ([ADR-0050](../adr/ADR-0050-contrat-de-faute.md)) —, puis **une page, une entité, un média**.
+  ([ADR-0050](../decisions/ADR-0050-exception-jamais-reponse-http.md)) —, puis **une page, une entité, un média**.
 - [ ] 🟠 **Décider si les en-têtes de sécurité deviennent un paquet partagé.** Le plugin d'Échoppe
   est product-agnostique ; `prisme-api` en aura besoin au premier écran. Ne pas le copier.
 - [ ] 🟠 **Sortir `elysia` des paquets partagés** — cinq paquets le déclarent

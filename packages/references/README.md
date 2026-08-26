@@ -1,7 +1,7 @@
 # `@repo/references` — le registre des cibles référençables
 
 Le socle sait qu'il **existe** des cibles référençables ; il ne sait pas lesquelles
-([ADR-0032](../../docs-internal/adr/ADR-0032-cibles-referencables.md)).
+([ADR-0032](../../docs-internal/decisions/ADR-0032-cibles-referencables.md)).
 
 ## Le problème résolu
 
@@ -33,7 +33,7 @@ nu. L'appelant n'a pas à distinguer « pas de stockage déclaré » de « cible
 Ils ne sont pas réductibles les uns aux autres : un article **est** une page, un lien de réseau
 social **porte** une URL, une section de page n'a de lien **que par sa parente**. `href` et `anchor`
 nomment un *champ* de l'entité, pas un concept
-([ADR-0046](../../docs-internal/adr/ADR-0046-entites-referencables.md)) — nommer un concept obligerait
+([ADR-0046](../../docs-internal/decisions/ADR-0046-entites-referencables.md)) — nommer un concept obligerait
 à deviner par où l'atteindre, et une entité peut référencer deux pages.
 
 **La déclaration fait foi.** Rien ne garantit techniquement que la route déclarée existe encore dans
