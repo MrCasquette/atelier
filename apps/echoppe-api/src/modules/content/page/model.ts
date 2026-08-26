@@ -10,14 +10,6 @@ import { t } from 'elysia';
 // Vocabulaire : voir docs-internal/glossaire.md, ratifié par ADR-0043.
 
 const uuidStr = (description: string) => t.String({ format: 'uuid', description });
-// ── Écriture d'une section (admin) ────────────────────────────────────────────────────────────
-// Corps GÉNÉRIQUE : `{ name?, type, data }`. `data` n'est pas typé au niveau du contrat (la forme
-// dépend du bloc) — il est validé à l'exécution contre le registre (services/content).
-export const sectionInputSchema = t.Object({
-  name: t.Optional(t.String()),
-  type: t.String({ description: 'Type de bloc (doit exister dans le registre).' }),
-  data: t.Unknown({ description: 'Champs du bloc — validés contre la définition du registre.' }),
-});
 
 // ── Contrat de LECTURE storefront (inchangé) ──────────────────────────────────────────────────
 // Section résolue : forme générique `{ id, type, data }`. `data` non typé ici (le typage fin par
