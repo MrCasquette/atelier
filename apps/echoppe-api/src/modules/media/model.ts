@@ -1,5 +1,5 @@
 import { t } from 'elysia';
-import { DEFAULT_LIMIT, MAX_LIMIT } from '../../lib/pagination';
+import { DEFAULT_LIMIT, MAX_LIMIT } from '@repo/http';
 
 // Schémas du module média — médiathèque (fichiers) et son arborescence de dossiers.
 //

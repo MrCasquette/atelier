@@ -10,8 +10,8 @@ import {
 } from '@repo/entities';
 import { loadRegistry } from '@repo/pages';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../../lib/fault';
-import { getPaginationParams, paginationQuery } from '../../../lib/pagination';
+import { faultBody } from '@repo/http';
+import { getPaginationParams, paginationQuery } from '@repo/http';
 import { successSchema, withCrudErrors } from '../../../lib/response';
 import { models } from '../../../model';
 import { entityPermissionGuard } from '../../auth/rbac';

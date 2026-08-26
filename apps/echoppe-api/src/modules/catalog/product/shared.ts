@@ -7,7 +7,7 @@ import {
   buildListResponse,
   getPaginationParams,
   paginationQuery,
-} from '../../../lib/pagination';
+} from '@repo/http';
 import { enrichProductCards } from './card';
 import { selectDefaultVariants } from './default-variant';
 

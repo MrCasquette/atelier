@@ -1,7 +1,7 @@
 import { faults, option, optionValue, variantOptionValue } from '@echoppe/core';
 import { and, asc, db, eq, ilike } from '@repo/db';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../../lib/fault';
+import { faultBody } from '@repo/http';
 import { successSchema, withCrudErrors } from '../../../lib/response';
 import { models } from '../../../model';
 import { permissionGuard } from '../../auth/rbac';

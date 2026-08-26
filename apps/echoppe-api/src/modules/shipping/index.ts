@@ -2,7 +2,7 @@ import { type ColissimoCredentials, faults, getShippingAdapter, getShippingProvi
 import { db, eq } from '@repo/db';
 import { isEncryptionConfigured } from '@repo/shared';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { successSchema, withAuthErrors } from '../../lib/response';
 import { models } from '../../model';
 import { permissionGuard } from '../auth/rbac';

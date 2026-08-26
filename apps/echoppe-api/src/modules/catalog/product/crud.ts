@@ -2,7 +2,7 @@ import { faults, option, optionValue, personalizationField, product, productOpti
 import { db, eq } from '@repo/db';
 import { slugify } from '@repo/shared';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../../lib/fault';
+import { faultBody } from '@repo/http';
 import {
   successSchema,
   withAuthErrors,

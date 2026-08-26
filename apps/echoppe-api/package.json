@@ -25,6 +25,7 @@
     "@repo/db": "workspace:*",
     "@repo/entities": "workspace:*",
     "@repo/fields": "workspace:*",
+    "@repo/http": "workspace:*",
     "@repo/identity": "workspace:*",
     "@repo/menus": "workspace:*",
     "@repo/pages": "workspace:*",

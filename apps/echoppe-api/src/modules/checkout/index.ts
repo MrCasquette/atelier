@@ -1,7 +1,7 @@
 import { faults, getAvailablePaymentProviders, getPaymentAdapter } from '@echoppe/core';
 import { Elysia, t } from 'elysia';
 import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { checkoutRateLimitOptions } from '../../lib/rate-limit';
 import { errorSchema, withReadErrors } from '../../lib/response';
 import { models } from '../../model';

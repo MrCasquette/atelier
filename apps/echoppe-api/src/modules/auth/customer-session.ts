@@ -1,7 +1,7 @@
 import { customer, customerSession, faults } from '@echoppe/core';
 import { and, db, eq, gt } from '@repo/db';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { cookieValue } from '../../lib/cookie';
 
 export const CUSTOMER_COOKIE_NAME = 'echoppe_customer_session';

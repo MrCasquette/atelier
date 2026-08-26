@@ -2,7 +2,7 @@ import { faults } from '@echoppe/core';
 import { loadRegistry, syncRegistry } from '@repo/pages';
 import { registrySchema } from '@repo/pages-registry';
 import { Elysia } from 'elysia';
-import { faultBody } from '../../../lib/fault';
+import { faultBody } from '@repo/http';
 import { successSchema, withCrudErrors } from '../../../lib/response';
 import { models } from '../../../model';
 import { permissionGuard } from '../../auth/rbac';

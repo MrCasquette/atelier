@@ -3,7 +3,7 @@ import { menu } from '@repo/menus';
 import { db, eq } from '@repo/db';
 import { resolveMenuItems } from '@repo/menus';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { withNotFound } from '../../lib/response';
 import { models } from '../../model';
 import { references } from '../reference/targets';

@@ -1,7 +1,7 @@
 import { faults } from '@echoppe/core';
 import { findPublishedPageBySlug, listPublishedPages } from '@repo/pages';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../../lib/fault';
+import { faultBody } from '@repo/http';
 import { withNotFound, withReadErrors } from '../../../lib/response';
 import { models } from '../../../model';
 import { interpolateSections } from '../interpolation';

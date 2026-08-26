@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { cart, cartItem, customer, customerSession, faults, option, optionValue, product, productMedia, variant, variantOptionValue } from '@echoppe/core';
 import { and, db, eq, gt, inArray, isNull } from '@repo/db';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { successSchema } from '../../lib/response';
 import { models } from '../../model';
 import {

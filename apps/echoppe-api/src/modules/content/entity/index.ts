@@ -10,7 +10,7 @@ import {
 } from '@repo/entities';
 import { storageOf } from '@repo/references';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../../lib/fault';
+import { faultBody } from '@repo/http';
 import { withCrudErrors } from '../../../lib/response';
 import { models } from '../../../model';
 import { permissionGuard } from '../../auth/rbac';

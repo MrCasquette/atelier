@@ -10,7 +10,7 @@ import {
 } from '@repo/auth';
 import { entityResourceName, loadEntities } from '@repo/entities';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { successSchema, withAuthErrors } from '../../lib/response';
 import { models } from '../../model';
 import { getClientIp, logAudit } from '../audit/service';

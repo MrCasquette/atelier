@@ -16,7 +16,7 @@ import {
   type SessionUser,
 } from '@repo/auth';
 import { Elysia } from 'elysia';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { resolveApiKey } from '../api-key/service';
 import {
   CUSTOMER_COOKIE_NAME,

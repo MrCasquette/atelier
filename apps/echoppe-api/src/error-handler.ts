@@ -1,7 +1,7 @@
 import { faults } from '@echoppe/core';
 import { issuesFrom } from '@repo/fields';
 import { Elysia } from 'elysia';
-import { faultBody } from './lib/fault';
+import { faultBody } from '@repo/http';
 
 // Le point de conversion garanti qu'ADR-0050 exige, et qui n'existait pas : sans lui, une exception
 // non rattrapée était rendue par le comportement par défaut d'Elysia — donc, selon les cas, avec le

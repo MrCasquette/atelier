@@ -2,7 +2,7 @@ import { faults } from '@echoppe/core';
 import type { Action } from '@repo/auth';
 import { entityDeclarationSchema, loadEntities } from '@repo/entities';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../../lib/fault';
+import { faultBody } from '@repo/http';
 import { models } from '../../../model';
 import { checkPermission, getPrincipal } from '../../auth/rbac';
 

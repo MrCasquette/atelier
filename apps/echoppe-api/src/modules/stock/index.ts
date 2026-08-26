@@ -1,13 +1,13 @@
 import { faults, product, stockMove, variant } from '@echoppe/core';
 import { db, desc, eq, sql } from '@repo/db';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import {
   buildListResponse,
   getPaginationParams,
   listResponse,
   paginationQuery,
-} from '../../lib/pagination';
+} from '@repo/http';
 import { withCrudErrors } from '../../lib/response';
 import { models } from '../../model';
 import { permissionGuard } from '../auth/rbac';

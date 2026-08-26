@@ -11,7 +11,7 @@ import { isEncryptionConfigured } from '@repo/shared';
 import { mailPlugin } from '../../lib/mail';
 import { Elysia, t } from 'elysia';
 import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { webhookRateLimitOptions } from '../../lib/rate-limit';
 import { errorSchema, successSchema } from '../../lib/response';
 import { models } from '../../model';

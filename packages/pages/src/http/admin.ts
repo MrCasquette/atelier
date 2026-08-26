@@ -16,6 +16,7 @@
 // Le paquet garde le reste : les chemins, les verbes, les schémas, les codes de statut, et l'ordre
 // dans lequel les gardes s'appliquent. C'est cela, le contrat.
 
+import { faultBody, successSchema, withCrudErrors } from '@repo/http';
 import type { ErrorResponse, Fault, ValidationIssue } from '@repo/shared';
 import { Elysia, t, type TSchema } from 'elysia';
 import {
@@ -26,7 +27,7 @@ import {
   replaceSections,
   updatePage,
 } from '../page-service';
-import { successSchema, withCrudErrors } from './envelope';
+
 
 /** Les seules actions dont cette surface a besoin — pas l'échelle complète du RBAC. */
 export type PageAdminAction = 'read' | 'create' | 'update' | 'delete';
@@ -161,7 +162,6 @@ export function pageAdminRoutes<R extends string, K extends string>({
   authorize,
   errorResponseSchema,
 }: PageAdminDeps<R, K>) {
-  const faultBody = (fault: Fault<R, K>) => ({ fault });
 
   return (
     new Elysia({

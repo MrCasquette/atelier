@@ -7,7 +7,7 @@ import {
 } from '@repo/auth';
 import { Elysia, t } from 'elysia';
 import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { authRateLimitOptions, invitationRateLimitOptions } from '../../lib/rate-limit';
 import { rateLimitResponse, successSchema } from '../../lib/response';
 import { models } from '../../model';

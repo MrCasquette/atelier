@@ -44,6 +44,7 @@ FROM base AS source
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/packages/echoppe-core/node_modules ./packages/echoppe-core/node_modules
 COPY --from=deps /app/packages/shared/node_modules ./packages/shared/node_modules
+COPY --from=deps /app/packages/http/node_modules ./packages/http/node_modules
 COPY --from=deps /app/packages/assets/node_modules ./packages/assets/node_modules
 COPY --from=deps /app/packages/auth/node_modules ./packages/auth/node_modules
 COPY --from=deps /app/packages/db/node_modules ./packages/db/node_modules

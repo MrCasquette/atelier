@@ -1,7 +1,7 @@
 import { faults, option, optionValue, product, productMedia, productOption, variant, variantOptionValue } from '@echoppe/core';
 import { and, db, eq, inArray, isNotNull } from '@repo/db';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../../lib/fault';
+import { faultBody } from '@repo/http';
 import { withNotFound, withReadErrors } from '../../../lib/response';
 import { models } from '../../../model';
 import { type ImageRef, imageRef, loadMediaDimensions } from '../../media/image-ref';

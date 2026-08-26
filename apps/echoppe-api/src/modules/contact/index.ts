@@ -1,7 +1,7 @@
 import { faults } from '@echoppe/core';
 import { Elysia, t } from 'elysia';
 import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { mailPlugin } from '../../lib/mail';
 import { strictRateLimitOptions } from '../../lib/rate-limit';
 import { messageSchema, withRateLimitErrors, withServiceErrors } from '../../lib/response';

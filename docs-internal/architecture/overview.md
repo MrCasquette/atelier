@@ -61,6 +61,7 @@ la recomposition qu'annonce `AGENTS.md` est, depuis, vérifiée par l'exécution
 |---|---|
 | `db` | la connexion et le vocabulaire de requête — sous tout le monde, ne dépend de personne |
 | `shared` | utilitaires transverses |
+| `http` | les enveloppes d'une frontière HTTP — socles de codes d'erreur, corps de faute, enveloppe de liste |
 | `auth` | sessions, principaux, RBAC |
 | `identity` | identité du site et entité légale |
 | `fields` | la grammaire des champs — partagée par les pages et les entités |

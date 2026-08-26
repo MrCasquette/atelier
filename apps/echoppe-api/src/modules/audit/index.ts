@@ -2,7 +2,7 @@ import type { SQL } from '@repo/db';
 import { auditLog, user } from '@repo/auth';
 import { and, count, db, desc, eq, gte, isNotNull, lte } from '@repo/db';
 import { Elysia, t } from 'elysia';
-import { buildListResponse, getPaginationParams, listResponse } from '../../lib/pagination';
+import { buildListResponse, getPaginationParams, listResponse } from '@repo/http';
 import { permissionGuard } from '../auth/rbac';
 
 // Query schema

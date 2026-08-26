@@ -3,7 +3,7 @@ import { menu } from '@repo/menus';
 import { asc, db, eq } from '@repo/db';
 import { menuItemsSchema, unknownTargets } from '@repo/menus';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '../../lib/fault';
+import { faultBody } from '@repo/http';
 import { successSchema, withCrudErrors } from '../../lib/response';
 import { models } from '../../model';
 import { permissionGuard } from '../auth/rbac';
