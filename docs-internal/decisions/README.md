@@ -59,14 +59,14 @@ ouvert pour une autre raison.
 | [0033](./ADR-0033-organisation-monorepo.md) | Organisation du monorepo : disposition à plat, deux cores, packages partagés | Architecture | accepté · précisé par [0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md) | — |
 | [0041](./ADR-0041-hierarchie-autorites.md) | Hiérarchie des autorités : framework → décision produit → SSOT personnelle | Méthode | accepté | — |
 | [0044](./ADR-0044-surface-http-paquets-partages.md) | Un paquet partagé n'expose pas de routes : `service` + `model`, jamais Elysia | Architecture | accepté | — |
-| [0050](./ADR-0050-exception-jamais-reponse-http.md) | Une exception ne compose jamais une réponse HTTP | Architecture | accepté, amendé 2026-08-16 | [audit-couverture-documentaire.md](../audits/audit-couverture-documentaire.md) |
+| [0050](./ADR-0050-exception-jamais-reponse-http.md) | Une exception ne compose jamais une réponse HTTP | Architecture | accepté, amendé 2026-08-16 · précisé par [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md) | [audit-couverture-documentaire.md](../audits/audit-couverture-documentaire.md) |
 | [0034](./ADR-0034-identite-referentiel-reglages.md) | Identité, référentiel et réglages : ce que l'outil possède | Architecture | accepté, partiellement amendé par [0040](./ADR-0040-identite-site-entite-legale.md) | — |
 | [0052](./ADR-0052-surfaces-exploitation-image-unique.md) | Les surfaces d'exploitation sous `/-/`, le dashboard servi par l'API | Architecture | accepté · amende [0002](./ADR-0002-distribution.md) | [ports.md](../architecture/ports.md) |
 | [0053](./ADR-0053-commentaire-passe-agissant.md) | Un commentaire garde le passé seulement s'il est encore agissant | Convention | accepté | — |
 | [0054](./ADR-0054-ports-rang-de-pile.md) | Un port publié appartient à l'instance : la grille et le rang de pile | Architecture | accepté · amende [0004](./ADR-0004-migrations-release.md) · complété par [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) | [ports.md](../architecture/ports.md) |
 | [0055](./ADR-0055-publics-de-la-configuration.md) | Trois publics de la configuration, un fichier chacun | Exploitation | accepté · amendé par [0065](./ADR-0065-configuration-par-nature.md) | [configuration.md](../../docs/guide/configuration.md) |
 | [0056](./ADR-0056-racine-de-donnees.md) | Une racine de données, montée hors du répertoire applicatif | Architecture | accepté · amende [0018](./ADR-0018-stockage-media.md) | — |
-| [0058](./ADR-0058-fraternite-des-produits.md) | Deux produits frères, des recompositions inégales | Architecture | accepté · précise [0025](./ADR-0025-deux-produits-un-repo.md) | — |
+| [0058](./ADR-0058-fraternite-des-produits.md) | Deux produits frères, des recompositions inégales | Architecture | accepté · précise [0025](./ADR-0025-deux-produits-un-repo.md) · appliqué par [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md) | — |
 | [0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md) | Un paquet garde son nom, sa scission se qualifie | Convention | accepté · précise [0033](./ADR-0033-organisation-monorepo.md) · appliqué par [0063](./ADR-0063-appartenance-des-paquets.md) | — |
 | [0060](./ADR-0060-natures-de-la-documentation.md) | La documentation a cinq natures, l'ADR n'en est qu'une | Méthode | accepté · précise [0024](./ADR-0024-portee-adr.md) | — |
 | [0062](./ADR-0062-scope-et-critere-de-publication.md) | Un paquet sort s'il tourne chez le dev, et son scope nomme l'organisation | Exploitation | accepté · complète [0002](./ADR-0002-distribution.md) · §4 révisé par [0063](./ADR-0063-appartenance-des-paquets.md) | — |
@@ -75,6 +75,7 @@ ouvert pour une autre raison.
 | [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) | Ce qui exécute nomme son produit, ce qui vérifie n'en nomme aucun | Exploitation | accepté · complète [0054](./ADR-0054-ports-rang-de-pile.md) et [0065](./ADR-0065-configuration-par-nature.md) · amende [0004](./ADR-0004-migrations-release.md) · complété par [0067](./ADR-0067-un-prerequis-se-declare.md) | — |
 | [0067](./ADR-0067-un-prerequis-se-declare.md) | Un prérequis se déclare, et ce qui n'a pas de question se génère | Exploitation | accepté · complète [0065](./ADR-0065-configuration-par-nature.md) et [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) | [configuration.md](../../docs/guide/configuration.md) |
 | [0068](./ADR-0068-une-nature-se-declare-un-dossier-se-merite.md) | Une nature se déclare, un dossier se mérite | Méthode | accepté · précise [0060](./ADR-0060-natures-de-la-documentation.md) | — |
+| [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md) | Une route partagée reçoit une décision, pas un plugin | Architecture | accepté · applique [0058](./ADR-0058-fraternite-des-produits.md) · précise [0050](./ADR-0050-exception-jamais-reponse-http.md) | — |
 
 ## Index — `client` · SDK et contrat d'API
 
