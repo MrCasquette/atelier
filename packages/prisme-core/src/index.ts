@@ -22,3 +22,18 @@ import { fileURLToPath } from 'node:url';
  * En image, `MIGRATIONS_DIR` prime : le binaire compilé n'a plus d'arborescence de sources.
  */
 export const MIGRATIONS_DIR = fileURLToPath(new URL('../drizzle', import.meta.url));
+
+// ── Le contrat de faute (ADR-0050, ADR-0070) ───────────────────────────────────────────────────
+//
+// Ce n'est pas une capacité partagée réexportée, mais une COMPOSITION que Prisme possède : le
+// vocabulaire qu'il nomme est l'union de ce que les paquets qu'il monte déclarent, et aucun paquet
+// ne peut la connaître. C'est le pendant exact de ce que `@echoppe/core` fait de son côté, sans
+// qu'aucun des deux ne lise l'autre.
+export { faults } from './constants/fault';
+export type {
+  PrismeErrorResponse,
+  PrismeFault,
+  PrismeFaultCode,
+  PrismeRank,
+  PrismeResource,
+} from './constants/fault-resources';
