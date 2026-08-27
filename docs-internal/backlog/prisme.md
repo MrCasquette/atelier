@@ -29,9 +29,20 @@ pas le contrat.
   `/-/docs` sur le rang 1, applique ses migrations au boot et refuse de démarrer sans
   `DATABASE_URL`. `product-isolation` garde enfin une vraie frontière.
 
+  **Le contrat de faute est fait** (2026-08-28) : `@prisme/core` compose `PrismeResource` — les vingt
+  ressources des huit paquets partagés, aucune de commerce —, `PrismeRank`, et instancie la fabrique
+  du socle ([ADR-0072](../decisions/ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md)).
+  `apps/prisme-api` le décrit en TypeBox sous quatre gardes de compilation et le publie comme modèle
+  nommé. Prisme peut donc monter une route partagée
+  ([ADR-0069](../decisions/ADR-0069-une-route-partagee-recoit-une-decision.md) §3).
+
+  Une seule anticipation y est assumée et attend sa mesure : `PrismeRank` déclare `first_rank` alors
+  qu'aucune clé de rôle de premier rang n'existe encore côté Prisme — c'est l'auth admin qui le
+  vérifiera.
+
   Restent, dans cet ordre : **auth admin** (et l'extraction des en-têtes de sécurité, dont c'est la
-  deuxième occurrence), **le contrat de faute de Prisme** — celui d'Échoppe appartient à Échoppe
-  ([ADR-0050](../decisions/ADR-0050-exception-jamais-reponse-http.md)) —, puis **une page, une entité, un média**.
+  deuxième occurrence), le **gestionnaire d'erreurs** qui convertit une exception vers ce contrat,
+  puis **une page, une entité, un média**.
 - [ ] 🟠 **Décider si les en-têtes de sécurité deviennent un paquet partagé.** Le plugin d'Échoppe
   est product-agnostique ; `prisme-api` en aura besoin au premier écran. Ne pas le copier.
 - [ ] 🟠 **Sortir `elysia` des paquets partagés** — cinq paquets le déclarent

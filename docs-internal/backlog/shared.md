@@ -209,6 +209,23 @@ c'est la ligne qui suit, et c'est un autre sujet.
 
 ## Architecture et contrats
 
+- [ ] 🟠 **Trancher la factorisation du schéma de faute.** Deuxième occurrence réelle depuis le
+  2026-08-28 : `apps/echoppe-api/src/lib/fault-schema.ts` et `apps/prisme-api/src/lib/fault-schema.ts`
+  décrivent les **vingt-sept mêmes membres** en TypeBox, à leur vocabulaire près. Le geste est celui
+  d'[ADR-0072](../decisions/ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md) — une fabrique qui
+  reçoit `resourceSchema` et `rankSchema` —, et son domicile serait `@repo/http`, où TypeBox est déjà
+  la raison d'être.
+
+  **Ce qui empêche de le faire les yeux fermés, et qui est mesuré** : Échoppe intercale ses deux
+  codes de commerce *au milieu* de l'union (positions 5 et 17). Une fabrique les rejetterait à la
+  fin, et l'ordre des membres est matérialisé dans `packages/echoppe-client/src/openapi.ts` — un
+  artefact **publié**. Le changement est cosmétique (une union TypeScript n'a pas d'ordre) mais
+  visible : régénération des types figés et changeset. C'est ce qu'ADR-0070 §3 range hors de « le
+  déplacement ne se voit pas du dehors », donc c'est une décision, pas un refactor.
+
+  Second point à instruire : le README de `@repo/http` borne son périmètre à ce qu'ADR-0050 laisse à
+  la frontière **une fois retirée la faute**. Y faire entrer le schéma de la faute demande de dire
+  si cette phrase visait la faute ou son vocabulaire.
 - [ ] 🟠 **Trancher l'injection DB** dans un ADR : singleton, factory de service, contexte de requête
   et unité transactionnelle. **Pendant** Prisme, pas avant : c'est la décision de forme qui a besoin
   du second consommateur pour être bien prise, et le vertical slice est son terrain d'épreuve.
