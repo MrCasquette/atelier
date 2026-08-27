@@ -120,6 +120,7 @@
       "dependencies": {
         "@elysiajs/openapi": "^1.4.15",
         "@prisme/core": "workspace:*",
+        "@repo/auth": "workspace:*",
         "@repo/db": "workspace:*",
         "@repo/http": "workspace:*",
         "elysia": "^1.4.29",

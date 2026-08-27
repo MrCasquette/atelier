@@ -1,8 +1,7 @@
 import { faults } from '@echoppe/core';
 import { getSessionFromToken } from '@repo/auth';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '@repo/http';
-import { cookieValue } from '../../lib/cookie';
+import { cookieValue, faultBody } from '@repo/http';
 
 // Ce qui reste du transport : le nom du cookie, son schéma, et la macro qui refuse en 401. La
 // lecture de session vit dans `@repo/auth` (ADR-0044).

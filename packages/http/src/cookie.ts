@@ -1,3 +1,9 @@
+// Le pot à cookies d'Elysia, franchi une fois pour toutes.
+//
+// Rien ici ne connaît de produit : un cookie est du transport. Ces deux fonctions ont vécu dans
+// l'application d'Échoppe faute d'ailleurs ; Prisme en a besoin dès sa première session, et c'est
+// la deuxième occurrence qui les amène ici plutôt qu'une copie.
+
 /**
  * Lecture d'un cookie par son nom, vérifiée.
  *

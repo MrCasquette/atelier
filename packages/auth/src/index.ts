@@ -24,6 +24,7 @@ export {
   invalidatePermissionCache,
   invalidateSystemRoleCache,
 } from './permission-cache';
+export { bootstrapOwner, type OwnerBootstrapProduct } from './owner-bootstrap';
 export {
   type Authority,
   createPrincipalRegistry,

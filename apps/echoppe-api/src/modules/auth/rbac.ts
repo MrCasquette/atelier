@@ -16,7 +16,7 @@ import {
   type SessionUser,
 } from '@repo/auth';
 import { Elysia } from 'elysia';
-import { faultBody } from '@repo/http';
+import { faultBody, readableCookies } from '@repo/http';
 import { resolveApiKey } from '../api-key/service';
 import {
   CUSTOMER_COOKIE_NAME,
@@ -24,7 +24,6 @@ import {
   type SessionCustomer,
 } from './customer-session';
 import { COOKIE_NAME } from './session';
-import { readableCookies } from '../../lib/cookie';
 
 export type { PermissionSet };
 

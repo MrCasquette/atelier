@@ -6,8 +6,7 @@ import {
   listEntityRows,
 } from '@repo/entities';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '@repo/http';
-import { getPaginationParams, paginationQuery } from '@repo/http';
+import { faultBody, getPaginationParams, paginationQuery } from '@repo/http';
 import { withNotFound } from '../../../lib/response';
 import { models } from '../../../model';
 

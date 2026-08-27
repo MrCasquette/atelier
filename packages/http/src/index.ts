@@ -13,6 +13,7 @@
 // qu'ADR-0069 §2 interdit est l'inverse : un produit qui injecte un plugin DANS un paquet de routes,
 // que la mesure a montré intypable sans casse. Rien de générique ne traverse ici.
 
+export { cookieValue, readableCookies } from './cookie';
 export { faultBody } from './fault';
 export {
   DEFAULT_LIMIT,
