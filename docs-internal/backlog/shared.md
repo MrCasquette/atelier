@@ -307,6 +307,10 @@ circonstancielle plutôt que sur une garde.
   une ligne. Recopier ferait deux sources qui divergent, et chargerait le contexte de ce qu'un lien
   suffit à atteindre.
 
+  Analyse transmise à la session qui la prendra :
+  [brief](../audits/brief-convention-documentation.md) — d'où vient le besoin, ce qui est déjà
+  instruit, et les trois pièges.
+
   **Et dans le même geste, solder le contexte existant** — mémoires et instructions accumulées : ce
   qui est périmé, ce qui a été absorbé par le dépôt (une mémoire qui redit un ADR ne sert plus), ce
   qui n'est pas activable. Le critère est celui du dépôt, transposé : une mémoire garde le *pourquoi*
