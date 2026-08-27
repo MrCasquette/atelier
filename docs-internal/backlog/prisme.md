@@ -70,6 +70,29 @@ pas le contrat.
 
 ## Décisions encore nécessaires
 
+- **Le mode d'identité reste ouvert, et c'est délibéré.**
+  [ADR-0051](../decisions/ADR-0051-garde-credentials.md) — *proposé*, jamais accepté — dit que le
+  choix entre garde locale, OIDC et service géré « se fait sur le premier chantier qui présente
+  effectivement les deux usages ». **Ce déclencheur a tiré le 2026-08-28**, et la décision a été
+  déclinée sciemment : Prisme est au stade du MVP, où il prouve l'architecture et non le contrat,
+  et arbitrer la garde des credentials demande des entrées qui n'existent pas encore — des
+  marchands réels et une offre Cloud.
+
+  **Ce qui rend le report peu coûteux est structurel, pas optimiste** : le mode vit derrière une
+  couture qui existe déjà et sert quatre fois. `@repo/auth` expose un registre de résolveurs de
+  principal ; Échoppe y enregistre `apikey`, `admin`, `customer` et un repli `public`. Un mode OIDC
+  serait un **cinquième résolveur** — il ne toucherait ni le RBAC, ni les permissions, ni les
+  gardes, ni les surfaces de routes.
+
+  **Ce qui le rendrait coûteux, et qu'on ne fait donc pas** : le §8 du même ADR — scinder identité
+  du site, identité humaine, authentification et RBAC. Tant que la décision dort, les frontières de
+  paquets ne bougent pas.
+
+  À rouvrir quand l'un de ces trois faits apparaît : un marchand réel, une offre Cloud instruite, ou
+  un besoin de MFA.
+
+
+
 - [ ] 🟠 Granularité de remplacement du rendu futur : par type de champ, par entité ou les deux.
 - [ ] 🟠 Emplacement de la liste des langues et localisation éventuelle des statuts.
 - [ ] 🟠 Mécanisme de prévisualisation des brouillons.
