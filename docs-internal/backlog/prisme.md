@@ -40,11 +40,30 @@ pas le contrat.
   qu'aucune clé de rôle de premier rang n'existe encore côté Prisme — c'est l'auth admin qui le
   vérifiera.
 
-  Restent, dans cet ordre : **auth admin** (et l'extraction des en-têtes de sécurité, dont c'est la
-  deuxième occurrence), le **gestionnaire d'erreurs** qui convertit une exception vers ce contrat,
-  puis **une page, une entité, un média**.
-- [ ] 🟠 **Décider si les en-têtes de sécurité deviennent un paquet partagé.** Le plugin d'Échoppe
-  est product-agnostique ; `prisme-api` en aura besoin au premier écran. Ne pas le copier.
+  **L'auth d'administration est faite** (2026-08-28), sur la garde locale existante : `@prisme/core`
+  compose son vocabulaire RBAC — onze ressources, aucune marchande —, `prisme-api` enregistre ses
+  principaux (`admin`, plus le repli `public`), expose `/auth/login`, `/auth/me`, `/auth/logout`, et
+  amorce son propriétaire par `admin:create` (ADR-0057). Trois extractions de deuxième occurrence
+  l'ont accompagnée plutôt qu'une copie : les en-têtes de sécurité et les aides cookie vers
+  `@repo/http`, le déroulé d'amorçage vers `@repo/auth`. Un test de bout en bout ouvre, lit et ferme
+  une session sur un vrai serveur.
+
+  **Ce qui lui manque, sciemment**, et qui n'est pas dans les routes par oubli :
+  - **la limitation de débit sur `/auth/login`.** Celle d'Échoppe s'adosse à Redis et retombe en
+    *fail-open* sans lui ; Prisme n'a pas de Redis et la décision est suspendue. La brancher telle
+    quelle donnerait l'apparence d'une garde sans la garde. **C'est la lacune la plus sérieuse du
+    lot** : la connexion est aujourd'hui exposée au bourrinage.
+  - **le journal d'audit.** La table est dans les migrations ; le service vit encore chez Échoppe,
+    mêlé à un vocabulaire d'actions marchand. Extraction, pas copie.
+  - **le résolveur de clé d'API.** Ses routes n'existent pas, donc rien ne peut émettre de clé.
+  - **l'acceptation d'invitation** (ADR-0048) : pas encore de parcours d'invitation.
+
+  Restent, dans cet ordre : le **gestionnaire d'erreurs** qui convertit une exception vers le contrat
+  de faute, puis **une page, une entité, un média**.
+- [x] 🟠 ~~**Décider si les en-têtes de sécurité deviennent un paquet partagé.**~~ Fait le
+  2026-08-28 : le plugin rejoint `@repo/http`, dont la charte se précise — elle exclut les routes,
+  et un plugin concret qui ne connaît aucun vocabulaire y a sa place. Ce qu'ADR-0069 §2 interdit est
+  l'inverse, un produit qui INJECTE un plugin dans un paquet de routes.
 - [ ] 🟠 **Sortir `elysia` des paquets partagés** — cinq paquets le déclarent
   (`fields`, `entities`, `menus`, `pages`, `pages-registry`) et sept fichiers l'importent. Un paquet
   partagé qui exige Elysia ne peut pas servir un produit qui n'est pas une API Elysia : c'est une
@@ -69,6 +88,11 @@ pas le contrat.
   lecture depuis un front personnalisé.
 
 ## Décisions encore nécessaires
+
+- [ ] 🔴 **Limiter le débit de `/auth/login`.** Ouvert par l'auth admin du 2026-08-28 : la route
+  existe sans garde, parce que celle d'Échoppe suppose Redis et que la décision Redis pour Prisme est
+  suspendue. Trois voies — monter Redis pour Prisme, se doter d'un compteur en base, ou n'accepter
+  aucune connexion tant qu'un compteur n'existe pas. À trancher avant toute exposition réseau.
 
 - **Le mode d'identité reste ouvert, et c'est délibéré.**
   [ADR-0051](../decisions/ADR-0051-garde-credentials.md) — *proposé*, jamais accepté — dit que le
