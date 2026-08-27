@@ -5,4 +5,5 @@
 // pouvoir le dire. Voir README.md.
 
 export * from './fault.js';
+export * from './faults.js';
 export * from './utils/index.js';

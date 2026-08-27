@@ -8,7 +8,7 @@
 export * from './adapters/payment';
 // Shipping adapters
 export * from './adapters/shipping';
-export * as faults from './constants/fault';
+export { faults } from './constants/fault';
 export type {
   CommerceResource,
   EchoppeErrorResponse,

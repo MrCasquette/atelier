@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import * as faults from './fault';
+import { faults } from './fault';
 import type { EchoppeFault, EchoppeFaultCode } from './fault-resources';
 
 // Ce qu'on vérifie ici n'est pas que `notFound('product')` rend `{ code: 'not_found' }` — le type le
