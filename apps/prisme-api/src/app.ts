@@ -2,6 +2,7 @@ import { openapi } from '@elysiajs/openapi';
 import { securityHeaders } from '@repo/http';
 import { Elysia } from 'elysia';
 import { models } from './model';
+import { authAdminRoutes } from './modules/auth/admin';
 
 // Application Elysia PURE : construction des routes et plugins, sans aucun effet de bord de
 // bootstrap — ni `listen`, ni migrations, ni timers (cf. `index.ts`). Importable telle quelle dans
@@ -34,7 +35,10 @@ export const app = new Elysia()
           version: '0.0.0',
           description: 'CMS headless config-as-code',
         },
-        tags: [{ name: 'General', description: 'Informations générales' }],
+        tags: [
+          { name: 'General', description: 'Informations générales' },
+          { name: 'Auth', description: 'Session d’administration' },
+        ],
       },
     }),
   )
@@ -43,6 +47,7 @@ export const app = new Elysia()
   })
   .get('/-/health', () => ({ status: 'ok', timestamp: new Date().toISOString() }), {
     detail: { tags: ['General'], summary: 'Health check' },
-  });
+  })
+  .use(authAdminRoutes);
 
 export type App = typeof app;

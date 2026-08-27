@@ -37,3 +37,11 @@ export type {
   PrismeRank,
   PrismeResource,
 } from './constants/fault-resources';
+
+// ── Le vocabulaire RBAC (ADR-0038) ─────────────────────────────────────────────────────────────
+export {
+  RESOURCE_LIST,
+  RESOURCES,
+  type ProtectedResource,
+  type Resource,
+} from './constants/resources';
