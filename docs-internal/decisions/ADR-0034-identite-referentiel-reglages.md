@@ -1,6 +1,6 @@
 # ADR-0034 — Identité, référentiel et réglages : ce que l'outil possède
 
-Statut : accepté, partiellement amendé · 2026-08-02
+Statut : accepté · 2026-08-02 · corrigé par [ADR-0040](./ADR-0040-identite-site-entite-legale.md)
 Portée : socle, échoppe
 
 > **Amendé le 2026-08-04 par [ADR-0040](./ADR-0040-identite-site-entite-legale.md).** La décision

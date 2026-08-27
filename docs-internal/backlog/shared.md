@@ -280,12 +280,27 @@ circonstancielle plutôt que sur une garde.
 
 ## Documentation et gouvernance
 
+- [ ] 🟡 **Retirer les affirmations datées des supports remplaçables.** Une convention se remplace, un
+  journal ne se réécrit pas : la mesure appartient à l'ADR, la règle à la convention
+  ([ADR-0068](../decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)). Or
+  `conventions.md` § Gestion des erreurs porte « Mesuré une fois, à quatre cent quatre erreurs »,
+  « **Migration terminée** », « le webhook **rendait** 400 sur une panne de base ». Dans six mois
+  personne ne saura s'il faut les mettre à jour ou les supprimer.
+
+  **Non dérivable, donc non gardable** : la garde produirait du faux positif. Se livre en diff, par
+  passe, et la règle s'écrit pour qu'on sache quoi retirer.
+
 - [ ] 🟠 **Écrire la garde de dérive documentaire**, et elle seule. Son périmètre est **clos** par
   [ADR-0060 § 4](../decisions/ADR-0060-natures-de-la-documentation.md) : une affirmation n'est gardée que
   si elle est **dérivable** (sa négation se détecte sans jugement) **et volatile**. Cinq vérifications,
   pas une de plus — tout lien pointe vers un fichier existant ; tout chemin cité dans `architecture/`
   existe ; la liste des paquets d'`overview.md` correspond aux paquets découverts ; toute commande
   citée existe dans les `scripts` ; une dépendance annoncée absente l'est vraiment.
+
+  **Une sixième s'y ajoute**, la seule qu'ADR-0071 rende dérivable : dans le champ `Statut` d'une
+  décision et dans sa cellule d'index, une relation appartient à l'union close — `précisé par`,
+  `corrigé par`, `remplacé par`, `déprécié` — et nomme toujours sa cible, `déprécié` excepté. Elle ne
+  s'applique qu'à ces deux endroits : la prose des décisions n'est pas gouvernée.
 
   Le brouillon de la première vérification a servi pendant la redistribution (une quinzaine de lignes,
   jetées depuis). Comme toute garde du dépôt, elle **découvre** : aucune liste de fichiers en dur.

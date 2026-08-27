@@ -131,12 +131,59 @@ fichier, et sa durée de vie décide de sa destination :
 
 | Nature du détail | Où | Durée de vie |
 |---|---|---|
-| Une décision et ses raisons | un ADR | permanent — amendé, jamais supprimé |
+| Une décision et ses raisons | un ADR | permanent — précisé, jamais supprimé |
 | Une règle de conception réutilisable | ce fichier | permanent |
 | Un relevé, un plan de travail, un audit | une note dans `docs-internal/` | **supprimée avec la tâche** |
 
 La troisième ligne est celle qui se perd de vue : une note de chantier n'a pas vocation à survivre
 au chantier. Elle est citée par la tâche qui la motive, et elle part avec elle.
+
+## Tenue de la documentation
+
+Quelles natures existent et quand un dossier se crée sont des décisions
+([ADR-0060](./decisions/ADR-0060-natures-de-la-documentation.md),
+[ADR-0068](./decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)). Comment on écrit
+dedans est une convention, et vit donc ici — comme la tenue des backlogs ci-dessus.
+
+### Un ADR n'est dû que si la décision ferme une alternative
+
+Le critère : **quelqu'un de raisonnable prendrait-il l'autre chemin ?** Si oui, le choix a un
+*pourquoi* qui se perd, et il va au journal. Sinon, c'est une règle de pratique — elle s'écrit
+directement ici, sans entrée de journal.
+
+Sans ce filtre, tout finit en ADR, parce que le journal est le seul endroit qui *paraisse* faire
+autorité. Il ne l'est pas : l'autorité migre par renvoi (ADR-0068 §8), et une règle vit là où on la
+cherche, pas là où elle est née.
+
+### Une affirmation datée ne vit pas dans un support remplaçable
+
+Un journal ne se réécrit pas ; ce fichier, `architecture/` et `glossaire.md` se **remplacent**. Donc
+la mesure, le récit et l'état d'avancement appartiennent à l'ADR ; seule la règle vient ici, au
+présent, sans date.
+
+Le symptôme est reconnaissable : une phrase dont personne ne saura, dans six mois, s'il faut la
+mettre à jour ou la supprimer — « migration terminée », « mesuré à N erreurs », « le webhook rendait
+400 ». Elle se retire, et son pointeur reste.
+
+**Cette règle n'est pas gardable** : la détecter demande un jugement, et
+[ADR-0060 §4](./decisions/ADR-0060-natures-de-la-documentation.md) interdit d'élargir une garde à ce
+qui n'est pas dérivable. Elle se tient à la relecture, par passes livrées en diff.
+
+### Convention ou spécification : le test
+
+Les deux natures parlent du même sujet sans se périmer — « où placer un code de faute » est une
+convention, « quels codes le contrat contient » est une spécification. Ce qui les sépare n'est pas le
+sujet :
+
+| | Convention | Spécification |
+|---|---|---|
+| S'adresse à | qui **écrit** du code | qui doit savoir **ce qui tient** |
+| Forme | impérative — « fais ceci ainsi » | déclarative — « ceci est garanti » |
+| Se viole | oui, par un humain qui écrit mal | non : c'est vrai, ou c'est un bug |
+
+Une spécification s'écrit **depuis le code et ses verrous**, jamais par copie d'une section de
+journal, et de préférence sur deux instanciations plutôt qu'une — décrite sur un seul cas, elle
+promeut un particulier au rang de garantie.
 
 ## Où vit un fichier
 
@@ -298,11 +345,11 @@ local, et distribue aux organisms. Même convention de bannières que les compos
   Un code qui nomme une chose qu'un autre produit n'a pas — une variante, une personnalisation
   marchande — n'a rien à faire dans le socle : il obligerait l'autre à l'annoncer dans son contrat
   publié sans jamais l'émettre.
-- **Une frontière se paramètre sur LA FAUTE, jamais sur le vocabulaire dont elle est faite.** Corps
-  d'erreur, dépendances d'un paquet de routes, schéma injecté : la contrainte est « ceci porte un
-  `code` », pas `Fault<Ressource, Rang>`. L'axe du socle est l'axe naturel et il est faux — dès qu'un
-  produit compose, son union est plus large que celle du socle et ne s'y range plus. Mesuré une fois,
-  à quatre cent quatre erreurs.
+- **Une frontière se paramètre sur LA FAUTE, jamais sur le vocabulaire dont elle est faite**
+  ([ADR-0070](./decisions/ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md)). Corps d'erreur,
+  dépendances d'un paquet de routes, schéma injecté : la contrainte est « ceci porte un `code` », pas
+  `Fault<Ressource, Rang>`. L'axe du socle est l'axe naturel, et il est faux : dès qu'un produit
+  compose, son union est plus large que celle du socle et ne s'y range plus.
 
 ## Frontière de validation
 

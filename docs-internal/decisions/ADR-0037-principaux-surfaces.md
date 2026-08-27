@@ -1,6 +1,6 @@
 # ADR-0037 — Principaux, surfaces et sessions : un registre plutôt qu'une union fermée
 
-Statut : accepté, partiellement amendé · 2026-08-02 (amendé le 2026-08-04)
+Statut : accepté · 2026-08-02 · amendé en place le 2026-08-04
 Portée : auth
 
 > Amende [ADR-0008](./ADR-0008-auth-sessions.md), dont le mécanisme — sessions Postgres, cookie
