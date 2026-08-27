@@ -66,6 +66,13 @@ de TypeBox vaut « valeur hors liste » pour un `enum` et « mauvais type » pou
 discrimine alors par la **forme** de la donnée, jamais par un nom. Et une échelle mesurée reste
 **additive** : on l'étend quand un cas neuf apparaît, on ne l'élargit pas d'avance.
 
+**Un vocabulaire fermé se fixe à la FABRIQUE, jamais à l'appel**
+([ADR-0072](./decisions/ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md)). Dès qu'un paquet du
+socle offre à un produit de fermer un vocabulaire, l'API est une fabrique instanciée une fois —
+`createFaults<Ressource, Rang>()`, `createPrincipalRegistry<Identity>()` —, pas une fonction
+générique appelée n fois. Le critère est mécanique : **un paramètre de type qui apparaît dans un
+argument s'infère depuis cet argument**, donc ne ferme rien. Mesuré : `notFound('nawak')` compile.
+
 ## L'outillage découvre, il n'énumère pas
 
 Une garde, un script racine ou un workflow ne doit **jamais** contenir la liste des workspaces,
@@ -389,6 +396,10 @@ local, et distribue aux organisms. Même convention de bannières que les compos
   dépendances d'un paquet de routes, schéma injecté : la contrainte est « ceci porte un `code` », pas
   `Fault<Ressource, Rang>`. L'axe du socle est l'axe naturel, et il est faux : dès qu'un produit
   compose, son union est plus large que celle du socle et ne s'y range plus.
+- **Les constructeurs de la forme vivent au socle, dans une fabrique** que le produit instancie sur
+  son vocabulaire avant d'y joindre les siens
+  ([ADR-0072](./decisions/ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md)). Ils rendent le membre
+  précis qu'ils bâtissent, et le verrou d'exhaustivité reste dans le produit.
 
 ## Frontière de validation
 

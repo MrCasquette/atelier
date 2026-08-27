@@ -1,6 +1,6 @@
 # ADR-0070 — Un produit compose son vocabulaire de fautes
 
-Statut : accepté · 2026-08-27
+Statut : accepté · 2026-08-27 · précisé par [ADR-0072](./ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md) (la fabrique de constructeurs)
 Portée : socle
 Type : Convention
 
