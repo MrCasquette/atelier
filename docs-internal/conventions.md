@@ -293,6 +293,16 @@ local, et distribue aux organisms. Même convention de bannières que les compos
 - **Les règles de conception d'une faute** (unité migrable, classement par la garde, opérandes
   minimaux, réduction selon l'audience) sont consolidées en
   [ADR-0050 §7](./decisions/ADR-0050-exception-jamais-reponse-http.md).
+- **Un produit COMPOSE son vocabulaire de fautes** : le socle porte la forme et les codes qui valent
+  pour tous, le produit unit les siens ([ADR-0070](./decisions/ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md)).
+  Un code qui nomme une chose qu'un autre produit n'a pas — une variante, une personnalisation
+  marchande — n'a rien à faire dans le socle : il obligerait l'autre à l'annoncer dans son contrat
+  publié sans jamais l'émettre.
+- **Une frontière se paramètre sur LA FAUTE, jamais sur le vocabulaire dont elle est faite.** Corps
+  d'erreur, dépendances d'un paquet de routes, schéma injecté : la contrainte est « ceci porte un
+  `code` », pas `Fault<Ressource, Rang>`. L'axe du socle est l'axe naturel et il est faux — dès qu'un
+  produit compose, son union est plus large que celle du socle et ne s'y range plus. Mesuré une fois,
+  à quatre cent quatre erreurs.
 
 ## Frontière de validation
 
