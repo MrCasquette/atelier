@@ -17,7 +17,7 @@
 // dans lequel les gardes s'appliquent. C'est cela, le contrat.
 
 import { faultBody, successSchema, withCrudErrors } from '@repo/http';
-import type { ErrorResponse, Fault, ValidationIssue } from '@repo/shared';
+import type { ValidationIssue } from '@repo/shared';
 import { Elysia, t, type TSchema } from 'elysia';
 import {
   createPage,
@@ -38,13 +38,16 @@ export type PageAdminAction = 'read' | 'create' | 'update' | 'delete';
  * Structurel, et non `typeof faults` : le paquet réclame les trois constructeurs qu'il appelle, pas
  * les trente du produit. Un produit qui n'a pas encore de commerce satisfait ce contrat.
  *
- * `R` et `K` restent ouverts et traversent : ce que la route rend porte le vocabulaire FERMÉ du
- * produit, sinon `resource` redeviendrait une chaîne en aval et plus rien ne serait énumérable.
+ * `F` est LA FAUTE du produit, pas le vocabulaire dont elle est faite. `Fault<R, K>` serait le
+ * réflexe et il est faux : un produit COMPOSE son type de faute — le socle plus ce que son domaine
+ * ajoute (ADR-0058) —, donc son union est plus large que celle du socle et ne s'y range pas. Le
+ * paquet n'a de toute façon pas à savoir de quoi une faute est faite : il en réclame trois, et rend
+ * ce qu'on lui a donné.
  */
-export type PageAdminFaults<R extends string, K extends string> = {
-  notFound(resource: 'page' | 'section'): Fault<R, K>;
-  alreadyExists(resource: 'page', field: string): Fault<R, K>;
-  validationFailed(details: ValidationIssue[]): Fault<R, K>;
+export type PageAdminFaults<F> = {
+  notFound(resource: 'page' | 'section'): F;
+  alreadyExists(resource: 'page', field: string): F;
+  validationFailed(details: ValidationIssue[]): F;
 };
 
 /** Ce qu'une requête présente pour être autorisée. Aucune forme Elysia : deux sacs de chaînes. */
@@ -63,12 +66,12 @@ export type PageAdminCredentials = {
  * Le produit prouve déjà cette égalité de son côté par une garde de compilation
  * (`ContractGuards`) : le schéma décrit exactement la faute qu'il émet.
  */
-export type ErrorResponseSchema<R extends string, K extends string> = TSchema & {
-  static: ErrorResponse<R, K>;
+export type ErrorResponseSchema<F> = TSchema & {
+  static: { fault: F; incident?: string };
 };
 
-export type PageAdminDeps<R extends string, K extends string> = {
-  readonly faults: PageAdminFaults<R, K>;
+export type PageAdminDeps<F> = {
+  readonly faults: PageAdminFaults<F>;
   /**
    * Le produit décide si cette requête a le droit ; le paquet ne sait pas comment.
    *
@@ -84,7 +87,7 @@ export type PageAdminDeps<R extends string, K extends string> = {
   readonly authorize: (
     action: PageAdminAction,
     credentials: PageAdminCredentials,
-  ) => Promise<Fault<R, K> | null>;
+  ) => Promise<F | null>;
   /**
    * Le schéma du corps d'erreur du produit, que le paquet enregistre sous `ErrorResponse`.
    *
@@ -93,7 +96,7 @@ export type PageAdminDeps<R extends string, K extends string> = {
    * un schéma en ligne : un nom de modèle devient un `$ref` unique dans l'OpenAPI — sans lui,
    * l'union entière serait recopiée dans CHAQUE réponse d'erreur de chaque route.
    */
-  readonly errorResponseSchema: ErrorResponseSchema<R, K>;
+  readonly errorResponseSchema: ErrorResponseSchema<F>;
 };
 
 const uuidParam = t.Object({ id: t.String({ format: 'uuid' }) });
@@ -157,11 +160,11 @@ const pagePatchBody = t.Object({
  * Le page builder côté administration. Les sections sont remplacées d'un bloc via PUT (façon « save
  * de la dynamic zone ») : plus simple et atomique que du CRUD granulaire de sections.
  */
-export function pageAdminRoutes<R extends string, K extends string>({
+export function pageAdminRoutes<F extends { code: string }>({
   faults,
   authorize,
   errorResponseSchema,
-}: PageAdminDeps<R, K>) {
+}: PageAdminDeps<F>) {
 
   return (
     new Elysia({

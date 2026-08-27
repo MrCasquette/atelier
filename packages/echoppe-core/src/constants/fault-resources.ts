@@ -6,7 +6,7 @@ import type { IdentityResource } from '@repo/identity';
 import type { MenusResource } from '@repo/menus';
 import type { PagesResource } from '@repo/pages';
 import type { ReferencesResource } from '@repo/references';
-import type { ErrorResponse, Fault } from '@repo/shared';
+import type { Fault } from '@repo/shared';
 
 // Le vocabulaire de ressources d'Échoppe, tel qu'une faute le nomme (ADR-0050).
 //
@@ -85,14 +85,57 @@ export type EchoppeRank =
   | 'first_rank';
 
 /**
- * La forme du socle, instanciée sur les deux vocabulaires d'Échoppe.
+ * Ce que le COMMERCE ajoute au vocabulaire de fautes du socle.
+ *
+ * Deux codes qui ont vécu dans `@repo/shared` par ordre d'écriture, comme le page-builder et les
+ * champs avant eux (ADR-0058). Ils n'y avaient rien à faire : `variant` est une ligne de catalogue,
+ * la personnalisation est un attribut marchand — un CMS n'a ni l'un ni l'autre. Tant qu'Échoppe
+ * était seul à instancier `Fault`, le défaut ne coûtait rien ; il coûte dès qu'un second produit
+ * compose, puisque la garde du schéma l'obligerait à ANNONCER dans son contrat publié des codes
+ * qu'il n'émettra jamais.
+ *
+ * Le socle garde la forme, le produit ajoute son vocabulaire — par UNION, jamais par élargissement
+ * d'un paramètre : un troisième paramètre de `Fault` ferait porter au socle le fait qu'il existe des
+ * codes qu'il ne connaît pas, ce qui est exactement ce qu'on lui retire ici.
+ */
+export type CommerceFault =
+  /**
+   * `variant` identifie CE dont le stock manque, et il est obligatoire : « stock insuffisant » sans
+   * dire de quoi ne désigne rien — deux quantités ne sont pas une faute complète. Même structure
+   * qu'`in_use`, qui porte `resource` et `usedBy` sans que l'un soit facultatif.
+   *
+   * Il n'est pas nommé `resource` : ce n'est pas une valeur du vocabulaire de fautes mais
+   * l'identifiant d'une ligne. Et il ne porte pas le NOM du produit, qui est une donnée marchande —
+   * la surface a affiché le panier, elle retrouve le libellé depuis l'identifiant.
+   */
+  | { code: 'insufficient_stock'; variant: string; available: number; requested: number }
+  /**
+   * Une valeur de personnalisation est refusée (ADR-0010). `field` est l'IDENTIFIANT du champ,
+   * jamais son libellé : celui-ci est saisi par le marchand, et la surface qui rend le message a
+   * déjà la déclaration — elle a affiché le formulaire — donc elle retrouve seule le libellé et le
+   * `maxLength`. Rien de ce que le marchand administre ne traverse le contrat, et aucun opérande
+   * facultatif n'est nécessaire.
+   */
+  | { code: 'personalization_rejected'; field: string; reason: 'unknown' | 'required' | 'too_long' };
+
+/**
+ * La forme du socle, instanciée sur les deux vocabulaires d'Échoppe, ET son commerce.
  *
  * C'est ce que les constructeurs RENDENT, et la raison pour laquelle `Fault` est paramétré : sans
  * cette instanciation, la fermeture ne vaudrait qu'à l'entrée, et tout ce qui vit en aval —
  * le schéma qui sort sur le fil, le catalogue d'une surface — retrouverait une `string` ouverte,
  * donc rien à énumérer ni à vérifier.
  */
-export type EchoppeFault = Fault<EchoppeResource, EchoppeRank>;
+export type EchoppeFault = Fault<EchoppeResource, EchoppeRank> | CommerceFault;
+
+/**
+ * Les codes qu'Échoppe émet — les siens compris.
+ *
+ * Distinct du `FaultCode` du socle depuis que le commerce a repris ses deux codes : c'est CELUI-CI
+ * qui verrouille l'exhaustivité des constructeurs, sans quoi le verrou cesserait de couvrir
+ * précisément ce que le produit a ajouté.
+ */
+export type EchoppeFaultCode = EchoppeFault['code'];
 
 /** Ce qu'une route d'Échoppe met dans un corps d'erreur. */
-export type EchoppeErrorResponse = ErrorResponse<EchoppeResource, EchoppeRank>;
+export type EchoppeErrorResponse = { fault: EchoppeFault; incident?: string };

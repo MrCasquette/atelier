@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import type { FaultCode } from '@repo/shared';
+
 import * as faults from './fault';
-import type { EchoppeFault } from './fault-resources';
+import type { EchoppeFault, EchoppeFaultCode } from './fault-resources';
 
 // Ce qu'on vérifie ici n'est pas que `notFound('product')` rend `{ code: 'not_found' }` — le type le
 // dit déjà. Ce sont les deux propriétés que le contrat achète et que rien d'autre ne garantit :
@@ -16,11 +16,11 @@ import type { EchoppeFault } from './fault-resources';
 /**
  * Un échantillon par code, produit PAR le constructeur correspondant.
  *
- * `Record<FaultCode, …>` est le verrou : ajouter un membre à l'union sans lui donner de constructeur
+ * `Record<EchoppeFaultCode, …>` est le verrou : ajouter un membre à l'union sans lui donner de constructeur
  * ne compile plus. C'est la seule façon de tenir l'exhaustivité — une liste écrite à la main se
  * périme en silence.
  */
-const SAMPLES: Record<FaultCode, EchoppeFault> = {
+const SAMPLES: Record<EchoppeFaultCode, EchoppeFault> = {
   not_found: faults.notFound('product'),
   already_exists: faults.alreadyExists('product', 'slug'),
   in_use: faults.inUse('option', 'variant'),

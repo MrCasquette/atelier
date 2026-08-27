@@ -151,16 +151,6 @@ export type Fault<R extends string = string, K extends string = string> =
   | { code: 'in_use'; resource: R; usedBy: R }
   /** L'état courant interdit la transition demandée. */
   | { code: 'invalid_state'; resource: R; current: string; expected: string }
-  /**
-   * `variant` identifie CE dont le stock manque, et il est obligatoire : « stock insuffisant » sans
-   * dire de quoi ne désigne rien — deux quantités ne sont pas une faute complète. Même structure
-   * qu'`in_use`, qui porte `resource` et `usedBy` sans que l'un soit facultatif.
-   *
-   * Il n'est pas nommé `resource` : ce n'est pas une valeur du vocabulaire de fautes mais
-   * l'identifiant d'une ligne. Et il ne porte pas le NOM du produit, qui est une donnée marchande —
-   * la surface a affiché le panier, elle retrouve le libellé depuis l'identifiant.
-   */
-  | { code: 'insufficient_stock'; variant: string; available: number; requested: number }
   /** Aucune identité présentée, ou session expirée — les deux sont indiscernables pour l'appelant. */
   | { code: 'unauthenticated' }
   /**
@@ -222,18 +212,6 @@ export type Fault<R extends string = string, K extends string = string> =
    * valide. Et la mesure ne montre aucune autre garde de ce genre dans le dépôt.
    */
   | { code: 'redirect_url_rejected'; field: string }
-  /**
-   * Une valeur de personnalisation est refusée (ADR-0010). `field` est l'IDENTIFIANT du champ,
-   * jamais son libellé : celui-ci est saisi par le marchand, et la surface qui rend le message a
-   * déjà la déclaration — elle a affiché le formulaire — donc elle retrouve seule le libellé et le
-   * `maxLength`. Rien de ce que le marchand administre ne traverse le contrat, et aucun opérande
-   * facultatif n'est nécessaire (cf. le critère plus haut).
-   */
-  | {
-      code: 'personalization_rejected';
-      field: string;
-      reason: 'unknown' | 'required' | 'too_long';
-    }
   /**
    * La cardinalité déclarée d'une entité interdit cette écriture : un singleton a déjà sa ligne.
    *
