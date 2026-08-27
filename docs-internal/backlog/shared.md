@@ -226,6 +226,20 @@ c'est la ligne qui suit, et c'est un autre sujet.
   Second point à instruire : le README de `@repo/http` borne son périmètre à ce qu'ADR-0050 laisse à
   la frontière **une fois retirée la faute**. Y faire entrer le schéma de la faute demande de dire
   si cette phrase visait la faute ou son vocabulaire.
+- [ ] 🟡 **`@repo/http` traîne `@repo/db`, donc son client.** Découvert le 2026-08-28 en montant
+  `securityHeaders` dans `prisme-api` : importer le plugin d'en-têtes fait instancier le client
+  Drizzle, parce que `pagination.ts` prend six aides de requête (`asc`, `eq`, `inArray`…) au barrel
+  de `@repo/db`, lequel réexporte aussi `client.ts` — qui refuse une `DATABASE_URL` absente.
+
+  Conséquence contournée, pas réparée : `apps/prisme-api` a dû se doter des `--env-file` de son
+  produit pour tester une application qui n'ouvre aucune connexion. Le geste est conforme (tout
+  script de sous-paquet énumère ses fichiers) mais la cause reste.
+
+  Le précédent est établi et il est bon : `@repo/pages-registry` a été scindé pour n'avoir « pas
+  `@repo/db` dans son manifeste, donc l'import ne résout même pas »
+  ([ADR-0059](../decisions/ADR-0059-nom-nu-et-prefixe-de-scission.md)). Deux voies à peser — séparer
+  le vocabulaire de requête du client dans `@repo/db`, ou sortir la pagination de `@repo/http`.
+  À traiter avec la § injection DB ci-dessous, qui touche le même nœud.
 - [ ] 🟠 **Trancher l'injection DB** dans un ADR : singleton, factory de service, contexte de requête
   et unité transactionnelle. **Pendant** Prisme, pas avant : c'est la décision de forme qui a besoin
   du second consommateur pour être bien prise, et le vertical slice est son terrain d'épreuve.
