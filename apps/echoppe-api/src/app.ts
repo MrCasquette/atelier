@@ -34,7 +34,7 @@ import { stockRoutes } from './modules/stock';
 import { taxRatesRoutes } from './modules/tax-rate';
 import { usersRoutes } from './modules/user';
 import { wishlistRoutes } from './modules/wishlist';
-import { securityHeaders } from './security-headers';
+import { securityHeaders } from '@repo/http';
 
 // Application Elysia PURE : construction des routes/plugins, sans aucun side-effect de
 // bootstrap (pas de listen, migrations ni intervals — cf. index.ts). Importable

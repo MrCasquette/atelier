@@ -8,7 +8,10 @@
 // cette propriété vaut mieux que l'économie d'un paquet (ADR-0069 §5). Elysia entre ici, où c'est
 // la raison d'être.
 //
-// Ni route, ni plugin : un paquet qui porte des routes les écrit chez lui et importe ces enveloppes.
+// Ni route : un paquet qui en porte les écrit chez lui et importe ces enveloppes. Un PLUGIN concret
+// y a en revanche sa place s'il ne connaît aucun vocabulaire — `securityHeaders` en est un. Ce
+// qu'ADR-0069 §2 interdit est l'inverse : un produit qui injecte un plugin DANS un paquet de routes,
+// que la mesure a montré intypable sans casse. Rien de générique ne traverse ici.
 
 export { faultBody } from './fault';
 export {
@@ -24,6 +27,7 @@ export {
   parseListQuery,
   sortQuery,
 } from './pagination';
+export { securityHeaders } from './security-headers';
 export {
   errorSchema,
   messageSchema,

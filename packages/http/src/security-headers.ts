@@ -1,8 +1,16 @@
 import { Elysia } from 'elysia';
 
 /**
- * Plugin ajoutant les headers de sécurité HTTP sur toutes les réponses.
- * Équivalent Elysia de helmet.js pour Express.
+ * Les en-têtes de sécurité HTTP, sur toutes les réponses. L'équivalent Elysia de helmet.js.
+ *
+ * Il ne connaît AUCUN produit, et c'est ce qui l'amène ici : les deux seuls chemins qu'il
+ * discrimine — `/-/docs` et `/-/admin` — appartiennent à l'espace réservé d'exploitation
+ * (ADR-0052), qui est partagé. Rien du commerce ni du contenu ne l'atteint.
+ *
+ * C'est un plugin CONCRET, exporté par un paquet et monté par un produit. À ne pas confondre avec
+ * ce qu'ADR-0069 §2 interdit : un produit qui INJECTE un plugin dans un paquet de routes, dont la
+ * mesure a montré qu'il ne peut être typé sans effacer l'arbre de routes ou vider le contexte des
+ * handlers. Le sens de la flèche change tout — ici rien n'est générique, donc rien n'est effacé.
  */
 export const securityHeaders = new Elysia({ name: 'security-headers' }).onBeforeHandle(
   { as: 'global' },
