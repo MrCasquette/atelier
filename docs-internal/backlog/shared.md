@@ -32,6 +32,11 @@ consommateur — dont la garde des credentials
 ([ADR-0051](../decisions/ADR-0051-garde-credentials.md)), qui conditionne explicitement son choix à deux
 usages réels.
 
+Deux tâches de la § Documentation et gouvernance passent **avant la suite du slice** (🔴) : la
+convention de documentation avec le solde du contexte agent, et l'arbitrage sur le contrat de faute.
+La première parce qu'elle conditionne la façon d'écrire tout le reste ; la seconde parce qu'elle
+décide s'il faut ajouter une couche au corpus, ce qui ne se rattrape pas après coup.
+
 Le durcissement de la § Sécurité n'attend rien et peut avancer en parallèle : il ne change aucune
 forme.
 
@@ -279,6 +284,57 @@ circonstancielle plutôt que sur une garde.
   boutique, le coût ergonomique paraît supérieur au gain.
 
 ## Documentation et gouvernance
+
+- [ ] 🔴 **Écrire la convention de documentation, et décharger le contexte de l'agent.** Deux gestes
+  qui ne valent qu'ensemble : la règle doit exister quelque part, et l'agent doit la trouver sans la
+  chercher.
+
+  **La convention** rassemble ce qui a été instruit sans jamais être écrit — comment on choisit entre
+  les natures, et comment on évite d'en ajouter une. Ce qu'elle doit porter au minimum :
+
+  - le partage **spec / convention** : *une spec parle du système, une convention parle de celui qui
+    écrit*. Deux tests qui donnent la même réponse — « se dément par un bug, ou par un diff ? » et
+    « survivrait-elle à une réécriture dans un autre langage ? » ;
+  - les **deux filtres anti-surcharge** : un document n'existe que s'il est tenu par un **verrou
+    nommé** ([ADR-0068](../decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md) §5) et
+    que **aucun fichier ne le porte à lui seul** — sinon ce fichier EST la documentation, et une page
+    n'en serait qu'une copie qui diverge ;
+  - la **date de dernière mise à jour** sur les supports remplaçables. Signal d'attention, jamais
+    certificat : une page datée d'hier peut être fausse, une page de l'an dernier peut être exacte.
+    Elle dit « regarde ici en priorité ». C'est un pointeur, donc réparable, donc admissible partout.
+
+  **La mémoire agent** ne recopie pas la convention : elle la **pointe**, avec le critère de choix en
+  une ligne. Recopier ferait deux sources qui divergent, et chargerait le contexte de ce qu'un lien
+  suffit à atteindre.
+
+  **Et dans le même geste, solder le contexte existant** — mémoires et instructions accumulées : ce
+  qui est périmé, ce qui a été absorbé par le dépôt (une mémoire qui redit un ADR ne sert plus), ce
+  qui n'est pas activable. Le critère est celui du dépôt, transposé : une mémoire garde le *pourquoi*
+  et le *critère* ; le *quoi* et l'*état* appartiennent au backlog et au code.
+
+- [ ] 🔴 **Trancher si le contrat de faute mérite une page, et laquelle.** Question ouverte, pas
+  tâche : rien ne dit encore qu'il faut écrire.
+
+  Il passe les deux filtres — trois verrous nommés (l'égalité schéma/type vérifiée à la compilation,
+  le `Record` qui verrouille l'exhaustivité des constructeurs, et `contracts:check`), et aucun fichier
+  ne dit à lui seul ce qu'est une faute ici : la forme est au socle, le vocabulaire dans chaque cœur
+  de produit, le schéma et ses gardes à l'API, les catalogues aux surfaces.
+
+  **Ce qui n'est pas tranché, c'est la nature.** ADR-0068 §5 l'annonce comme la première page de
+  `specifications/`. Mais son §2 refuse qu'un dossier naisse pour une page — *« un dossier à un
+  fichier ne range rien »* —, et son §4 garde dans `architecture/` deux sujets transverses au motif
+  que ce sont « des questions d'appartenance ». Le contrat de faute en est massivement une : qui
+  possède quels codes, qui compose quoi. Le § ci-dessous, sur les ADR obèses, va d'ailleurs déjà dans
+  ce sens — il envoie la référence d'ADR-0050 vers `architecture/`.
+
+  **Déclencheur proposé pour la nature** : `specifications/` ne naît que si **trois sujets au moins**
+  passent les deux filtres. Candidats plausibles — le contrat de faute, le modèle de droits, le cycle
+  de vie du contenu. Si seul le premier passe, la question devient « quelle page dans
+  `architecture/` », et la couche n'existe jamais.
+
+  **À instruire après le contrat de faute de Prisme**, pas avant : avec une seule instanciation, la
+  page décrirait Échoppe ; avec deux, elle décrit le système. C'est la différence entre une référence
+  et une spec.
 
 - [ ] 🟡 **Retirer les affirmations datées des supports remplaçables.** Une convention se remplace, un
   journal ne se réécrit pas : la mesure appartient à l'ADR, la règle à la convention

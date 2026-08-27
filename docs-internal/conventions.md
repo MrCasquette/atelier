@@ -170,6 +170,34 @@ mettre à jour ou la supprimer — « migration terminée », « mesuré à N er
 [ADR-0060 §4](./decisions/ADR-0060-natures-de-la-documentation.md) interdit d'élargir une garde à ce
 qui n'est pas dérivable. Elle se tient à la relecture, par passes livrées en diff.
 
+### Ce qui est acté mais pas construit s'écrit au futur déclaré
+
+Une affirmation fausse et une anticipation ne se ressemblent que de loin, et il faut les séparer —
+sinon on corrige la seconde comme la première, ou on excuse la première comme la seconde.
+
+Le test ne porte pas sur l'intention, il porte sur le **temps de la phrase** : si elle affirme au
+présent que quelque chose existe, elle est vraie ou fausse, et rien d'autre ne la sauve. « Le dépôt
+publie quatre paquets » est faux tant qu'il en publie trois, même si le quatrième est décidé, en
+cours, et sortira vendredi.
+
+Ce qui est acté mais pas construit s'écrit donc autrement, et de deux façons seulement :
+
+- **au futur déclaré, avec le lien qui l'acte** — « `specifications/` naîtra à sa première page
+  ([ADR-0068](./decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)) ». Le présent
+  reste vrai, la suite est annoncée, et la décision est vérifiable ;
+- **au backlog**, si personne n'a besoin de l'apprendre en lisant l'architecture.
+
+Sans décision qui l'acte, il n'y a pas de troisième cas : le dépôt ne construit rien en prévention,
+donc rien ne s'annonce « au cas où ».
+
+Le précédent est déjà dans le dépôt : le tableau des natures d'`AGENTS.md` nomme `specifications` et
+`incidents` **sans lien**, précisément pour que rien n'affirme qu'un dossier existe. Une garde qui
+n'y trouve aucun pointeur ne se plaint pas — non parce qu'on l'a exemptée, mais parce que la phrase
+ne ment pas.
+
+**Aucune garde ne fera cette distinction à votre place.** Elle lit le présent, c'est tout son office ;
+la charge revient à la phrase.
+
 ### Quand une garde ne sait pas lire une affirmation, c'est parfois à l'affirmation de changer
 
 Le réflexe est d'apprendre à la garde à interpréter. C'est l'erreur : une garde qui juge produit du

@@ -42,8 +42,8 @@ d'exploitation sous l'espace réservé `/-/`.
 
 ## Les paquets, en trois familles
 
-> Cette liste est **dérivable du dépôt et n'est pas encore gardée** : c'est le premier candidat à une
-> garde de dérive documentaire.
+> Cette liste est **dérivable du dépôt, et gardée** : `bun run docs-guard` la confronte aux paquets
+> qu'il découvre, dans les deux sens.
 
 **Les cœurs produit** — `echoppe-core` et `prisme-core`. Un cœur possède son manifeste de schémas,
 sa `drizzle.config.ts` et ses migrations. **Un produit = un cœur = une base.** Un paquet partagé ne
