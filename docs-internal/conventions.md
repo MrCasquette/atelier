@@ -87,6 +87,7 @@ nom, qui tiendrait sans que rien ne la vérifie.
 | `contract-targets` | `contract.source` / `contract.frozen`, déclarés par le client lui-même |
 | `release-coverage` | les workspaces publiables, plus les groupes `fixed` de la config changesets |
 | `registry-gap` | l'`IMAGE_PREFIX` et la matrice de cibles de `docker-build.yml` |
+| `docs-guard` | les workspaces du manifeste racine, les scripts de chacun, et les fichiers Markdown du dépôt |
 
 Corollaire éprouvé sur les scripts racine : `--filter '*'` plutôt qu'une énumération. L'ancien
 `test` listait 14 workspaces, et un test délibérément cassé dans le quinzième sortait en **0**.
@@ -168,6 +169,16 @@ mettre à jour ou la supprimer — « migration terminée », « mesuré à N er
 **Cette règle n'est pas gardable** : la détecter demande un jugement, et
 [ADR-0060 §4](./decisions/ADR-0060-natures-de-la-documentation.md) interdit d'élargir une garde à ce
 qui n'est pas dérivable. Elle se tient à la relecture, par passes livrées en diff.
+
+### Quand une garde ne sait pas lire une affirmation, c'est parfois à l'affirmation de changer
+
+Le réflexe est d'apprendre à la garde à interpréter. C'est l'erreur : une garde qui juge produit du
+faux positif jusqu'à ce qu'on la coupe. Mais il existe un troisième terme entre « garder » et
+« renoncer » — **donner à l'affirmation une forme vérifiable**.
+
+Une phrase qui énumérait les paquets publiés en y glissant « celui-ci reste privé » demandait de lire
+une négation. Devenue un tableau, elle dit la même chose et se vérifie. La liste et la nuance
+cohabitent : le tableau porte ce qui est publié, la phrase qui le suit porte l'exception.
 
 ### Convention ou spécification : le test
 

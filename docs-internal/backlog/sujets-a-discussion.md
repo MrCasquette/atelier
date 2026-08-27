@@ -29,9 +29,9 @@ enregistre depuis Échoppe, et un test verrouille que le socle ne les connaît p
 *Ouvert : 2026-08-25, en instruisant la séparation des deux produits
 ([ADR-0066](../decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md)).*
 
-Les sept gardes répondent toutes à « qui touche quoi » — un import croisé, une migration manquante,
-un manifeste incomplet. **Aucune ne répond à « ce que fait ce code »**, et c'est leur définition, pas
-leur défaut. Une régression de comportement dans un paquet partagé passe donc tout au vert :
+Les gardes répondent à « qui touche quoi » — un import croisé, une migration manquante, un
+manifeste incomplet — ou à « la documentation dit-elle vrai ». **Aucune ne répond à « ce que fait ce
+code »**, et c'est leur définition, pas leur défaut. Une régression de comportement dans un paquet partagé passe donc tout au vert :
 mesuré en retirant un filtre de visibilité de `@repo/pages`.
 
 Deux produits aggravent le cas sans l'avoir créé : un paquet partagé n'avait qu'un consommateur, dont

@@ -195,7 +195,7 @@ c'est la ligne qui suit, et c'est un autre sujet.
 
   Ce n'est pas une dette de confort. Vérifié le même jour : en retirant le filtre
   `status = 'published'` de `findPublishedPageBySlug` — une fuite des brouillons sur la surface
-  publique d'Échoppe — `lint`, `type-check`, les tests unitaires, les sept gardes **et les 197 tests
+  publique d'Échoppe — `lint`, `type-check`, les tests unitaires, les gardes **et les 197 tests
   d'intégration** passent tous au vert. Et c'est le paquet qu'un contributeur Prisme touchera en
   premier, sans avoir aucune raison de regarder du côté d'Échoppe.
 
@@ -290,26 +290,6 @@ circonstancielle plutôt que sur une garde.
   **Non dérivable, donc non gardable** : la garde produirait du faux positif. Se livre en diff, par
   passe, et la règle s'écrit pour qu'on sache quoi retirer.
 
-- [ ] 🟠 **Écrire la garde de dérive documentaire**, et elle seule. Son périmètre est **clos** par
-  [ADR-0060 § 4](../decisions/ADR-0060-natures-de-la-documentation.md) : une affirmation n'est gardée que
-  si elle est **dérivable** (sa négation se détecte sans jugement) **et volatile**. Cinq vérifications,
-  pas une de plus — tout lien pointe vers un fichier existant ; tout chemin cité dans `architecture/`
-  existe ; la liste des paquets d'`overview.md` correspond aux paquets découverts ; toute commande
-  citée existe dans les `scripts` ; une dépendance annoncée absente l'est vraiment.
-
-  **Une sixième s'y ajoute**, la seule qu'ADR-0071 rende dérivable : dans le champ `Statut` d'une
-  décision et dans sa cellule d'index, une relation appartient à l'union close — `précisé par`,
-  `corrigé par`, `remplacé par`, `déprécié` — et nomme toujours sa cible, `déprécié` excepté. Elle ne
-  s'applique qu'à ces deux endroits : la prose des décisions n'est pas gouvernée.
-
-  Le brouillon de la première vérification a servi pendant la redistribution (une quinzaine de lignes,
-  jetées depuis). Comme toute garde du dépôt, elle **découvre** : aucune liste de fichiers en dur.
-
-  ⚠️ **Le piège à ne pas commettre** : élargir la garde à ce qui n'est pas dérivable — le pourquoi
-  d'une frontière, ce qu'un paquet a le droit de faire, le sens d'un mot. Une garde qui prétend
-  vérifier cela produit du faux positif jusqu'à ce qu'on la coupe. Quand une page affirme quelque
-  chose de volatil et non dérivable, la réponse est de **retirer la phrase**, pas de coder un test.
-
 - [ ] 🟠 **Dégonfler les ADR obèses par déménagement, jamais par réécriture.** Quatre portent de la
   référence écrite là faute d'un autre endroit : ADR-0050 (**1 099 lignes** — contrat de faute
   complet, tables par statut HTTP), ADR-0047 (264), ADR-0042 (246), ADR-0038 (223). Ce qui est de la
@@ -335,8 +315,8 @@ circonstancielle plutôt que sur une garde.
   réécrire le statut historique de décision.
 - [ ] 🟡 **Resserrer le maillage documentaire** : liens depuis le code et liens vers les ADR
   successeurs. Les liens morts, eux, sont à zéro depuis la redistribution
-  ([ADR-0060](../decisions/ADR-0060-natures-de-la-documentation.md)) — reste à les empêcher de revenir,
-  cf. la garde ci-dessous.
+  ([ADR-0060](../decisions/ADR-0060-natures-de-la-documentation.md)), et `bun run docs-guard` les
+  empêche désormais de revenir.
 - [ ] 🟡 Corriger les chemins, versions et exemples devenus obsolètes dans les README actifs.
 - [ ] 🟡 **Passe de nettoyage des commentaires narratifs**, selon le critère d'[ADR-0053](../decisions/ADR-0053-commentaire-passe-agissant.md) :
   *si je supprime cette phrase, quelqu'un peut-il refaire l'erreur ?* Un balayage donne une

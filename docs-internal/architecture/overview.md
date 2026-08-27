@@ -74,14 +74,21 @@ la recomposition qu'annonce `AGENTS.md` est, depuis, vérifiée par l'exécution
 | `communication` | envoi de messages, adapters et journal |
 | `adapters` | la mécanique générique : registre de providers et port de credentials |
 
-**Les paquets publiés** — `@axiome-apps/echoppe-client` (SDK figé sur l'OpenAPI), `@axiome-apps/atelier-content` (le DSL
-de déclaration, agnostique du commerce, d'où le namespace neutre), `create-echoppe` et
-`create-prisme` (scaffolding d'un consommateur).
+**Les paquets publiés**, ceux qui sortent sur npm :
+
+| Paquet | Ce qu'il livre |
+|---|---|
+| `@axiome-apps/echoppe-client` | le SDK, figé sur l'OpenAPI |
+| `@axiome-apps/atelier-content` | le DSL de déclaration — agnostique du commerce, d'où le namespace neutre |
+| `@axiome-apps/atelier-prose` | Markdown à directives : un texte en entrée, un arbre en sortie |
+| `create-echoppe` | le scaffolding d'un consommateur |
+
+`create-prisme` existe et reste privé : Prisme n'a pas encore de surface publiée.
 
 ## Les frontières, et ce qui les tient
 
 L'architecture de ce dépôt tient moins à sa disposition qu'à ce qui **refuse** de la voir dériver.
-Sept gardes plus la vérification du contrat, chacune lancée par `bun run <nom>` :
+Huit gardes plus la vérification du contrat, chacune lancée par `bun run <nom>` :
 
 | Garde | Ce qu'elle refuse |
 |---|---|
@@ -91,6 +98,7 @@ Sept gardes plus la vérification du contrat, chacune lancée par `bun run <nom>
 | `reserved-space` | qu'une route empiète sur l'espace réservé |
 | `image-manifests` | qu'une image publiée mente sur son contenu |
 | `release-coverage` | qu'une surface publiée change sans changeset |
+| `docs-guard` | qu'une page affirme ce que le dépôt dément — liens, chemins, paquets, commandes, relations |
 | `registry-gap` | qu'un registre npm manque à la publication |
 | `contracts:check` | que le SDK diverge du contrat de l'API |
 

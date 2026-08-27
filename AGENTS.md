@@ -129,9 +129,16 @@ Avant de committer : `bun run lint && bun run type-check`.
 
 ## Les gardes
 
-Sept scripts refusent une dérive plutôt que de la documenter — `drift-guard`,
+Huit scripts refusent une dérive plutôt que de la documenter — `drift-guard`,
 `product-isolation`, `core-passthrough`, `reserved-space`, `image-manifests`, `release-coverage`,
-`registry-gap`, plus `contracts:check` pour le SDK. Chacun se lance par `bun run <nom>`.
+`registry-gap`, `docs-guard`, plus `contracts:check` pour le SDK. Chacun se lance par
+`bun run <nom>`.
+
+`docs-guard` a un périmètre **clos** : cinq vérifications nommées par
+[ADR-0060 §4](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md) et une sixième par
+[ADR-0071](docs-internal/decisions/ADR-0071-une-decision-peut-en-corriger-une-autre.md). L'élargir
+demande une décision : gardée sans frontière, une affirmation non dérivable produit du faux positif
+jusqu'à ce qu'on coupe la garde.
 
 **Leur invariant : une garde découvre, elle n'énumère pas.** Elle ne contient jamais la liste des
 paquets ou des produits qu'elle traite, elle la reconstitue à chaque exécution. En ajouter une, ou en
