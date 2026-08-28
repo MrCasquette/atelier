@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
-import { role, user } from '@repo/auth';
+import { auditLog, role, user } from '@repo/auth';
 import { db, eq } from '@repo/db';
 import { app } from '../../app';
 
@@ -16,6 +16,7 @@ const AGENT = 'prisme-test-agent';
 let baseUrl: string;
 let server: ReturnType<typeof Bun.serve>;
 let createdRoleId: string | null = null;
+let probeUserId: string | null = null;
 
 beforeAll(async () => {
   let [adminRole] = await db.select().from(role).where(eq(role.key, 'admin'));
@@ -35,7 +36,7 @@ beforeAll(async () => {
   if (!adminRole) throw new Error('rôle admin introuvable et non créable');
 
   await db.delete(user).where(eq(user.email, EMAIL));
-  await db.insert(user).values({
+  const [inserted] = await db.insert(user).values({
     email: EMAIL,
     passwordHash: await Bun.password.hash(PASSWORD, {
       algorithm: 'argon2id',
@@ -47,7 +48,8 @@ beforeAll(async () => {
     role: adminRole.id,
     isOwner: false,
     isActive: true,
-  });
+  }).returning({ id: user.id });
+  probeUserId = inserted?.id ?? null;
 
   server = Bun.serve({ port: 0, fetch: app.fetch });
   baseUrl = `http://localhost:${server.port}`;
@@ -55,6 +57,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   server?.stop(true);
+  if (probeUserId) await db.delete(auditLog).where(eq(auditLog.user, probeUserId));
   await db.delete(user).where(eq(user.email, EMAIL));
   if (createdRoleId) await db.delete(role).where(eq(role.id, createdRoleId));
 });
@@ -136,5 +139,34 @@ describe('la session d’administration', () => {
     // Le jeton ne vaut plus rien : c'est ce que « fermer » veut dire.
     const after = await fetch(`${baseUrl}/auth/me`, { headers: { 'user-agent': AGENT, cookie } });
     expect(after.status).toBe(401);
+  });
+});
+
+describe('le journal d’audit', () => {
+  it('retient la connexion et la déconnexion', async () => {
+    // `logAudit` n'est pas attendu par la route — un journal ne doit jamais faire échouer ce qu'il
+    // observe. On laisse donc l'écriture arriver, avec une borne : sans elle, un journal muet
+    // rendrait un vert.
+    const actions = async (): Promise<string[]> => {
+      if (!probeUserId) throw new Error('compte de sonde absent');
+      const rows = await db
+        .select({ action: auditLog.action })
+        .from(auditLog)
+        .where(eq(auditLog.user, probeUserId));
+      return rows.map((row) => row.action);
+    };
+
+    const login = await post('/auth/login', { email: EMAIL, password: PASSWORD });
+    const cookie = login.headers.get('set-cookie')?.split(';')[0] ?? '';
+    await post('/auth/logout', {}, cookie);
+
+    let recorded: string[] = [];
+    for (let attempt = 0; attempt < 40 && recorded.length < 2; attempt++) {
+      await Bun.sleep(25);
+      recorded = await actions();
+    }
+
+    expect(recorded).toContain('user.login');
+    expect(recorded).toContain('user.logout');
   });
 });

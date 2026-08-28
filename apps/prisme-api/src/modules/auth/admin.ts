@@ -8,6 +8,7 @@ import {
 import { faultBody, successSchema } from '@repo/http';
 import { Elysia, t } from 'elysia';
 import { models } from '../../model';
+import { getClientIp, logAudit } from '../audit/service';
 import { COOKIE_NAME, cookieSchema } from './session';
 
 // Les trois routes d'une session d'administration : ouvrir, lire, fermer.
@@ -17,8 +18,6 @@ import { COOKIE_NAME, cookieSchema } from './session';
 // - **pas de limitation de débit.** Celle d'Échoppe s'adosse à Redis et retombe en *fail-open* sans
 //   lui ; Prisme n'a pas de Redis, et la décision le concernant est suspendue. La brancher ici
 //   donnerait l'apparence d'une garde sans la garde. C'est au backlog, nommément.
-// - **pas de journal d'audit.** La table existe dans les migrations, le service est encore chez
-//   Échoppe et son vocabulaire d'actions y est mêlé. C'est une extraction, pas une copie.
 // - **pas d'acceptation d'invitation** (ADR-0048) : il n'y a pas encore de parcours d'invitation.
 //
 // Le mode d'identité, lui, est délibérément celui d'aujourd'hui — la garde locale (ADR-0051, report
@@ -77,8 +76,19 @@ export const authAdminRoutes = new Elysia({ prefix: '/auth', detail: { tags: ['A
 
   .post(
     '/logout',
-    async ({ cookie }) => {
-      await destroyAdminSession(cookie[COOKIE_NAME].value);
+    async ({ cookie, request }) => {
+      const userId = await destroyAdminSession(cookie[COOKIE_NAME].value);
+
+      if (userId) {
+        logAudit({
+          userId,
+          action: 'user.logout',
+          entityType: 'user',
+          entityId: userId,
+          ipAddress: getClientIp(request.headers),
+        });
+      }
+
       cookie[COOKIE_NAME].remove();
       return { success: true };
     },
@@ -103,6 +113,14 @@ export const authAdminRoutes = new Elysia({ prefix: '/auth', detail: { tags: ['A
         // L'état du compte, pas les identifiants : `invalid_state` dit lequel et lequel il faudrait.
         return status(403, faultBody(faults.invalidState('user', 'disabled', 'active')));
       }
+
+      logAudit({
+        userId: result.user.id,
+        action: 'user.login',
+        entityType: 'user',
+        entityId: result.user.id,
+        ipAddress: ipAddress !== 'unknown' ? ipAddress : undefined,
+      });
 
       cookie[COOKIE_NAME].set({
         value: result.token,

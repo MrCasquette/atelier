@@ -24,6 +24,13 @@ export {
   invalidatePermissionCache,
   invalidateSystemRoleCache,
 } from './permission-cache';
+export {
+  type AuditEntry,
+  createAuditLogger,
+  getClientIp,
+  type SharedAuditAction,
+  type SharedAuditEntity,
+} from './audit';
 export { bootstrapOwner, type OwnerBootstrapProduct } from './owner-bootstrap';
 export {
   type Authority,
