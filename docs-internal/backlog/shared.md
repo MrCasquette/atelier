@@ -209,6 +209,20 @@ c'est la ligne qui suit, et c'est un autre sujet.
 
 ## Architecture et contrats
 
+- [ ] 🟡 **Faire descendre les clés d'API dans `@repo/auth`, à la deuxième occurrence.** La table
+  `apiKey` y est déjà ; le service est resté dans `apps/echoppe-api` par ordre d'écriture — le motif
+  qu'[ADR-0058](../decisions/ADR-0058-fraternite-des-produits.md) nomme.
+
+  Mesuré le 2026-08-28 : sur cent trente lignes, **trois** appartiennent à Échoppe — l'import de
+  `RESOURCE_LIST` (le vocabulaire RBAC que chaque produit compose déjà) et le préfixe `eck_`. Tout
+  le reste est générique, et rend un `PermissionSet` de `@repo/auth`. Même paramétrage que
+  `bootstrapOwner` : le produit apporte ses étiquettes.
+
+  **Pas maintenant** : Prisme n'a aucune route de clé d'API, donc rien ne peut en émettre une. Il
+  n'y a pas de seconde occurrence, et l'extraire d'avance serait l'abstraction par anticipation que
+  le filtre de la philosophie refuse. À faire le jour où Prisme expose ces routes — pas avant, et
+  surtout pas par copie.
+
 - [ ] 🟠 **Trancher la factorisation du schéma de faute.** Deuxième occurrence réelle depuis le
   2026-08-28 : `apps/echoppe-api/src/lib/fault-schema.ts` et `apps/prisme-api/src/lib/fault-schema.ts`
   décrivent les **vingt-sept mêmes membres** en TypeBox, à leur vocabulaire près. Le geste est celui

@@ -43,18 +43,17 @@ pas le contrat.
   **L'auth d'administration est faite** (2026-08-28), sur la garde locale existante : `@prisme/core`
   compose son vocabulaire RBAC — onze ressources, aucune marchande —, `prisme-api` enregistre ses
   principaux (`admin`, plus le repli `public`), expose `/auth/login`, `/auth/me`, `/auth/logout`, et
-  amorce son propriétaire par `admin:create` (ADR-0057). Trois extractions de deuxième occurrence
-  l'ont accompagnée plutôt qu'une copie : les en-têtes de sécurité et les aides cookie vers
-  `@repo/http`, le déroulé d'amorçage vers `@repo/auth`. Un test de bout en bout ouvre, lit et ferme
-  une session sur un vrai serveur.
+  amorce son propriétaire par `admin:create` (ADR-0057). Les connexions et déconnexions sont
+  journalisées. Quatre extractions de deuxième occurrence l'ont accompagnée plutôt que des copies :
+  les en-têtes de sécurité et les aides cookie vers `@repo/http`, le déroulé d'amorçage et le
+  journal d'audit vers `@repo/auth`. Un test de bout en bout ouvre, lit et ferme une session sur un
+  vrai serveur, et vérifie que le journal l'a retenu.
 
   **Ce qui lui manque, sciemment**, et qui n'est pas dans les routes par oubli :
   - **la limitation de débit sur `/auth/login`.** Celle d'Échoppe s'adosse à Redis et retombe en
     *fail-open* sans lui ; Prisme n'a pas de Redis et la décision est suspendue. La brancher telle
     quelle donnerait l'apparence d'une garde sans la garde. **C'est la lacune la plus sérieuse du
     lot** : la connexion est aujourd'hui exposée au bourrinage.
-  - **le journal d'audit.** La table est dans les migrations ; le service vit encore chez Échoppe,
-    mêlé à un vocabulaire d'actions marchand. Extraction, pas copie.
   - **le résolveur de clé d'API.** Ses routes n'existent pas, donc rien ne peut émettre de clé.
   - **l'acceptation d'invitation** (ADR-0048) : pas encore de parcours d'invitation.
 
