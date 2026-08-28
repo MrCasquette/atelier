@@ -209,19 +209,35 @@ c'est la ligne qui suit, et c'est un autre sujet.
 
 ## Architecture et contrats
 
-- [ ] 🟡 **Faire descendre les clés d'API dans `@repo/auth`, à la deuxième occurrence.** La table
-  `apiKey` y est déjà ; le service est resté dans `apps/echoppe-api` par ordre d'écriture — le motif
-  qu'[ADR-0058](../decisions/ADR-0058-fraternite-des-produits.md) nomme.
+- [ ] 🔴 **Supprimer un utilisateur est impossible dès qu'il a été journalisé.** Trouvé le
+  2026-08-28, et **prouvé en transaction annulée** sur la base de développement d'Échoppe :
+  `audit_log.user` porte `NO ACTION`, là où `session.user` cascade et `api_key.created_by` passe à
+  `null`. Or toute connexion écrit `user.login`. `DELETE /users/:id` supprime les sessions, puis
+  échoue sur la clé étrangère — l'exception remonte au gestionnaire global et sort en 5xx.
 
-  Mesuré le 2026-08-28 : sur cent trente lignes, **trois** appartiennent à Échoppe — l'import de
-  `RESOURCE_LIST` (le vocabulaire RBAC que chaque produit compose déjà) et le préfixe `eck_`. Tout
-  le reste est générique, et rend un `PermissionSet` de `@repo/auth`. Même paramétrage que
-  `bootstrapOwner` : le produit apporte ses étiquettes.
+  Concerne les **deux** produits : la table et la contrainte vivent dans `@repo/auth`, et les deux
+  bases portent la même règle.
 
-  **Pas maintenant** : Prisme n'a aucune route de clé d'API, donc rien ne peut en émettre une. Il
-  n'y a pas de seconde occurrence, et l'extraire d'avance serait l'abstraction par anticipation que
-  le filtre de la philosophie refuse. À faire le jour où Prisme expose ces routes — pas avant, et
-  surtout pas par copie.
+  Ce n'est pas un correctif mécanique : le journal d'audit est précisément ce qu'on garde, et le
+  vider en cascade détruirait la trace qu'ADR-0047 §6 exige de conserver. Quatre voies à peser —
+  cascade, `set null` (la trace survit sans son auteur), anonymisation de l'acteur, ou refuser la
+  suppression au profit d'une désactivation. Il y a du RGPD des deux côtés : droit à l'effacement
+  contre obligation de traçabilité.
+
+- [ ] 🟠 **Trancher où vivent les routes qui consomment le contexte de garde.** Ouvert le
+  2026-08-28 par les clés d'API : les deux produits ont désormais des routes `/api-keys` presque
+  identiques — la liste, la création avec validation de scopes, la révocation —, et
+  [ADR-0069](../decisions/ADR-0069-une-route-partagee-recoit-une-decision.md) §1 dit qu'une surface
+  HTTP appartient à son paquet.
+
+  Ce qui distingue ce cas de celui des pages, déjà déplacé : ces routes **consomment ce que la garde
+  résout** — `selfOnly`, `currentUser`, `principal`. ADR-0069 avait identifié ce cas comme le plus
+  dur et ne l'a jamais éprouvé : sur quatre-vingt-douze routes recensées, sept seulement sont dans
+  ce cas. L'injection devrait porter un verdict enrichi, et non plus une simple faute.
+
+  Le service, lui, est **déjà partagé** — c'est l'abstraction qui avait deux usages. Ce qui reste ne
+  concerne que la duplication des routes, avec maintenant deux implémentations réelles à comparer,
+  ce qui est exactement ce que le filtre de la philosophie sert à attendre.
 
 - [ ] 🟠 **Trancher la factorisation du schéma de faute.** Deuxième occurrence réelle depuis le
   2026-08-28 : `apps/echoppe-api/src/lib/fault-schema.ts` et `apps/prisme-api/src/lib/fault-schema.ts`

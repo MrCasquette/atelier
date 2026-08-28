@@ -49,13 +49,24 @@ pas le contrat.
   journal d'audit vers `@repo/auth`. Un test de bout en bout ouvre, lit et ferme une session sur un
   vrai serveur, et vérifie que le journal l'a retenu.
 
+  **Les clés d'API suivent** (2026-08-28) : un CMS headless n'a pas d'autre façon de laisser un
+  front ou une CI lire et écrire sans session humaine. Le service descend dans `@repo/auth`, avec la
+  table qui y vivait déjà — trois lignes sur cent trente appartenaient à Échoppe. Prisme préfixe ses
+  clés `prk_`, enregistre son résolveur en tête d'ordre d'essai, et expose la liste, la création et
+  la révocation. Un test prouve que la clé résout vraiment un principal, par le `lastUsedAt` que
+  seul le résolveur écrit.
+
   **Ce qui lui manque, sciemment**, et qui n'est pas dans les routes par oubli :
   - **la limitation de débit sur `/auth/login`.** Celle d'Échoppe s'adosse à Redis et retombe en
     *fail-open* sans lui ; Prisme n'a pas de Redis et la décision est suspendue. La brancher telle
     quelle donnerait l'apparence d'une garde sans la garde. **C'est la lacune la plus sérieuse du
     lot** : la connexion est aujourd'hui exposée au bourrinage.
-  - **le résolveur de clé d'API.** Ses routes n'existent pas, donc rien ne peut émettre de clé.
-  - **l'acceptation d'invitation** (ADR-0048) : pas encore de parcours d'invitation.
+  - **inviter un second administrateur** (ADR-0048). Ce n'est pas « pas encore de parcours » : c'est
+    une fonctionnalité que Prisme doit avoir et qui manque. Elle traîne les **routes utilisateur**,
+    que Prisme n'a pas du tout — inviter se fait dans `POST /users`, au sein d'un module de six cent
+    vingt-huit lignes côté Échoppe. Le service d'invitation, lui, accepte déjà un repli sans
+    courriel : quand l'envoi est absent ou échoue, il rend le lien à celui qui invite. Aucun
+    fournisseur d'envoi n'est donc requis pour l'avoir.
 
   Restent, dans cet ordre : le **gestionnaire d'erreurs** qui convertit une exception vers le contrat
   de faute, puis **une page, une entité, un média**.
