@@ -25,6 +25,15 @@ export {
   invalidateSystemRoleCache,
 } from './permission-cache';
 export {
+  type ApiKeyConfig,
+  type ApiKeyPrincipal,
+  type ApiKeyScope,
+  createApiKeyService,
+  hashApiKey,
+  permissionsFromScopes,
+  type ScopableResource,
+} from './api-key';
+export {
   type AuditEntry,
   createAuditLogger,
   getClientIp,

@@ -17,6 +17,7 @@ import {
 } from '@repo/auth';
 import { faultBody, readableCookies } from '@repo/http';
 import { Elysia } from 'elysia';
+import { resolveApiKey } from '../api-key/service';
 import { COOKIE_NAME } from './session';
 
 export type { PermissionSet };
@@ -93,14 +94,31 @@ async function sessionAuthority(user: SessionUser, role: SessionRole): Promise<A
 
 // ── Principaux de Prisme ──────────────────────────────────────────────────────────────────────
 //
-// L'ordre d'enregistrement est l'ordre d'essai. Deux résolveurs et un repli, là où Échoppe en a
-// trois et un repli : `customer` est du commerce.
+// L'ordre d'enregistrement est l'ordre d'essai : la clé machine d'abord (en-tête explicite), puis
+// la session, l'anonyme en dernier recours. Deux résolveurs et un repli, là où Échoppe en a trois
+// et un repli — `customer` est du commerce.
 //
-// La clé d'API n'est pas encore enregistrée — ses routes n'existent pas, donc rien ne peut en
-// émettre une. Elle s'ajoutera ici, et c'est précisément la couture par laquelle un mode
-// d'identité externe entrerait un jour (ADR-0051) : un résolveur de plus, rien d'autre.
+// C'est ici qu'un mode d'identité externe entrerait un jour (ADR-0051) : un résolveur de plus, et
+// rien d'autre ne bougerait.
 
 const principals = createPrincipalRegistry<PrismeIdentity>();
+
+principals.register({
+  type: 'apikey',
+  async resolve({ authHeader }) {
+    const apiKeyPrincipal = await resolveApiKey(authHeader);
+    if (!apiKeyPrincipal) return null;
+    return {
+      type: 'apikey',
+      // Jamais d'autorité totale : ce n'est pas un humain. Et pas de « soi » à filtrer — les
+      // permissions viennent des scopes de la clé, pas d'un compte.
+      authority: granted(apiKeyPrincipal.permissions),
+      privileged: true,
+      hasSubject: false,
+      identity: ANONYMOUS,
+    };
+  },
+});
 
 principals.register({
   type: 'admin',

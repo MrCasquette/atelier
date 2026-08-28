@@ -2,6 +2,7 @@ import { openapi } from '@elysiajs/openapi';
 import { securityHeaders } from '@repo/http';
 import { Elysia } from 'elysia';
 import { models } from './model';
+import { apiKeyRoutes } from './modules/api-key';
 import { authAdminRoutes } from './modules/auth/admin';
 
 // Application Elysia PURE : construction des routes et plugins, sans aucun effet de bord de
@@ -38,6 +39,7 @@ export const app = new Elysia()
         tags: [
           { name: 'General', description: 'Informations générales' },
           { name: 'Auth', description: 'Session d’administration' },
+          { name: 'API Keys', description: 'Clés machine — accès non interactif' },
         ],
       },
     }),
@@ -48,6 +50,7 @@ export const app = new Elysia()
   .get('/-/health', () => ({ status: 'ok', timestamp: new Date().toISOString() }), {
     detail: { tags: ['General'], summary: 'Health check' },
   })
-  .use(authAdminRoutes);
+  .use(authAdminRoutes)
+  .use(apiKeyRoutes);
 
 export type App = typeof app;
