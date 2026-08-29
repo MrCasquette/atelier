@@ -32,11 +32,19 @@ Trois supports ne sont pas des natures documentaires mais reçoivent de l'écrit
 | Support | Répond à | Où |
 |---|---|---|
 | **backlog** | ce qu'il reste à faire **avant la V1** | [`BACKLOG.md`](../BACKLOG.md) → un fichier par périmètre |
-| **roadmap** | ce qui vient **après la V1** | [`ROADMAP.md`](../ROADMAP.md) → interne, puis publique |
-| **charte de paquet** | ce que ce paquet livre, et ce qu'il refuse | le `README.md` du paquet |
+| **roadmap** | ce qui vient **après la V1** | [`ROADMAP.md`](../ROADMAP.md) → un fichier par produit |
+| **charte** | ce qu'un paquet ou une application livre, et ce qu'il refuse | son `README.md` |
 
-Et deux qui n'ont **aucune autorité** : `audits/` et les notes de chantier, artefacts de travail
-supprimés avec la tâche qui les cite ; `docs/`, la documentation consommateur, gelée jusqu'à la V1.
+Le reste de ce qui s'écrit dans le dépôt ne relève d'**aucune** nature, et ne se lit pas comme de la
+documentation :
+
+| Support | Ce qu'il porte |
+|---|---|
+| [`AGENTS.md`](../AGENTS.md) | le manuel de l'agent. Il **route, il ne répond pas** : chaque règle vit dans sa nature, et `CLAUDE.md` n'est qu'un pointeur vers lui |
+| [`README.md`](../README.md) racine | ce que voit un arrivant : les produits, le démarrage, les commandes, la structure. Aucun raisonnement — il renvoie à la nature qui le porte |
+| `CHANGELOG.md`, [`.changeset/`](../.changeset/README.md) | l'historique des versions. **Écrits par l'outil**, à l'exception du résumé d'un changeset |
+| [`audits/`](./audits/audit-couverture-documentaire.md), les notes de chantier | des relevés de travail, **sans autorité** : rien ne les cite comme référence. `audits/<sujet>.md`, aucune forme imposée, et ils meurent avec la tâche (§5) |
+| [`docs/`](../docs/index.md) | la documentation consommateur (VitePress). **Hors de ces conventions** : sa tenue, et sa frontière avec la roadmap interne, sont un [chantier ouvert](./backlog/shared.md) |
 
 ## 2. Où va ce que je viens d'apprendre ?
 
@@ -76,7 +84,8 @@ que quand la navigation le réclame. Un dossier à un fichier ne range rien. Une
 nommée sans avoir de support — c'est le cas de `specifications` et `incidents`.
 
 Une règle réutilisable va dans [`conventions.md`](./conventions.md) si elle régit le **code**, dans
-ce fichier si elle régit la **documentation**.
+ce fichier si elle régit la **documentation**. Aucune ne va dans [`AGENTS.md`](../AGENTS.md) : il
+route vers celle qui la porte, il ne la porte jamais.
 
 ## 3. Comment s'écrit chaque nature
 
@@ -115,6 +124,13 @@ documentaire.
 | `Vocabulaire` | [`glossaire.md`](./glossaire.md) |
 
 Le champ est obligatoire ; sur les décisions antérieures, la colonne de l'index fait foi.
+**La ligne d'index** se range dans la section de la `Portée` et reprend l'en-tête, sa dernière
+colonne pointant vers le support qui porte l'état courant — `—` quand il n'y en a pas :
+
+```
+| [NNNN](./ADR-NNNN-<titre>.md) | <titre> | <Type> | <Statut> | [<fichier>](<chemin>) |
+```
+
 **Écrit au passé daté.** Elle peut montrer une arborescence ou un chemin si c'est la photographie
 qui rend la décision compréhensible, jamais comme l'état courant.
 **Ne se réécrit pas** : une coquille et un lien mort se corrigent, une décision qui change s'écrit
@@ -215,11 +231,13 @@ un backlog.
 plus jamais seul.
 **S'ajoute quand une collision a coûté un aller-retour**, pas par exhaustivité.
 
-### Une charte de paquet
+### Une charte de paquet ou d'application
 
-**Où** le `README.md` du paquet
-**Répond à** ce que ce paquet livre, et ce qu'il refuse de faire. C'est la charte : ce qui change
+**Où** le `README.md` du paquet ou de l'application
+**Répond à** ce que cette unité livre, et ce qu'elle refuse de faire. C'est la charte : ce qui change
 quand une signature change vit ici, pas dans `architecture/`.
+**Indésirable** : son arborescence, et le compte de ce qu'elle contient. Le code les dit, et ils
+deviennent faux au premier fichier déplacé.
 
 ## 4. Ce qui vaut pour tout support
 
