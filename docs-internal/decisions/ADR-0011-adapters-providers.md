@@ -1,6 +1,6 @@
 # ADR-0011 — Adapters de providers externes (paiement / livraison / communication)
 
-Statut : accepté · découpage en trois paquets tranché par [ADR-0033](./ADR-0033-organisation-monorepo.md) le 2026-08-02
+Statut : accepté · précisé par [ADR-0033](./ADR-0033-organisation-monorepo.md) (découpage en trois paquets) le 2026-08-02
 Portée : adapters
 
 ## Contexte

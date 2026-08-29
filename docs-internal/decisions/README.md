@@ -2,49 +2,18 @@
 
 **Un journal, pas une référence** : il dit ce qu'on a décidé et quand, jamais l'état courant du
 système — qui vit dans [`architecture/`](../architecture/overview.md) et se met à jour, là où un
-journal ne se réécrit pas ([ADR-0060](./ADR-0060-natures-de-la-documentation.md)). Chaque décision
-est un fichier numéroté ; quand le détail est dense, elle *lie* le document qui le porte et qui, lui,
-survit.
+journal ne se réécrit pas ([ADR-0060](./ADR-0060-natures-de-la-documentation.md)).
 
-Le préfixe `ADR-` est un **identifiant de numérotation**, pas une restriction de contenu : le corpus
-porte aussi des décisions de produit, d'exploitation, de convention, de méthode et de vocabulaire.
-C'est le champ **`Type`** qui le dit, et il dit du même coup quelle nature porte l'état courant de
-chaque décision ([ADR-0068](./ADR-0068-une-nature-se-declare-un-dossier-se-merite.md), glossaire).
+Chaque décision déclare sa **portée** — `socle` (les raisons d'être du monorepo), un nom de package
+partagé, `échoppe` ou `prisme` — qui donne les sections de l'index ci-dessous. Le compteur est
+**unique et jamais renuméroté** ([ADR-0024](./ADR-0024-portee-adr.md)).
 
-Le repo porte **deux produits** — Échoppe (framework e-commerce) et Prisme (CMS). Chaque décision
-déclare aussi sa **portée**, qui dit où vit le code concerné : `socle` (les raisons d'être du
-monorepo), un nom de **package partagé**, `échoppe`, ou `prisme`. Le compteur est **unique et jamais
-renuméroté** — cf. [ADR-0024](./ADR-0024-portee-adr.md).
+Le **`Type`** dit quelle nature porte l'état courant d'une décision. Les décisions antérieures à
+ADR-0068 ne le portent pas dans leur en-tête : **la colonne de l'index fait foi**, et le champ se
+rétro-remplit quand un fichier est ouvert pour une autre raison.
 
-## Format
-
-```
-# ADR-000X — <titre>
-Statut : accepté | proposé   ·   Date   [· <relation> ADR-00YY]
-         relations closes (ADR-0071) : précisé par · corrigé par · remplacé par · déprécié
-         une relation nomme toujours sa cible, sauf « déprécié »
-Portée : socle | <package> | échoppe | prisme          où vit le code concerné
-Type   : Architecture | Produit | Exploitation | Convention | Méthode | Vocabulaire
-                                                       quelle nature porte l'état courant
-## Contexte            le problème / la contrainte
-## Options envisagées
-## Décision
-## Conséquences        impacts, dette, suivis
-## Détail (optionnel)  → lien vers le fichier détaillé
-```
-
-| `Type` | L'état courant de cette décision vit dans |
-|---|---|
-| `Architecture` | [`architecture/`](../architecture/overview.md) |
-| `Produit` | `specifications/` |
-| `Exploitation` | [`operations/`](../operations/release.md) |
-| `Convention` | [`conventions.md`](../conventions.md) |
-| `Méthode` | [`AGENTS.md`](../../AGENTS.md) |
-| `Vocabulaire` | [`glossaire.md`](../glossaire.md) |
-
-Le champ est obligatoire depuis ADR-0068. Les décisions antérieures ne le portent pas encore dans
-leur en-tête — la colonne ci-dessous fait foi, et le champ se rétro-remplit quand un fichier est
-ouvert pour une autre raison.
+**Comment s'écrit une décision** — en-tête, squelette, relations, ce qui n'y a pas sa place :
+[`documentation § Une décision`](../README.md#une-décision).
 
 ## Index — `socle` · Les raisons d'être du monorepo
 
@@ -162,12 +131,3 @@ ouvert pour une autre raison.
 |----|-------|------|--------|--------|
 | [0028](./ADR-0028-activation-entites.md) | Prisme : activation à la carte, presets, masquer / supprimer | Produit | accepté · **V2** | — |
 | [0029](./ADR-0029-rendu-generique.md) | Prisme : rendu générique et front livré (V2) | Produit | accepté · **V2** | — |
-
-## Conventions (non-ADR)
-
-Pièges récurrents — documentés à part, référencés par les ADR mais sans décision d'architecture à
-trancher :
-- **Eden verbe réservé** — ne jamais nommer un segment de route comme un verbe HTTP (`options`,
-  `get`…) si le client Eden passe un param dessus (casse la forme appel). Cf. ADR-0007.
-- `PATTERNS.md` (conventions front, désormais actées en ADR-0016) et `ports.md` (allocation des ports
-  dev) restent des références détaillées.

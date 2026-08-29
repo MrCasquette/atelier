@@ -262,31 +262,62 @@ for (const file of markdown.filter((p) => rel(p).startsWith('docs-internal/archi
   }
 }
 
-// ── 6. Une relation entre décisions appartient à l'union close, et nomme sa cible ─
+// ── 6. Le champ `Statut` n'emploie que le vocabulaire déclaré ────────────────
 //
-// ADR-0071. L'union gouverne DEUX endroits : le champ `Statut` d'une décision et sa cellule dans
-// l'index. Elle ne gouverne pas le français — une prose qui écrit « cet ADR amende le précédent »
-// dit quelque chose de vrai dans un texte qui ne se réécrit pas.
+// ADR-0071. L'union est CLOSE, et sa seule source est le tableau de `docs-internal/README.md` : la
+// garde l'y lit à chaque exécution plutôt que d'en tenir une copie. Ajouter une forme se fait à un
+// seul endroit. Une liste noire de synonymes connus ne fermerait rien — un verbe inventé passerait.
+//
+// Elle gouverne DEUX endroits : le champ `Statut` d'une décision et sa cellule dans l'index. Pas la
+// prose — « cet ADR amende le précédent » dit quelque chose de vrai dans un texte qui ne se réécrit
+// pas.
 
-const BANNED = /\b(amendé par|amendée par|complété par|complétés par|affiné par|affinée par|appliqué par|révisé par|révisée par|amende|complète|affine|applique|révise)\b/;
-const RELATION = /\b(précisé par|corrigé par|remplacé par|précise|corrige|remplace)\b/;
-const TARGET = /(\[?(ADR-)?00\d\d\]?)/;
+// Une ligne du tableau peut porter plusieurs formes — les variantes actives tiennent sur une seule.
+const VOCABULARY_ROW = /^\|([^|]+)\|[^|]+\|$/gm;
 
-const relationSegments = (cell: string) =>
-  cell
-    .split('·')
-    .map((s) => s.trim())
-    .filter(Boolean);
+const statusForms = [...read(join(ROOT, 'docs-internal/README.md')).matchAll(VOCABULARY_ROW)]
+  .flatMap((match) => {
+    const cell = captured(match);
+    if (cell === undefined) return [];
+    return [...cell.matchAll(/`([^`]+)`/g)].flatMap((token) => {
+      const form = captured(token);
+      return form === undefined ? [] : [form];
+    });
+  });
 
-const auditRelations = (where: string, cell: string) => {
-  for (const segment of relationSegments(cell)) {
-    const banned = segment.match(BANNED);
-    if (banned) {
-      fail('6. relations', where, `verbe hors de l'union close → « ${banned[1]} » dans « ${segment} »`);
-      continue;
-    }
-    if (RELATION.test(segment) && !TARGET.test(segment)) {
-      fail('6. relations', where, `relation sans cible → « ${segment} »`);
+// `<cible>` accepte une liste et ses parenthèses de portée ; `<date>` tolère la précision qui suit.
+const asPattern = (form: string): RegExp => {
+  const body = form
+    .split(/(<cible>|<date>)/)
+    .map((part) =>
+      part === '<cible>'
+        ? '[^·]*\\d{4}[^·]*'
+        : part === '<date>'
+          ? '\\d{4}-\\d{2}-\\d{2}[^·]*'
+          : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+    )
+    .join('');
+  return new RegExp(`^${body}$`);
+};
+
+const accepted = statusForms.map(asPattern);
+
+if (accepted.length === 0) {
+  console.error(
+    "✗ Le tableau du vocabulaire `Statut` est introuvable dans docs-internal/README.md — la garde n'a plus de source.",
+  );
+  process.exit(1);
+}
+
+const auditStatus = (where: string, cell: string) => {
+  for (const segment of cell.split('·').map((s) => s.trim()).filter(Boolean)) {
+    if (!accepted.some((pattern) => pattern.test(segment))) {
+      fail(
+        '6. statut',
+        where,
+        `segment hors du vocabulaire déclaré → « ${segment} » ` +
+          `(formes admises : docs-internal/README.md, § Une décision)`,
+      );
     }
   }
 };
@@ -299,13 +330,13 @@ for (const file of markdown.filter((p) => rel(p).startsWith('docs-internal/decis
     for (const line of source.split('\n')) {
       if (!line.startsWith('| [00')) continue;
       const [, id, , , cell] = line.split('|');
-      if (id !== undefined && cell !== undefined) auditRelations(`${name} (${id.trim()})`, cell);
+      if (id !== undefined && cell !== undefined) auditStatus(`${name} (${id.trim()})`, cell);
     }
     continue;
   }
 
   const statut = source.split('\n').find((l) => l.startsWith('Statut :'));
-  if (statut) auditRelations(name, statut.slice('Statut :'.length));
+  if (statut) auditStatus(name, statut.slice('Statut :'.length));
 }
 
 // ── Verdict ────────────────────────────────────────────────────────────────

@@ -39,40 +39,8 @@ Un chantier se découpe par **portée de décision**, pas par arborescence.
 
 ## Où vit la vérité
 
-La documentation a **sept natures**, et une seule question mène à chacune
-([ADR-0060](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md),
-[ADR-0068](docs-internal/decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)) :
-
-| Question | Nature | Où |
-|---|---|---|
-| Comment le système est fait **aujourd'hui** | architecture | [`docs-internal/architecture/`](docs-internal/architecture/overview.md) |
-| **Pourquoi** une décision a été prise | décisions | [`docs-internal/decisions/`](docs-internal/decisions/README.md) |
-| Ce que le système **garantit** — invariants, règles métier | specifications | *déclarée, sans dossier : naît à sa première page* |
-| Comment on **écrit du code** ici | conventions | [`docs-internal/conventions.md`](docs-internal/conventions.md) |
-| Ce qu'un **mot** veut dire | glossaire | [`docs-internal/glossaire.md`](docs-internal/glossaire.md) |
-| Ce qu'on fait sur une **instance qui tourne** | operations | [`docs-internal/operations/`](docs-internal/operations/release.md) |
-| Ce qui s'est **produit**, et pourquoi | incidents | *déclarée, sans dossier : le seul récit vit dans [`operations/release.md`](docs-internal/operations/release.md)* |
-| Ce qu'on **peut en faire** (consommateur) | `docs/` | gelée jusqu'à la V1 |
-| La charte d'un **paquet** | — | le `README.md` de ce paquet |
-| Ce qu'il reste à faire (V1) | — | [`BACKLOG.md`](BACKLOG.md) → un backlog par périmètre |
-| Ce qui vient après la V1 | — | [`ROADMAP.md`](ROADMAP.md) |
-
-**Une nature se déclare, un dossier se mérite** (ADR-0068) : deux natures n'ont pas de dossier, parce
-qu'aucune n'a encore d'ensemble à ranger. Un support monte d'un cran — section, fichier, dossier —
-quand la navigation le réclame, jamais par envie de rangement.
-
-**Une décision est un journal, pas une référence.** Elle ne se réécrit pas : une coquille et un
-**lien mort** se corrigent, une décision qui change s'écrit dans un **nouvel** ADR. Et elle **parle
-au passé daté** — elle peut montrer une arborescence ou un chemin si c'est la photographie qui rend
-la décision compréhensible, jamais comme l'état courant. La règle qui tranche : **un journal est
-immuable dans ses affirmations, pas dans ses pointeurs.** Ce qui décrit le présent pour qu'on s'en
-serve vit dans l'architecture, qui se remplace. `backlog/` et `audits/` sont des artefacts de
-travail, sans autorité.
-
-Le préfixe `ADR-` des fichiers de `decisions/` est un **identifiant**, pas une restriction : 30 des
-67 premières décisions ne relèvent pas de l'architecture. Chacune déclare son **`Type`**, qui dit
-quelle nature porte son état courant — à ne pas confondre avec sa **`Portée`**, qui dit où vit le
-code concerné.
+Écrire dans `docs-internal/`, ou se demander où quelque chose doit vivre →
+**[`docs-internal/README.md`](docs-internal/README.md)**, à ouvrir avant.
 
 Une règle générale de style ou d'idiome ne s'invente pas ici : elle vient de `~/.code-conform/docs/`
 (philosophie, langages, atomic design), qui est en **lecture seule**. Si `conventions.md` contredit
@@ -134,8 +102,8 @@ Huit scripts refusent une dérive plutôt que de la documenter — `drift-guard`
 `registry-gap`, `docs-guard`, plus `contracts:check` pour le SDK. Chacun se lance par
 `bun run <nom>`.
 
-`docs-guard` a un périmètre **clos** : cinq vérifications nommées par
-[ADR-0060 §4](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md) et une sixième par
+`docs-guard` a un périmètre **clos**, énuméré par
+[ADR-0060 §4](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md) et augmenté par
 [ADR-0071](docs-internal/decisions/ADR-0071-une-decision-peut-en-corriger-une-autre.md). L'élargir
 demande une décision : gardée sans frontière, une affirmation non dérivable produit du faux positif
 jusqu'à ce qu'on coupe la garde.

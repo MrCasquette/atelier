@@ -346,36 +346,21 @@ circonstancielle plutôt que sur une garde.
 
 ## Documentation et gouvernance
 
-- [ ] 🔴 **Écrire la convention de documentation, et décharger le contexte de l'agent.** Deux gestes
-  qui ne valent qu'ensemble : la règle doit exister quelque part, et l'agent doit la trouver sans la
-  chercher.
+- [ ] 🔴 **Décharger le contexte de l'agent.** La convention de documentation est écrite
+  ([`README.md`](../README.md)) ; reste l'autre moitié, qui ne se fait pas depuis une
+  session de développement — le contexte accumulé est précisément ce qui est biaisé.
 
-  **La convention** rassemble ce qui a été instruit sans jamais être écrit — comment on choisit entre
-  les natures, et comment on évite d'en ajouter une. Ce qu'elle doit porter au minimum :
+  **Solder mémoires et instructions** selon trois motifs de retrait : **périmé** (la chose a changé),
+  **non activable** (rien n'en découle au moment d'agir), **absorbé par le dépôt** (une mémoire qui
+  redit une décision double une source qui, elle, est gardée). Le troisième est le gisement
+  principal.
 
-  - le partage **spec / convention** : *une spec parle du système, une convention parle de celui qui
-    écrit*. Deux tests qui donnent la même réponse — « se dément par un bug, ou par un diff ? » et
-    « survivrait-elle à une réécriture dans un autre langage ? » ;
-  - les **deux filtres anti-surcharge** : un document n'existe que s'il est tenu par un **verrou
-    nommé** ([ADR-0068](../decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md) §5) et
-    que **aucun fichier ne le porte à lui seul** — sinon ce fichier EST la documentation, et une page
-    n'en serait qu'une copie qui diverge ;
-  - la **date de dernière mise à jour** sur les supports remplaçables. Signal d'attention, jamais
-    certificat : une page datée d'hier peut être fausse, une page de l'an dernier peut être exacte.
-    Elle dit « regarde ici en priorité ». C'est un pointeur, donc réparable, donc admissible partout.
+  Le critère de conservation est celui du dépôt, transposé : une mémoire garde le **pourquoi** et le
+  **critère** ; le **quoi** et l'**état** appartiennent au backlog et au code. Et la mémoire qui
+  portera la convention la **pointe**, elle ne la recopie pas.
 
-  **La mémoire agent** ne recopie pas la convention : elle la **pointe**, avec le critère de choix en
-  une ligne. Recopier ferait deux sources qui divergent, et chargerait le contexte de ce qu'un lien
-  suffit à atteindre.
-
-  Analyse transmise à la session qui la prendra :
-  [brief](../audits/brief-convention-documentation.md) — d'où vient le besoin, ce qui est déjà
-  instruit, et les trois pièges.
-
-  **Et dans le même geste, solder le contexte existant** — mémoires et instructions accumulées : ce
-  qui est périmé, ce qui a été absorbé par le dépôt (une mémoire qui redit un ADR ne sert plus), ce
-  qui n'est pas activable. Le critère est celui du dépôt, transposé : une mémoire garde le *pourquoi*
-  et le *critère* ; le *quoi* et l'*état* appartiennent au backlog et au code.
+  Contexte d'origine : [brief](../audits/brief-convention-documentation.md), dont la première moitié
+  est soldée.
 
 - [ ] 🔴 **Trancher si le contrat de faute mérite une page, et laquelle.** Question ouverte, pas
   tâche : rien ne dit encore qu'il faut écrire.
@@ -410,6 +395,16 @@ circonstancielle plutôt que sur une garde.
 
   **Non dérivable, donc non gardable** : la garde produirait du faux positif. Se livre en diff, par
   passe, et la règle s'écrit pour qu'on sache quoi retirer.
+
+- [ ] 🟡 **Vérification candidate : l'index des décisions est-il complet ?** Chaque fichier
+  `ADR-NNNN-*.md` a une ligne dans [l'index](../decisions/README.md), et chaque ligne a son fichier.
+  L'affirmation est **dérivable** — la comparaison ne demande aucun jugement — et **volatile** : elle
+  casse dès qu'une décision s'écrit sans sa ligne, et rien ne la tient.
+
+  Le périmètre de `docs-guard` étant **clos** par
+  [ADR-0060 §4](../decisions/ADR-0060-natures-de-la-documentation.md) et augmenté par
+  [ADR-0071](../decisions/ADR-0071-une-decision-peut-en-corriger-une-autre.md), l'ajouter demande une
+  décision — courte, mais une décision.
 
 - [ ] 🟠 **Dégonfler les ADR obèses par déménagement, jamais par réécriture.** Quatre portent de la
   référence écrite là faute d'un autre endroit : ADR-0050 (**1 099 lignes** — contrat de faute

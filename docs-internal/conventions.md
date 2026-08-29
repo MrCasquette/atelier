@@ -110,126 +110,11 @@ encore demande donc de la faire échouer exprès, sur une sonde, avant de la cro
 Un `Record<Clé, …>` exhaustif joue le même rôle dans le type : une clé ajoutée sans entrée ne
 compile plus. C'est la version compilée du même principe.
 
-## Tenue des backlogs
+## Écrire de la documentation
 
-Les listes elles-mêmes sont indexées par [BACKLOG.md](../BACKLOG.md), qui dit seulement où elles
-vivent. Comment on les tient est une convention, et vit donc ici.
-
-### Une tâche finie se supprime, elle ne se coche pas
-
-La garder cochée fabrique un journal parallèle : Git sait quand elle a été faite, le changelog ce
-qu'elle a changé, l'ADR pourquoi. Trois sources fiables contre une quatrième qui vieillit sans que
-personne ne le voie.
-
-Le `[x]` ne sert que de marqueur **transitoire à l'intérieur d'un chantier ouvert**, pour dire où
-l'on en est dans une tâche à plusieurs pas. Quand le chantier se clôt, le bloc entier disparaît,
-cases cochées comprises. Autrement dit : un `[x]` visible signale un chantier en cours, et aucun ne
-survit à sa section.
-
-**Avant la purge, consolider ce que le chantier a produit de durable** — une règle de conception
-ici, une décision dans un ADR. C'est le seul moment où on peut encore le faire : après, la
-formulation n'existe plus. Le chantier ADR-0050 l'avait anticipé en écrivant ses huit règles dans
-l'ADR ; celui de l'outillage ne l'avait pas fait, et le principe « l'outillage découvre » a failli
-partir avec ses cases.
-
-### Où vit le détail d'une tâche
-
-Une ligne de backlog dit *quoi* et *pourquoi*, en quelques lignes. Au-delà, le détail sort du
-fichier, et sa durée de vie décide de sa destination :
-
-| Nature du détail | Où | Durée de vie |
-|---|---|---|
-| Une décision et ses raisons | un ADR | permanent — précisé, jamais supprimé |
-| Une règle de conception réutilisable | ce fichier | permanent |
-| Un relevé, un plan de travail, un audit | une note dans `docs-internal/` | **supprimée avec la tâche** |
-
-La troisième ligne est celle qui se perd de vue : une note de chantier n'a pas vocation à survivre
-au chantier. Elle est citée par la tâche qui la motive, et elle part avec elle.
-
-## Tenue de la documentation
-
-Quelles natures existent et quand un dossier se crée sont des décisions
-([ADR-0060](./decisions/ADR-0060-natures-de-la-documentation.md),
-[ADR-0068](./decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)). Comment on écrit
-dedans est une convention, et vit donc ici — comme la tenue des backlogs ci-dessus.
-
-### Un ADR n'est dû que si la décision ferme une alternative
-
-Le critère : **quelqu'un de raisonnable prendrait-il l'autre chemin ?** Si oui, le choix a un
-*pourquoi* qui se perd, et il va au journal. Sinon, c'est une règle de pratique — elle s'écrit
-directement ici, sans entrée de journal.
-
-Sans ce filtre, tout finit en ADR, parce que le journal est le seul endroit qui *paraisse* faire
-autorité. Il ne l'est pas : l'autorité migre par renvoi (ADR-0068 §8), et une règle vit là où on la
-cherche, pas là où elle est née.
-
-### Une affirmation datée ne vit pas dans un support remplaçable
-
-Un journal ne se réécrit pas ; ce fichier, `architecture/` et `glossaire.md` se **remplacent**. Donc
-la mesure, le récit et l'état d'avancement appartiennent à l'ADR ; seule la règle vient ici, au
-présent, sans date.
-
-Le symptôme est reconnaissable : une phrase dont personne ne saura, dans six mois, s'il faut la
-mettre à jour ou la supprimer — « migration terminée », « mesuré à N erreurs », « le webhook rendait
-400 ». Elle se retire, et son pointeur reste.
-
-**Cette règle n'est pas gardable** : la détecter demande un jugement, et
-[ADR-0060 §4](./decisions/ADR-0060-natures-de-la-documentation.md) interdit d'élargir une garde à ce
-qui n'est pas dérivable. Elle se tient à la relecture, par passes livrées en diff.
-
-### Ce qui est acté mais pas construit s'écrit au futur déclaré
-
-Une affirmation fausse et une anticipation ne se ressemblent que de loin, et il faut les séparer —
-sinon on corrige la seconde comme la première, ou on excuse la première comme la seconde.
-
-Le test ne porte pas sur l'intention, il porte sur le **temps de la phrase** : si elle affirme au
-présent que quelque chose existe, elle est vraie ou fausse, et rien d'autre ne la sauve. « Le dépôt
-publie quatre paquets » est faux tant qu'il en publie trois, même si le quatrième est décidé, en
-cours, et sortira vendredi.
-
-Ce qui est acté mais pas construit s'écrit donc autrement, et de deux façons seulement :
-
-- **au futur déclaré, avec le lien qui l'acte** — « `specifications/` naîtra à sa première page
-  ([ADR-0068](./decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)) ». Le présent
-  reste vrai, la suite est annoncée, et la décision est vérifiable ;
-- **au backlog**, si personne n'a besoin de l'apprendre en lisant l'architecture.
-
-Sans décision qui l'acte, il n'y a pas de troisième cas : le dépôt ne construit rien en prévention,
-donc rien ne s'annonce « au cas où ».
-
-Le précédent est déjà dans le dépôt : le tableau des natures d'`AGENTS.md` nomme `specifications` et
-`incidents` **sans lien**, précisément pour que rien n'affirme qu'un dossier existe. Une garde qui
-n'y trouve aucun pointeur ne se plaint pas — non parce qu'on l'a exemptée, mais parce que la phrase
-ne ment pas.
-
-**Aucune garde ne fera cette distinction à votre place.** Elle lit le présent, c'est tout son office ;
-la charge revient à la phrase.
-
-### Quand une garde ne sait pas lire une affirmation, c'est parfois à l'affirmation de changer
-
-Le réflexe est d'apprendre à la garde à interpréter. C'est l'erreur : une garde qui juge produit du
-faux positif jusqu'à ce qu'on la coupe. Mais il existe un troisième terme entre « garder » et
-« renoncer » — **donner à l'affirmation une forme vérifiable**.
-
-Une phrase qui énumérait les paquets publiés en y glissant « celui-ci reste privé » demandait de lire
-une négation. Devenue un tableau, elle dit la même chose et se vérifie. La liste et la nuance
-cohabitent : le tableau porte ce qui est publié, la phrase qui le suit porte l'exception.
-
-### Convention ou spécification : le test
-
-Les deux natures parlent du même sujet sans se périmer — « où placer un code de faute » est une
-convention, « quels codes le contrat contient » est une spécification. Ce qui les sépare n'est pas le
-sujet :
-
-| | Convention | Spécification |
-|---|---|---|
-| S'adresse à | qui **écrit** du code | qui doit savoir **ce qui tient** |
-| Forme | impérative — « fais ceci ainsi » | déclarative — « ceci est garanti » |
-| Se viole | oui, par un humain qui écrit mal | non : c'est vrai, ou c'est un bug |
-
-Une spécification s'écrit **depuis le code et ses verrous**, jamais par copie d'une section de
-journal, et de préférence sur deux instanciations plutôt qu'une — décrite sur un seul cas, elle
-promeut un particulier au rang de garantie.
+Ce fichier dit comment on écrit du **code**. Comment on écrit de la **documentation** — quand une
+page mérite d'exister, où elle va, ce qui la périme — vit dans
+[`README.md`](./README.md), avec la tenue des backlogs.
 
 ## Où vit un fichier
 
@@ -438,6 +323,11 @@ régénère, et remplace le rituel manuel `:8101`. `bun run contracts:check` fai
 si les types figés ont bougé** — garde anti-dérive en CI (`ci.yml`, miroir du drift-guard Drizzle),
 qui attrape « route changée, SDK oublié » dès la PR. `openapi.json` n'est pas gardé (bruit cosmétique
 `additionalProperties` de TypeBox) — seuls les types dérivés le sont, comme le gate release T4.
+
+**Ne jamais nommer un segment de route comme un verbe HTTP** — `options`, `get`, `post`. Le client
+Eden interprète alors l'appel comme la méthode du même nom : `api.x({ param })` déclenche un
+`OPTIONS` au lieu de passer le paramètre. La vérification de types ne le voit pas ; c'est le site
+d'appel qui casse à l'exécution (ADR-0007).
 
 ## Configuration & exploitation (self-host)
 

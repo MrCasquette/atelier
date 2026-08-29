@@ -36,7 +36,7 @@ produit Prisme ; l'inverse vaut aussi. Cette frontière n'est pas une intention 
 Légende commune : `[ ]` ouvert · 🔴 fort impact · 🟠 moyen · 🟡 faible / durcissement · ⚪ dépendant.
 
 Comment on tient ces listes — quand supprimer une tâche plutôt que la cocher, où loger son détail —
-est une convention : [conventions § Tenue des backlogs](docs-internal/conventions.md#tenue-des-backlogs).
+est une convention : [documentation § Quand ça meurt](docs-internal/README.md#5-quand-ça-meurt).
 
 ## Références transverses
 

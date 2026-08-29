@@ -229,16 +229,8 @@ porte sa charte dans son propre `README.md` :
 Le travail ouvert vit dans [`BACKLOG.md`](BACKLOG.md), ce qui vient après la V1 dans
 [`ROADMAP.md`](ROADMAP.md).
 
-La documentation interne a sept natures, et une seule question mène à chacune
-([ADR-0060](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md),
-[ADR-0068](docs-internal/decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)) : comment
-le système est fait aujourd'hui → [`architecture/`](docs-internal/architecture/overview.md) ·
-pourquoi il l'est → [le journal des décisions](docs-internal/decisions/README.md) · comment on écrit
-du code ici → [`conventions.md`](docs-internal/conventions.md) · ce qu'un mot veut dire →
-[`glossaire.md`](docs-internal/glossaire.md) · ce qu'on fait sur une instance qui tourne →
-[`operations/`](docs-internal/operations/release.md). Les deux dernières — ce que le système
-*garantit* (`specifications`) et ce qui s'est *produit* (`incidents`) — sont déclarées mais n'ont pas
-encore de dossier : une nature se déclare, un dossier se mérite.
+La documentation interne est organisée par **natures** : quelle nature répond à quelle question, et
+comment on écrit dans chacune → [`docs-internal/README.md`](docs-internal/README.md).
 
 Le manuel d'opération destiné aux agents est [`AGENTS.md`](AGENTS.md).
 
