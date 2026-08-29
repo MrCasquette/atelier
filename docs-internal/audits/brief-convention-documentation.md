@@ -1,8 +1,9 @@
 # Brief — convention de documentation et solde du contexte agent
 
-> **Statut (2026-08-27) — ouvert, destiné à une session dédiée.** Artefact de travail, sans autorité :
-> il transmet une analyse, il ne décide rien. Ce qui sera décidé s'écrira dans une décision ou dans
-> `conventions.md`, et ce document deviendra caduc.
+> **Statut — première moitié livrée, seconde ouverte.** Artefact de travail, sans autorité : il
+> transmet une analyse, il ne décide rien. Ce qu'il demandait d'écrire vit désormais dans la
+> [méthode de documentation](../README.md) ; reste le solde du contexte agent, destiné à une session
+> dédiée. Ce document meurt avec elle.
 >
 > Son cahier des charges est l'entrée 🔴 « Écrire la convention de documentation, et décharger le
 > contexte de l'agent » du [backlog socle](../backlog/shared.md) — les deux tests et les deux filtres

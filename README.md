@@ -230,7 +230,8 @@ Le travail ouvert vit dans [`BACKLOG.md`](BACKLOG.md), ce qui vient après la V1
 [`ROADMAP.md`](ROADMAP.md).
 
 La documentation interne est organisée par **natures** : quelle nature répond à quelle question, et
-comment on écrit dans chacune → [`docs-internal/README.md`](docs-internal/README.md).
+comment on écrit dans chacune → [méthode de documentation](docs-internal/README.md). Comment on
+écrit du **code** → [conventions de code](docs-internal/conventions.md).
 
 Le manuel d'opération destiné aux agents est [`AGENTS.md`](AGENTS.md).
 

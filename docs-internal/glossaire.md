@@ -22,6 +22,9 @@ parce que chacun de ces mots a déjà coûté une discussion.
 | **ADR** | le préfixe de numérotation du journal des décisions, dans `decisions/`. Le sigle est **historique** : la portée du corpus dépasse l'architecture — 30 des 67 premières décisions relèvent du produit, de l'exploitation, d'une convention, de la méthode ou du vocabulaire. C'est le champ `Type` qui le dit. Renommer exigerait de réécrire 1 780 occurrences dans 327 fichiers — dont 138 dans la source de paquets publiés et 136 messages de commit hors d’atteinte : le sigle est un identifiant stable, comme « RFC » (ADR-0068) |
 | **Type** (d'une décision) | quelle **nature** porte l'état courant de cette décision — `Architecture`, `Produit`, `Exploitation`, `Convention`, `Méthode`, `Vocabulaire`. À ne pas confondre avec la **portée**, qui dit où vit le *code* concerné : une destination documentaire d'un côté, une localisation de l'autre |
 | **Surface** | ce qui est exposé et versionné vers l'extérieur — une image, un paquet npm, un contrat |
+| **Conventions de code** | ce qu'il faut respecter en **écrivant du code** ici — [`conventions.md`](./conventions.md). Une convention s'adresse à qui écrit, se dément par un diff, et ne survit pas à une réécriture dans un autre langage |
+| **Méthode de documentation** | comment on décide **où** écrire, comment on écrit, et quand ça se supprime — [`README.md`](./README.md). C'est une nature, qui se trouve régir les autres |
+| **Règle** | le mot **générique** de toute prescription. Il n'est pas fermé et s'emploie seul ; ce qu'il prescrit se lit à son support, jamais au mot |
 | **Recomposition** | la manière dont un produit obtient une capacité : en prenant le paquet, jamais en traversant l'autre produit |
 
 ### Les mots surchargés
@@ -35,6 +38,8 @@ Ces mots ne s'emploient **jamais seuls** dans ce dépôt — chacun désigne au 
 | **content** | `@axiome-apps/atelier-content`, le DSL publié · la famille de contenu (pages, entités, champs) |
 | **store** | `apps/echoppe-store`, la vitrine · le mot anglais pour stocker — d'où son refus comme suffixe de paquet |
 | **repository** | le dépôt git · le scope `@repo` · le pattern DDD. Inutilisable comme nom |
+| **convention** | le **genre** — une règle adressée à qui écrit, opposée à une spécification ([méthode §2](./README.md)) · les **conventions de code**, son instance pour le code. Sa seconde instance ne porte pas le mot : c'est la **méthode de documentation** |
+| **méthode** | la nature qui dit comment on écrit la documentation · le verbe d'une requête HTTP |
 
 ### Nommer un paquet
 

@@ -1,7 +1,7 @@
 # Conservation des factures — instruction préalable
 
 > Note de chantier. Elle disparaît avec l'ADR qu'elle prépare — cf.
-> [documentation § Quand ça meurt](../README.md#5-quand-ça-meurt).
+> [méthode de documentation § Quand ça meurt](../README.md#5-quand-ça-meurt).
 > Entrée de la [roadmap Échoppe](../roadmap/echoppe.md).
 
 ## Le constat

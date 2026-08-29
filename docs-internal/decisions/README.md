@@ -13,7 +13,7 @@ ADR-0068 ne le portent pas dans leur en-tête : **la colonne de l'index fait foi
 rétro-remplit quand un fichier est ouvert pour une autre raison.
 
 **Comment s'écrit une décision** — en-tête, squelette, relations, ce qui n'y a pas sa place :
-[`documentation § Une décision`](../README.md#une-décision).
+[méthode de documentation § Une décision](../README.md#une-décision).
 
 ## Index — `socle` · Les raisons d'être du monorepo
 

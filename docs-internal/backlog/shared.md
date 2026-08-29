@@ -33,7 +33,7 @@ consommateur — dont la garde des credentials
 usages réels.
 
 Deux tâches de la § Documentation et gouvernance passent **avant la suite du slice** (🔴) : la
-convention de documentation avec le solde du contexte agent, et l'arbitrage sur le contrat de faute.
+méthode de documentation avec le solde du contexte agent, et l'arbitrage sur le contrat de faute.
 La première parce qu'elle conditionne la façon d'écrire tout le reste ; la seconde parce qu'elle
 décide s'il faut ajouter une couche au corpus, ce qui ne se rattrape pas après coup.
 
@@ -346,8 +346,8 @@ circonstancielle plutôt que sur une garde.
 
 ## Documentation et gouvernance
 
-- [ ] 🔴 **Décharger le contexte de l'agent.** La convention de documentation est écrite
-  ([`README.md`](../README.md)) ; reste l'autre moitié, qui ne se fait pas depuis une
+- [ ] 🔴 **Décharger le contexte de l'agent.** La [méthode de documentation](../README.md) est
+  écrite ; reste l'autre moitié, qui ne se fait pas depuis une
   session de développement — le contexte accumulé est précisément ce qui est biaisé.
 
   **Solder mémoires et instructions** selon trois motifs de retrait : **périmé** (la chose a changé),

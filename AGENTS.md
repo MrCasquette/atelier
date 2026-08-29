@@ -39,8 +39,9 @@ Un chantier se découpe par **portée de décision**, pas par arborescence.
 
 ## Où vit la vérité
 
-Écrire dans `docs-internal/`, ou se demander où quelque chose doit vivre →
-**[`docs-internal/README.md`](docs-internal/README.md)**, à ouvrir avant.
+Écrire dans `docs-internal/`, ou se demander où quelque chose doit vivre → la
+**[méthode de documentation](docs-internal/README.md)**, à ouvrir avant. Écrire du **code** → les
+**[conventions de code](docs-internal/conventions.md)**.
 
 Une règle générale de style ou d'idiome ne s'invente pas ici : elle vient de `~/.code-conform/docs/`
 (philosophie, langages, atomic design), qui est en **lecture seule**. Si `conventions.md` contredit

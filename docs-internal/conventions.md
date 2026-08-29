@@ -1,4 +1,4 @@
-# Conventions projet
+# Conventions de code
 
 Capture les **choix et seuils projet non dérivables du code** (cf. philosophy §9). La SSOT des
 idiomes reste `~/.code-conform/docs/` ; ce fichier ne note que ce qui est **spécifique à ce repo**
@@ -113,8 +113,8 @@ compile plus. C'est la version compilée du même principe.
 ## Écrire de la documentation
 
 Ce fichier dit comment on écrit du **code**. Comment on écrit de la **documentation** — quand une
-page mérite d'exister, où elle va, ce qui la périme — vit dans
-[`README.md`](./README.md), avec la tenue des backlogs.
+page mérite d'exister, où elle va, ce qui la périme — vit dans la
+[méthode de documentation](./README.md), avec la tenue des backlogs.
 
 ## Où vit un fichier
 

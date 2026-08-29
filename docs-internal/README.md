@@ -1,4 +1,4 @@
-# Conventions de documentation
+# Méthode de documentation
 
 Avant d'écrire dans `docs-internal/`. Les entrées, selon ce qu'on ignore :
 
@@ -6,6 +6,8 @@ Avant d'écrire dans `docs-internal/`. Les entrées, selon ce qu'on ignore :
 - **quelle nature répond à ma question ?** → §1
 - **je sais où, pas comment ?** → §3, puis §4 pour ce qui vaut partout
 - **est-ce que ça doit disparaître ?** → §5
+- **c'est du code que j'écris, pas de la documentation ?** →
+  [conventions de code](./conventions.md)
 
 **[G]** marque ce que `bun run docs-guard` refuse ; le reste relève de la relecture. Le *pourquoi*
 d'une règle est dans la décision citée.
@@ -24,7 +26,8 @@ présent et se réécrit, par opposition au **journal**, qui ne se réécrit pas
 | **specifications** | ce que le système **garantit** | *déclarée, sans support* | oui |
 | **operations** | ce qu'on fait sur une **instance qui tourne** | [`operations/`](./operations/release.md) | oui |
 | **incidents** | ce qui s'est **produit**, et pourquoi | *déclarée, sans support* | jamais |
-| **conventions** | comment on **écrit du code** ici | [`conventions.md`](./conventions.md) | oui |
+| **conventions de code** | comment on **écrit du code** ici | [`conventions.md`](./conventions.md) | oui |
+| **méthode** | comment on **écrit de la documentation** ici | ce fichier | oui |
 | **glossaire** | ce qu'un **mot** veut dire | [`glossaire.md`](./glossaire.md) | oui |
 
 Trois supports ne sont pas des natures documentaires mais reçoivent de l'écriture :
@@ -44,7 +47,7 @@ documentation :
 | [`README.md`](../README.md) racine | ce que voit un arrivant : les produits, le démarrage, les commandes, la structure. Aucun raisonnement — il renvoie à la nature qui le porte |
 | `CHANGELOG.md`, [`.changeset/`](../.changeset/README.md) | l'historique des versions. **Écrits par l'outil**, à l'exception du résumé d'un changeset |
 | [`audits/`](./audits/audit-couverture-documentaire.md), les notes de chantier | des relevés de travail, **sans autorité** : rien ne les cite comme référence. `audits/<sujet>.md`, aucune forme imposée, et ils meurent avec la tâche (§5) |
-| [`docs/`](../docs/index.md) | la documentation consommateur (VitePress). **Hors de ces conventions** : sa tenue, et sa frontière avec la roadmap interne, sont un [chantier ouvert](./backlog/shared.md) |
+| [`docs/`](../docs/index.md) | la documentation consommateur (VitePress). **Hors de cette méthode** : sa tenue, et sa frontière avec la roadmap interne, sont un [chantier ouvert](./backlog/shared.md) |
 
 ## 2. Où va ce que je viens d'apprendre ?
 
@@ -211,7 +214,7 @@ qu'on a **voulu**, l'autre ce qu'on a **subi**.
 roadmap, ce qu'on ne sait pas encore trancher va dans [sujets à
 discussion](./backlog/sujets-a-discussion.md).
 **Contient** *quoi* et *pourquoi*, en quelques lignes. Au-delà, le détail sort du fichier — décision
-pour un *pourquoi*, règle réutilisable pour une convention, note supprimable pour un relevé.
+pour un *pourquoi*, règle réutilisable pour une convention ou pour la méthode, note supprimable pour un relevé.
 **Forme** `- [ ] 🔴/🟠/🟡/⚪ **Titre.**` puis le corps. Le classement par périmètre et la légende
 sont dans [BACKLOG.md](../BACKLOG.md).
 **Une tâche n'est jamais dupliquée** entre les listes : un autre périmètre la cite comme dépendance.
