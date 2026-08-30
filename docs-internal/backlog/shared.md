@@ -358,6 +358,40 @@ circonstancielle plutôt que sur une garde.
   **critère** ; le **quoi** et l'**état** appartiennent au backlog et au code. Et la mémoire qui
   portera la convention la **pointe**, elle ne la recopie pas.
 
+- [ ] 🔴 **Le journal a servi de référence : rapatrier ce qu'il porte seul.** Personne ne doit
+  ouvrir une décision pour savoir comment agir — on lit la nature, et on n'ouvre le journal que pour
+  savoir *pourquoi* elle dit ça. Relevé fait décision par décision ; la file se traite **dans
+  l'ordre**, une entrée à la fois, parce qu'une contradiction tranchée change ce qu'on écrit ensuite.
+
+  **D'abord les contradictions** — tant qu'elles tiennent, aucune convention ne peut s'écrire juste :
+
+  - [ ] `ADR-0044` refuse toute route à un paquet partagé, `ADR-0069` la lui donne. 0044 est
+    `accepté`, sans relation, et 0069 ne le cite pas ; le code suit 0069
+    (`packages/pages/src/http/admin.ts`). Trancher, puis poser la relation.
+  - [ ] `ADR-0015` dit « Zod reste le défaut hors API Elysia », `conventions.md § Frontière de
+    validation` dit « pas de Zod ». Vérifier le code avant de choisir un camp.
+  - [ ] `ADR-0041` range `~/.code-conform` au **dernier** rang des autorités et la qualifie de
+    « généraliste, subjective, datée » ; `conventions.md:3` et `AGENTS.md § Où vit la vérité` la
+    déclarent SSOT des idiomes. L'ADR a raison — les deux phrases se corrigent.
+
+  **Puis les prescriptions qui n'existent que dans le journal**, de la plus lourde à la moindre :
+  le test du commentaire (`0053`, type `Convention` et sans support) · le cœur possède la base, un
+  paquet partagé n'a jamais de migrations, la flèche va du produit vers le paquet (`0025`) · un
+  paquet partagé expose `service.ts` et `model.ts` (`0044`, part non contredite) · l'état du RBAC,
+  éclaté entre `0013`, `0037`, `0038`, `0047`, sans page qui le porte · l'absence d'une dépendance
+  au manifeste rend l'import irrésolvable (`0059`) · le prix autoritaire se calcule au back
+  (`0010`) · attributs sémantiques dans le contenu, jamais de classes CSS (`0030`) · un paquet se
+  publie s'il tourne chez le dev (`0062`) · puis le média référencé par UUID (`0018`), la sémantique
+  *set* (`0019`), la forme d'un adapter (`0011`), les garanties vivent dans la base (`0039`), la
+  frontière garantit ce dont la suite dépend (`0064`), l'amorçage interactif seul (`0057`).
+
+  **Enfin les pointeurs faux de l'index** : `0024`, `0060` et `0068` portent `—` alors que la
+  méthode de documentation les porte en entier ; `0071` pointe `conventions.md` quand sa règle vit
+  dans la méthode.
+
+  **Ce que ce chantier conclut** : une décision qui écrit une règle nomme le support qui la portera,
+  et l'y écrit dans le même geste. À acter en décision une fois la file vide.
+
 - [ ] 🔴 **Trancher si le contrat de faute mérite une page, et laquelle.** Question ouverte, pas
   tâche : rien ne dit encore qu'il faut écrire.
 
