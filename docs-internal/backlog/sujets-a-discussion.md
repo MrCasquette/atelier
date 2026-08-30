@@ -85,6 +85,24 @@ livrée, et de chaque produit séparément.
 **Porte de sortie : un ADR.** Le sujet touche la sécurité du produit livré, pas seulement la
 topologie d'une pile — il ne se règle pas dans un backlog.
 
+### `echoppe-api` nomme une image qui porte aussi l'administration
+
+*Ouvert : 2026-08-31, en parcourant le Dockerfile.*
+
+Depuis [ADR-0052](../decisions/ADR-0052-surfaces-exploitation-image-unique.md), il y a une image
+runtime par produit et le dashboard n'a plus la sienne : l'API le sert en statique sous `/-/admin`.
+Le fait est écrit là où on construit et là où on décrit ; c'est le **nom** qui n'a pas suivi. Un
+exploitant qui lit `ghcr.io/mrcasquette/echoppe-api` dans son `compose.yaml` n'a aucune raison de
+deviner qu'il tire son administration avec.
+
+Le nom reste défendable — l'artefact *est* l'API, le dashboard n'étant qu'un actif qu'elle sert — et
+le renommer coûte cher : le `compose.yaml` de toute boutique installée, celui que `create-echoppe`
+scaffolde, le README, et une transition à gérer pour ceux qui tirent déjà l'ancien.
+
+À trancher au moment où Prisme recevra son image, puisque la question se reposera à l'identique pour
+`prisme-api` — et qu'un renommage groupé coûte moins que deux séparés. Lié à
+[la distribution mono-produit](./shared.md).
+
 ### Sortir de Bun n'est plus un portage
 
 *Ouvert : 2026-08-30, en parcourant [ADR-0003](../decisions/ADR-0003-runtime-pm.md).*

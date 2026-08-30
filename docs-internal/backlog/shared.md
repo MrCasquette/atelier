@@ -56,8 +56,13 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
 - [ ] 🟠 **Distribution mono-produit** : `Dockerfile` (les `COPY packages/*/package.json` énumérés,
   cible `api` nue, user système `echoppe`), `docker-build.yml` (`IMAGE_PREFIX`), `release.yml`
   (version runtime = `apps/echoppe-api/package.json`), `ship.ts` (4 canaux Échoppe) et
-  `compose.yaml`. **Volontairement différé** : Prisme n'a aucun cycle de publication, et
-  paramétrer avant d'avoir un second artefact serait de l'abstraction par anticipation.
+  `compose.yaml`. **Ce n'est pas de l'abstraction par anticipation** : `apps/prisme-api` existe et
+  tourne — auth, RBAC, clés d'API, audit, un `build` et un `start` —, il ne lui manque que le moyen
+  d'être empaqueté. Invoquer « pas de second artefact » ici est circulaire : Prisme n'aura jamais de
+  cycle de publication tant que rien ne sait le construire. Le périmètre est acquis — un produit se
+  déploie, et [ADR-0052](../decisions/ADR-0052-surfaces-exploitation-image-unique.md) pose une image
+  runtime **par produit**. Ce qui reste ouvert est la seule forme : un fichier paramétré, ou un par
+  produit.
 
   Deux pièges à connaître avant d'y toucher, tous deux vérifiés sur la donnée réelle : ne jamais
   renommer un volume Compose, la donnée de production y est attachée ; et **le nom de projet Compose
