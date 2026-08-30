@@ -1,6 +1,6 @@
 # ADR-0005 — Panier & stock : capture manuelle Stripe + garde atomique Postgres
 
-Statut : accepté · 2026-07-05
+Statut : accepté · 2026-07-05 · précisé par [ADR-0073](./ADR-0073-un-mouvement-de-stock-porte-son-motif.md)
 Portée : échoppe
 Type : Produit
 

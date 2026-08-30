@@ -106,7 +106,8 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | N° | Titre | Type | Statut |
 |----|-------|------|--------|
 | [0001](./ADR-0001-stack-storefront.md) | Stack storefront : Astro hybrid + îlots Vue (topologie B) | Architecture | accepté · corrigé par [0003](./ADR-0003-runtime-pm.md) |
-| [0005](./ADR-0005-panier-stock.md) | Panier & stock : capture manuelle Stripe + garde atomique Postgres | Produit | accepté |
+| [0005](./ADR-0005-panier-stock.md) | Panier & stock : capture manuelle Stripe + garde atomique Postgres | Produit | accepté · précisé par [0073](./ADR-0073-un-mouvement-de-stock-porte-son-motif.md) |
+| [0073](./ADR-0073-un-mouvement-de-stock-porte-son-motif.md) | Un mouvement de stock porte son motif, et la garde vaut sur tous les chemins | Produit | accepté · précise [0005](./ADR-0005-panier-stock.md) |
 | [0006](./ADR-0006-visibilite-catalogue.md) | Sécurité visibilité catalogue : 404 vs 403, `adminOnly` | Produit | accepté |
 | [0009](./ADR-0009-variante-defaut-image.md) | Variante par défaut (exclusivité + fallback publié) & `featuredImage` | Produit | accepté |
 | [0010](./ADR-0010-personnalisation-produit.md) | Personnalisation produit (champs déclarés, optionnelle par produit) | Produit | accepté |

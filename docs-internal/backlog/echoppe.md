@@ -28,12 +28,27 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
   démarrage refusé sans backend ; définir la politique de proxy de confiance.
 - Timing du login → consolidé dans le [backlog socle](./shared.md) § Sécurité, avec l'oracle
   explicite du même code : `authenticate` vit dans `@repo/auth`, et les deux se corrigent ensemble.
+- [ ] 🔴 **La garde anti-survente ne couvre qu'un chemin.** `order/admin.ts` décrémente sans
+  transaction ni clause `quantity >= qty` quand un administrateur confirme une commande — le code
+  exact qu'[ADR-0005](../decisions/ADR-0005-panier-stock.md) décrit comme la cause de la survente.
+  Le stock passe négatif en silence. Ce qu'il faut écrire est tranché par
+  [ADR-0073](../decisions/ADR-0073-un-mouvement-de-stock-porte-son-motif.md) : la garde sur tous les
+  chemins, le refus par défaut, le forçage déclaré dans la requête, et un registre de motifs à côté
+  du type. `POST /stock` existe déjà et fait l'essentiel ; `reservation` sort de l'enum, ce qui est
+  une rupture de contrat.
+
+- [ ] 🟠 **Éprouver le paiement de bout en bout avec la CLI Stripe.** ADR-0005 l'annonçait en
+  juillet 2026 — « e2e Stripe CLI à prévoir avant prod » — et rien dans le dépôt ne déclenche
+  `stripe listen` ou `stripe trigger`. La capture manuelle, l'annulation d'autorisation et
+  l'idempotence du webhook ne sont vérifiées par aucun test contre Stripe réel.
+
 - [ ] 🟠 **Upload média** : whitelist MIME/extension, taille maximale, nom serveur et
   `Content-Disposition` sûr.
 - [ ] 🟠 **Hasher les tokens de session** stockés en base.
 - [ ] 🟠 **Rate limiting des webhooks** Stripe et PayPal.
 - [ ] ⚪ **Vérifier ce qu'on tient pour acquis.** Un audit avait relevé, comme déjà tenu :
-  décrément de stock atomique et idempotent, anti-énumération sur `/password/forgot`, token de
+  décrément de stock atomique et idempotent — **vérifié le 2026-08-31 : vrai sur le paiement,
+  faux sur l'administration**, cf. la tâche 🔴 ci-dessus —, anti-énumération sur `/password/forgot`, token de
   reset à usage unique, révocation des sessions au changement de mot de passe, cookies `httpOnly`
   et `sameSite=strict`, CSP stricte hors `/docs`, clés d'API hashées et non auto-escaladables,
   signature vérifiée sur les webhooks. Rien ne dit lesquelles un test tient : « à préserver » est
