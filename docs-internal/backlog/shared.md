@@ -360,37 +360,43 @@ circonstancielle plutôt que sur une garde.
 
 - [ ] 🔴 **Le journal a servi de référence : rapatrier ce qu'il porte seul.** Personne ne doit
   ouvrir une décision pour savoir comment agir — on lit la nature, et on n'ouvre le journal que pour
-  savoir *pourquoi* elle dit ça. Relevé fait décision par décision ; la file se traite **dans
-  l'ordre**, une entrée à la fois, parce qu'une contradiction tranchée change ce qu'on écrit ensuite.
+  savoir *pourquoi* elle dit ça.
 
-  **D'abord les contradictions** — tant qu'elles tiennent, aucune convention ne peut s'écrire juste :
+  **Le parcours est exhaustif et suit l'ordre du journal**, `ADR-0001` puis le suivant, une décision
+  à la fois : pour chacune, ce qu'elle prescrit encore, quelle nature devrait le porter, et l'écrire.
+  Sauter au plus grave ferait manquer les petites, qui sont la matière du problème.
 
-  - [ ] `ADR-0044` refuse toute route à un paquet partagé, `ADR-0069` la lui donne. 0044 est
-    `accepté`, sans relation, et 0069 ne le cite pas ; le code suit 0069
-    (`packages/pages/src/http/admin.ts`). Trancher, puis poser la relation.
-  - [ ] `ADR-0015` dit « Zod reste le défaut hors API Elysia », `conventions.md § Frontière de
-    validation` dit « pas de Zod ». Vérifier le code avant de choisir un camp.
-  - [ ] `ADR-0041` range `~/.code-conform` au **dernier** rang des autorités et la qualifie de
-    « généraliste, subjective, datée » ; `conventions.md:3` et `AGENTS.md § Où vit la vérité` la
-    déclarent SSOT des idiomes. L'ADR a raison — les deux phrases se corrigent.
+  **Curseur : aucune traitée.**
 
-  **Puis les prescriptions qui n'existent que dans le journal**, de la plus lourde à la moindre :
-  le test du commentaire (`0053`, type `Convention` et sans support) · le cœur possède la base, un
-  paquet partagé n'a jamais de migrations, la flèche va du produit vers le paquet (`0025`) · un
-  paquet partagé expose `service.ts` et `model.ts` (`0044`, part non contredite) · l'état du RBAC,
-  éclaté entre `0013`, `0037`, `0038`, `0047`, sans page qui le porte · l'absence d'une dépendance
-  au manifeste rend l'import irrésolvable (`0059`) · le prix autoritaire se calcule au back
-  (`0010`) · attributs sémantiques dans le contenu, jamais de classes CSS (`0030`) · un paquet se
-  publie s'il tourne chez le dev (`0062`) · puis le média référencé par UUID (`0018`), la sémantique
-  *set* (`0019`), la forme d'un adapter (`0011`), les garanties vivent dans la base (`0039`), la
-  frontière garantit ce dont la suite dépend (`0064`), l'amorçage interactif seul (`0057`).
+  Un premier relevé existe, à confirmer décision par décision plutôt qu'à croire — il dit seulement
+  où regarder.
 
-  **Enfin les pointeurs faux de l'index** : `0024`, `0060` et `0068` portent `—` alors que la
-  méthode de documentation les porte en entier ; `0071` pointe `conventions.md` quand sa règle vit
-  dans la méthode.
+  *Contradictions repérées* : `0044` refuse toute route à un paquet partagé quand `0069` la lui donne
+  — tous deux `accepté`, aucune relation, et le code suit `0069` (`packages/pages/src/http/admin.ts`)
+  · `0015` dit « Zod reste le défaut hors API Elysia » quand `conventions.md § Frontière de
+  validation` dit « pas de Zod » · `0041` range `~/.code-conform` au dernier rang des autorités quand
+  `conventions.md:3` et `AGENTS.md § Où vit la vérité` la déclarent SSOT.
+
+  *Prescriptions repérées sans support* : le test du commentaire (`0053`) · le cœur possède la base
+  et un paquet partagé n'a jamais de migrations (`0025`) · `service.ts` et `model.ts` sans routes
+  (`0044`) · l'état du RBAC éclaté entre `0013`, `0037`, `0038`, `0047` · l'absence d'une dépendance
+  au manifeste rend l'import irrésolvable (`0059`) · le prix autoritaire calculé au back (`0010`) ·
+  attributs sémantiques, jamais de classes CSS (`0030`) · un paquet se publie s'il tourne chez le dev
+  (`0062`) · le média référencé par UUID (`0018`) · la sémantique *set* (`0019`) · la forme d'un
+  adapter (`0011`) · les garanties vivent dans la base (`0039`) · la frontière garantit ce dont la
+  suite dépend (`0064`) · l'amorçage interactif seul (`0057`).
+
+  *Pointeurs faux de l'index* : `0024`, `0060` et `0068` portent `—` alors que la méthode de
+  documentation les porte en entier ; `0071` pointe `conventions.md` quand sa règle vit dans la
+  méthode.
+
+  *Sans nature possible* : les décisions de type `Produit` sont des garanties métier — stock
+  atomique, 404/403, personnalisation, numérotation de documents, fallback de variante. Elles sont la
+  matière d'une `specifications/`, dont [ADR-0068](../decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)
+  conditionne la naissance ; le § ci-dessus sur le contrat de faute porte cet arbitrage.
 
   **Ce que ce chantier conclut** : une décision qui écrit une règle nomme le support qui la portera,
-  et l'y écrit dans le même geste. À acter en décision une fois la file vide.
+  et l'y écrit dans le même geste. À acter en décision une fois le parcours fini.
 
 - [ ] 🔴 **Trancher si le contrat de faute mérite une page, et laquelle.** Question ouverte, pas
   tâche : rien ne dit encore qu'il faut écrire.
