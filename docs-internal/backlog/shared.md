@@ -377,7 +377,7 @@ circonstancielle plutôt que sur une garde.
   à la fois : pour chacune, ce qu'elle prescrit encore, quelle nature devrait le porter, et l'écrire.
   Sauter au plus grave ferait manquer les petites, qui sont la matière du problème.
 
-  **Curseur : `ADR-0004` traitée.**
+  **Curseur : `ADR-0005` traitée.**
 
   Un premier relevé existe, à confirmer décision par décision plutôt qu'à croire — il dit seulement
   où regarder.
