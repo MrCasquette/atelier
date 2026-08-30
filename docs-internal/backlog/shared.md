@@ -54,7 +54,7 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
   nommé. C'est tenable à deux produits, et ça ne l'est déjà plus si on relit `bun run db:push` sans
   savoir laquelle des deux bases il vise.
 - [ ] 🟠 **Distribution mono-produit** : `Dockerfile` (les `COPY packages/*/package.json` énumérés,
-  targets `api`/`admin`, user système `echoppe`), `docker-build.yml` (`IMAGE_PREFIX`), `release.yml`
+  cible `api` nue, user système `echoppe`), `docker-build.yml` (`IMAGE_PREFIX`), `release.yml`
   (version runtime = `apps/echoppe-api/package.json`), `ship.ts` (4 canaux Échoppe) et
   `compose.yaml`. **Volontairement différé** : Prisme n'a aucun cycle de publication, et
   paramétrer avant d'avoir un second artefact serait de l'abstraction par anticipation.
