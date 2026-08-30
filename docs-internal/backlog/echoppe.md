@@ -32,6 +32,12 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
   `Content-Disposition` sûr.
 - [ ] 🟠 **Hasher les tokens de session** stockés en base.
 - [ ] 🟠 **Rate limiting des webhooks** Stripe et PayPal.
+- [ ] ⚪ **Vérifier ce qu'on tient pour acquis.** Un audit avait relevé, comme déjà tenu :
+  décrément de stock atomique et idempotent, anti-énumération sur `/password/forgot`, token de
+  reset à usage unique, révocation des sessions au changement de mot de passe, cookies `httpOnly`
+  et `sameSite=strict`, CSP stricte hors `/docs`, clés d'API hashées et non auto-escaladables,
+  signature vérifiée sur les webhooks. Rien ne dit lesquelles un test tient : « à préserver » est
+  une intention tant qu'aucun verrou ne l'exprime. À reprendre une par une, sans urgence.
 
 ### RBAC et observabilité
 
