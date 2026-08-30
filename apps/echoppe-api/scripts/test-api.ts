@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
- * Exerce l'API ASSEMBLÉE contre une base JETABLE : tout `tests/`, pas seulement le smoke
- * storefront. Contrat HTTP, matrice RBAC, SQL — ce que d'autres appellent des tests
+ * Exerce l'API ASSEMBLÉE contre une base JETABLE : tout `tests/`, pas seulement le storefront
+ * sur base vierge. Contrat HTTP, matrice RBAC, SQL — ce que d'autres appellent des tests
  * d'intégration ; ici une suite porte le nom de ce qu'elle exerce.
  *
  * - Si TEST_DATABASE_URL est défini (CI, service Postgres), on l'utilise.
@@ -15,7 +15,7 @@
  */
 import { spawn } from 'node:child_process';
 
-const CONTAINER = 'echoppe-api-smoke';
+const CONTAINER = 'echoppe-api-tests';
 const PORT = 5434;
 
 function run(cmd: string, args: string[], env?: NodeJS.ProcessEnv): Promise<number> {

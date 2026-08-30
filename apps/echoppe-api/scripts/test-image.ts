@@ -5,7 +5,7 @@
  *
  * Construit l'image `api` (le Dockerfile réellement publié), la boote contre un Postgres
  * neuf (migrations au boot via RUN_MIGRATIONS), puis :
- *   T2 — smoke storefront : /products/ 200 avec swatches + images, /products/by-slug/{slug}
+ *   T2 — storefront sur base vierge : /products/ 200 avec swatches + images, /products/by-slug/{slug}
  *        avec options[].type + values[].metadata, /countries/ non vide.
  *   T4 — parité contrat : le SDK régénéré depuis l'OpenAPI de l'image == SDK committé.
  *   T5 — idempotence : re-boot (migrate rejoué) → healthy, pas de doublon country.

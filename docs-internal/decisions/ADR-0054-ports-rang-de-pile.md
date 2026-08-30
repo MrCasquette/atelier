@@ -1,6 +1,6 @@
 # ADR-0054 — Un port publié appartient à l'instance, pas au produit
 
-Statut : accepté · 2026-08-18 · précise [ADR-0004](./ADR-0004-migrations-release.md) · précisé par [ADR-0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md)
+Statut : accepté · 2026-08-18 · amendé en place le 2026-08-25 · précise [ADR-0004](./ADR-0004-migrations-release.md) · précisé par [ADR-0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md)
 Portée : socle
 Type : Architecture
 

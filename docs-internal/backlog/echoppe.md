@@ -87,7 +87,7 @@ Détail : [ADR-0005](../decisions/ADR-0005-panier-stock.md).
 
 ## Publication
 
-Avant tout bump : migration committée, SDK régénéré, smoke fresh/upgrade vert et versions alignées.
+Avant tout bump : migration committée, SDK régénéré, gate d'image vert (base vierge et upgrade) et versions alignées.
 Voir [publication](../operations/release.md).
 
 - [ ] 🟠 **Faire tourner T3, le chemin d'upgrade.** La suite `bun run integration echoppe image`

@@ -27,7 +27,7 @@ beforeAll(async () => {
   await migrate();
 });
 
-describe('storefront smoke — base vierge migrée', () => {
+describe('storefront — base vierge migrée', () => {
   it('GET /countries/ → 200 et contient la France (seed migration prod)', async () => {
     const res = await app.handle(new Request('http://localhost/countries/'));
     expect(res.status).toBe(200);

@@ -145,7 +145,7 @@ jobs:
   # `tests/` (contrat HTTP, matrice RBAC, SQL). C'est ce que le reste du monde appelle des tests
   # d'intégration ; ici les suites portent le nom de ce qu'elles exercent, comme les gardes.
   #
-  # Le smoke storefront en fait partie — il aurait attrapé le 500 de l'image 0.4.0 (colonnes
+  # Le storefront sur base vierge en fait partie — il aurait attrapé le 500 de l'image 0.4.0 (colonnes
   # manquantes) et le /countries/ vide.
   api:
     runs-on: ubuntu-latest

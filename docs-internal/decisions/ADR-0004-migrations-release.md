@@ -1,6 +1,6 @@
 # ADR-0004 — Migrations au boot + validation release (sources vs artefact)
 
-Statut : accepté · 2026-07-08 · précisé par [ADR-0023](./ADR-0023-versioning-tags.md), [ADR-0054](./ADR-0054-ports-rang-de-pile.md), [ADR-0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md)
+Statut : accepté · 2026-07-08 · amendé en place le 2026-08-18, puis le 2026-08-25 · précisé par [ADR-0023](./ADR-0023-versioning-tags.md), [ADR-0054](./ADR-0054-ports-rang-de-pile.md), [ADR-0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md)
 Portée : socle
 Type : Architecture
 

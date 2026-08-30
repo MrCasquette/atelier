@@ -94,7 +94,7 @@ Comme le SDK **dérive** du contrat, corriger l'API réaligne toute la chaîne :
 La CI **bloque la publication d'image** si les tests échouent :
 
 - `ci.yml` (push/PR) : `type-check`, `lint`, **drift-guard Drizzle** (schéma == migrations),
-  **drift-guard contrat** (SDK figé == routes), smoke source-level.
+  **drift-guard contrat** (SDK figé == routes), tests unitaires.
 - `docker-build.yml` (appelé par `release.yml` au publish, ou sur tag manuel) : job `integration`
   **dont dépend `build-and-push`** — build l'image `api` puis la valide en **base vierge** (T2),
   **upgrade depuis `:latest`** (T3), **parité contrat** (T4), **idempotence** (T5). Aucune image ne
