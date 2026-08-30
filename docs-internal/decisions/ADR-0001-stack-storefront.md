@@ -1,6 +1,6 @@
 # ADR-0001 — Stack storefront : Astro hybrid + îlots Vue (topologie B)
 
-Statut : accepté · 2026-07-05
+Statut : accepté · 2026-07-05 · corrigé par [ADR-0003](./ADR-0003-runtime-pm.md) (le runtime du front)
 Portée : échoppe
 Type : Architecture
 

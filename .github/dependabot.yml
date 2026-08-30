@@ -1,0 +1,20 @@
+# Sans ce fichier, le digest épinglé dans le Dockerfile ne bouge jamais : la base cesse de
+# recevoir ses correctifs, et personne n'est prévenu. Dependabot ouvre une PR quand l'index
+# `oven/bun:1` est republié — c'est le pendant obligé de l'épinglage.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+      include: scope

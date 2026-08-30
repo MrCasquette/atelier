@@ -358,6 +358,19 @@ absente). Il refuse le démarrage avec un message clair si une variable **critiq
 **Sauvegarde et restauration** relèvent de l'exploitation, pas des conventions :
 → [runbook/sauvegarde.md](./operations/sauvegarde.md).
 
+## Installer et verrouiller
+
+**Le dépôt ne déclare aucun `packageManager`** : installez avec ce que vous voulez — bun, pnpm, npm,
+yarn. Les workspaces sont déclarés deux fois, en `workspaces` et en `pnpm-workspace.yaml`, pour que
+les deux familles d'outils les voient.
+
+**Un seul lockfile est commité, `bun.lock`.** Les autres sont ignorés par git, et le `.gitignore`
+dit pourquoi — celui que votre outil produit reste local, il n'engage personne d'autre.
+
+Quel runtime exécute quelle couche n'est pas une convention mais une propriété du système :
+→ [architecture § Runtime et distribution](./architecture/overview.md).
+→ [ADR-0003](./decisions/ADR-0003-runtime-pm.md).
+
 ## Nommage & Git
 
 Code/API en **anglais**, URLs storefront en **français** (`/produits`), UI en français. Messages de

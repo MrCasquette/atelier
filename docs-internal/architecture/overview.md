@@ -131,10 +131,16 @@ droit de sortir. → [ADR-0007](../decisions/ADR-0007-contrat-sdk.md),
 
 ## Runtime et distribution
 
-- Runtime **Bun**, jamais Node ni npm. Un `.env` n'est pas hérité : Bun ne lit que le cwd,
-  donc tout script de sous-paquet énumère ses fichiers : `--env-file=../../.env.<produit>
-  --env-file=../../.env.<produit>.local` (ADR-0065).
-  → [ADR-0003](../decisions/ADR-0003-runtime-pm.md).
+- **Le runtime se choisit par couche** : une API tourne sous **Bun**, compilée en binaire ; le front
+  d'une boutique tourne sous **Node** (`@astrojs/node`). La frontière est exécutable — un `Bun.*`
+  dans le front ne démarre pas. → [ADR-0003](../decisions/ADR-0003-runtime-pm.md).
+- **Ce qui tourne sous Bun en dépend structurellement**, et de plus en plus : `Bun.serve` porte le
+  serveur sous Elysia, `Bun.password` les empreintes de mots de passe. En sortir serait une
+  réécriture, pas un portage. L'état du couplage se lit sur le code :
+  `grep -rho '\bBun\.[A-Za-z]*' apps packages scripts --include='*.ts' | sort | uniq -c | sort -rn`.
+- Un `.env` n'est pas hérité : Bun ne lit que le cwd, donc tout script de sous-paquet énumère ses
+  fichiers — `--env-file=../../.env.<produit> --env-file=../../.env.<produit>.local`.
+  → [ADR-0065](../decisions/ADR-0065-configuration-par-nature.md).
 - L'API **migre au boot** en production (`RUN_MIGRATIONS`) ; le développement pousse le schéma.
   → [ADR-0004](../decisions/ADR-0004-migrations-release.md).
 - Deux canaux : images Docker pour le runtime, npm pour le SDK et les CLI. La boutique réelle vit

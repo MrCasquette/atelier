@@ -1,6 +1,6 @@
 # ADR-0003 — Runtime & package manager : PM-agnostique, Bun API / Node front
 
-Statut : accepté · 2026-07-08
+Statut : accepté · 2026-07-08 · corrige [ADR-0001](./ADR-0001-stack-storefront.md)
 Portée : socle
 Type : Architecture
 
@@ -37,4 +37,5 @@ Dockerfile de `oven/bun:1-alpine` à `oven/bun:1` (Debian/glibc) neutralise la c
 
 ## Détail
 
-→ [conventions.md](../conventions.md)
+→ [conventions.md § Installer et verrouiller](../conventions.md) pour ce qui s'impose à qui écrit,
+[architecture § Runtime et distribution](../architecture/overview.md) pour la topologie.

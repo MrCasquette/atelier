@@ -85,6 +85,23 @@ livrée, et de chaque produit séparément.
 **Porte de sortie : un ADR.** Le sujet touche la sécurité du produit livré, pas seulement la
 topologie d'une pile — il ne se règle pas dans un backlog.
 
+### Sortir de Bun n'est plus un portage
+
+*Ouvert : 2026-08-30, en parcourant [ADR-0003](../decisions/ADR-0003-runtime-pm.md).*
+
+ADR-0003 a séparé trois axes — gestionnaire de paquets, build, runtime — et gardé la porte ouverte :
+le couplage était alors de trois familles d'appels utilitaires, `password`, `file/write`, `spawn`,
+et la migration vers Node se lisait comme un portage différé.
+
+Ce n'est plus le cas. **`Bun.serve` porte le serveur sous Elysia**, et `Bun.CryptoHasher` et
+`Bun.gzipSync` s'y sont ajoutés. Le runtime n'est plus un choix qu'on peut revenir trancher : en
+sortir est une réécriture du serveur, pas un remplacement d'utilitaires. L'état du couplage se lit
+sur le code — la commande est dans
+[architecture § Runtime et distribution](../architecture/overview.md).
+
+À trancher : on assume Bun comme dépendance structurelle et on cesse de traiter la migration comme
+ouverte, ou on la traite comme un chantier de réécriture, avec son coût.
+
 ## Identité et noms
 
 ### La visibilité du dépôt bloque trois choses à la fois

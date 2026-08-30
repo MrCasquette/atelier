@@ -90,6 +90,11 @@ Détail : [ADR-0005](../decisions/ADR-0005-panier-stock.md).
 Avant tout bump : migration committée, SDK régénéré, smoke fresh/upgrade vert et versions alignées.
 Voir [publication](../operations/release.md).
 
+- [ ] 🟠 **Faire tourner T3, le chemin d'upgrade.** La suite `bun run integration echoppe image`
+  passe T2, T4 et T5, mais T3 tire l'image n-1 depuis GHCR privé : sans `docker login ghcr.io`, il
+  échoue avant d'avoir rien testé. C'est le seul test qui vérifie qu'une base migre d'une image
+  publiée vers la suivante, et il n'a jamais tourné depuis le passage à `oven/bun:1`.
+
 - [ ] ⚪ **Installer une boutique réelle depuis `create-echoppe`, sur une machine x86.** Le flux
   complet — scaffold, `docker compose up`, front qui parle à l'API — n'a jamais tourné ailleurs que
   sur l'arm64 de la machine de développement. Tant que ce test n'a pas eu lieu, rien ne dit que

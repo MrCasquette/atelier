@@ -11,7 +11,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | N° | Titre | Type | Statut |
 |----|-------|------|--------|
 | [0002](./ADR-0002-distribution.md) | Distribution : Docker (runtime) + npm (SDK/CLI), modèle déploiement A | Architecture | accepté · corrigé par [0052](./ADR-0052-surfaces-exploitation-image-unique.md) · précisé par [0023](./ADR-0023-versioning-tags.md), [0062](./ADR-0062-scope-et-critere-de-publication.md) |
-| [0003](./ADR-0003-runtime-pm.md) | Runtime & package manager : PM-agnostique, Bun API / Node front | Architecture | accepté |
+| [0003](./ADR-0003-runtime-pm.md) | Runtime & package manager : PM-agnostique, Bun API / Node front | Architecture | accepté · corrige [0001](./ADR-0001-stack-storefront.md) |
 | [0004](./ADR-0004-migrations-release.md) | Migrations au boot + validation release (sources vs artefact) | Architecture | accepté · précisé par [0023](./ADR-0023-versioning-tags.md), [0054](./ADR-0054-ports-rang-de-pile.md), [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) |
 | [0015](./ADR-0015-validation-typebox.md) | Validation à la frontière : TypeBox / Elysia (pas Zod) | Architecture | accepté |
 | [0016](./ADR-0016-conventions-front-admin.md) | Conventions front admin (atomic design, imports directs, types Eden) | Convention | accepté |
@@ -105,7 +105,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 
 | N° | Titre | Type | Statut |
 |----|-------|------|--------|
-| [0001](./ADR-0001-stack-storefront.md) | Stack storefront : Astro hybrid + îlots Vue (topologie B) | Architecture | accepté |
+| [0001](./ADR-0001-stack-storefront.md) | Stack storefront : Astro hybrid + îlots Vue (topologie B) | Architecture | accepté · corrigé par [0003](./ADR-0003-runtime-pm.md) |
 | [0005](./ADR-0005-panier-stock.md) | Panier & stock : capture manuelle Stripe + garde atomique Postgres | Produit | accepté |
 | [0006](./ADR-0006-visibilite-catalogue.md) | Sécurité visibilité catalogue : 404 vs 403, `adminOnly` | Produit | accepté |
 | [0009](./ADR-0009-variante-defaut-image.md) | Variante par défaut (exclusivité + fallback publié) & `featuredImage` | Produit | accepté |

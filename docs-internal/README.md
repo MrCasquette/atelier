@@ -174,6 +174,12 @@ d'autre. Les segments se séparent par `·` ; `<cible>` est une référence à u
 Le partage entre `précisé` et `corrigé` tient à une question : **une affirmation antérieure
 devient-elle fausse ?** Non → `précisé`. Oui, mais la décision survit → `corrigé`. Oui, et elle ne
 survit pas → `remplacé` ([ADR-0071](./decisions/ADR-0071-une-decision-peut-en-corriger-une-autre.md)).
+**Une estimation d'effort n'est pas la décision.** Si une décision chiffre le travail qu'elle
+demande — « à une ligne », « une demi-journée » —, ce chiffre se vérifie ou se donne pour ce qu'il
+est. Non vérifié, il se lit au même rang que la décision et la fait paraître acquise : ADR-0003 a
+annoncé un palier « à une ligne » qui en demandait trois et cassait le build ; sept semaines et
+treize releases ont passé sans qu'il soit pris, alors que la décision, elle, était juste.
+
 **Indésirable** : de la référence écrite là faute d'un autre endroit ; un état courant ; une
 décision qu'on amende en place.
 

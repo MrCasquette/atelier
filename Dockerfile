@@ -18,7 +18,12 @@
 # ==============================================================================
 # Base stage
 # ==============================================================================
-FROM oven/bun:1-alpine AS base
+# Base épinglée sur le digest de l'INDEX OCI, pas d'une image de plateforme : l'index porte
+# amd64 et arm64, et le multi-arch survit à l'épinglage. Sur le tag flottant `oven/bun:1`, toute
+# republication amont change la couche de base, et un selfhoster retire l'image entière au lieu
+# des ~6 Mo de la couche applicative. Le relever est un geste manuel : rien ne le fait ici.
+#   docker buildx imagetools inspect oven/bun:1   → le nouveau digest
+FROM oven/bun:1@sha256:5ff609364c049b54eb0ff560ec96319729a972078ef2c755d758f0c6ef89c2d6 AS base
 WORKDIR /app
 
 # ==============================================================================
@@ -100,7 +105,7 @@ RUN bun build src/index.ts \
     --target bun \
     --cwd apps/echoppe-api
 
-FROM oven/bun:1-alpine AS api
+FROM oven/bun:1@sha256:5ff609364c049b54eb0ff560ec96319729a972078ef2c755d758f0c6ef89c2d6 AS api
 WORKDIR /app
 ENV NODE_ENV=production
 # Racine des données, hors du répertoire applicatif : `/app` porte ce que l'image fabrique, `/data`
@@ -113,8 +118,10 @@ ENV MIGRATIONS_DIR=/app/drizzle
 # Dashboard servi sous /-/admin. Absent du dossier = plugin inerte (cf. src/dashboard.ts).
 ENV DASHBOARD_DIR=/app/dashboard
 
-RUN addgroup -g 1001 -S echoppe && \
-    adduser -S echoppe -u 1001
+# `groupadd`/`useradd`, pas `addgroup`/`adduser` : ces dernières sont les commandes BusyBox
+# d'Alpine, absentes de l'image Debian (ADR-0003, palier glibc).
+RUN groupadd -g 1001 echoppe && \
+    useradd -r -u 1001 -g echoppe echoppe
 
 COPY --from=api-builder --chown=echoppe:echoppe /app/apps/echoppe-api/api ./api
 COPY --from=dashboard-builder --chown=echoppe:echoppe /app/apps/echoppe-admin/dist ./dashboard

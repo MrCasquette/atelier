@@ -87,7 +87,9 @@ aucun `.env` à la racine.
 détruit leurs tables ([architecture/entites](docs-internal/architecture/entites.md)). Celui qui
 édite un schéma l'appelle sciemment.
 
-Le runtime est **Bun**, jamais Node ni npm. Un `.env` **n'est pas hérité** : Bun ne lit que le cwd,
+**Le runtime se choisit par couche** : une API tourne sous Bun, le front d'une boutique sous Node
+([ADR-0003](docs-internal/decisions/ADR-0003-runtime-pm.md)). Le gestionnaire de paquets, lui, est
+libre — mais `bun.lock` est le seul lockfile commité. Un `.env` **n'est pas hérité** : Bun ne lit que le cwd,
 donc tout script de sous-paquet énumère ses fichiers. Il en lit **deux**, par produit
 ([ADR-0065](docs-internal/decisions/ADR-0065-configuration-par-nature.md)) :
 `--env-file=../../.env.<produit> --env-file=../../.env.<produit>.local`. Le premier est **versionné**
