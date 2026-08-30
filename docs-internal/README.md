@@ -9,11 +9,14 @@ Avant d'écrire dans `docs-internal/`. Les entrées, selon ce qu'on ignore :
 - **c'est du code que j'écris, pas de la documentation ?** →
   [conventions de code](./conventions.md)
 
-**[G]** marque ce que `bun run docs-guard` refuse ; le reste relève de la relecture. Le *pourquoi*
-d'une règle est dans la décision citée.
+**Pour écrire, on ouvre le support qui porte la règle — jamais une décision.** Le journal explique
+d'où une règle vient et ce qu'elle a écarté ; il ne la dicte pas, et il ne dit pas l'état courant du
+système. On ne l'ouvre que pour comprendre, ou pour remettre une règle en cause.
+
+**[G]** marque ce que `bun run docs-guard` refuse ; le reste relève de la relecture.
 
 Le vocabulaire employé ici a un sens fermé. Un **verrou** est un mécanisme exécutable qui fait échouer quelque
-chose : test, garde, vérification de types, contrainte de base. Un support **remplaçable** décrit le
+chose : test, garde, vérification de types, contrainte de base. Un support **de référence** décrit le
 présent et se réécrit, par opposition au **journal**, qui ne se réécrit pas. Une affirmation
 **dérivable** est celle dont la négation se détecte sans jugement.
 
@@ -323,7 +326,7 @@ a produit de durable** — une règle, une décision. Après, la formulation n'e
 - [ ] aucun fait écrit ici n'est déjà porté en entier par un fichier ;
 - [ ] une spécification cite son verrou et s'appuie sur deux instanciations ;
 - [ ] chaque affirmation est au temps de son état ;
-- [ ] aucune date, aucun compte, aucune mesure dans un support remplaçable ;
+- [ ] aucune date, aucun compte, aucune mesure dans un support de référence ;
 - [ ] les liens et les ancres résolvent, et `bun run docs-guard` passe ;
 - [ ] ce que le chantier a produit de durable est consolidé, et ses notes supprimées ;
 - [ ] la correction éditoriale se livre **en diff**, jamais en rapport.

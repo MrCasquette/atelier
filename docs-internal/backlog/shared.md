@@ -430,7 +430,7 @@ circonstancielle plutôt que sur une garde.
   page décrirait Échoppe ; avec deux, elle décrit le système. C'est la différence entre une référence
   et une spec.
 
-- [ ] 🟡 **Retirer les affirmations datées des supports remplaçables.** Une convention se remplace, un
+- [ ] 🟡 **Retirer les affirmations datées des supports de référence.** Une convention se remplace, un
   journal ne se réécrit pas : la mesure appartient à l'ADR, la règle à la convention
   ([ADR-0068](../decisions/ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)). Or
   `conventions.md` § Gestion des erreurs porte « Mesuré une fois, à quatre cent quatre erreurs »,

@@ -1,16 +1,10 @@
 # Le journal des décisions
 
-**Un journal, pas une référence.** Il dit ce qu'on a décidé et pourquoi, jamais l'état courant du
-système. Pour **écrire** — du code ou de la documentation —, on ouvre le support qui porte la règle,
-jamais une décision ; on n'ouvre une décision que pour comprendre d'où une règle vient.
+Il dit ce qu'on a décidé et pourquoi, à date. **On ne l'ouvre jamais pour écrire** — cf.
+[méthode de documentation](../README.md), qui dit aussi
+[comment s'écrit une décision](../README.md#une-décision).
 
-**Chaque champ vit dans le fichier de la décision** : son `Statut`, sa `Portée`, son `Type`, et le
-support qui la porte, sous `## Détail`. La table ci-dessous n'est qu'une **vue** — elle laisse les
-dates au fichier, et se range par portée pour se parcourir.
-
-**Comment s'écrit une décision** — en-tête, squelette, relations, ce qui n'y a pas sa place :
-[méthode de documentation § Une décision](../README.md#une-décision).
-Le compteur est **unique et jamais renuméroté** ([ADR-0024](./ADR-0024-portee-adr.md)).
+La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la décision.
 
 ## Index — `socle` · Les raisons d'être du monorepo
 
