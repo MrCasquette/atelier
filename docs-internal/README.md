@@ -256,17 +256,24 @@ deviennent faux au premier fichier déplacé.
 Une phrase qui affirme au présent qu'une chose existe est vraie ou fausse ; l'intention ne la sauve
 pas.
 
-**Aucune affirmation datée dans un support remplaçable.** La mesure, le récit et l'état
-d'avancement appartiennent au journal. Symptôme : une phrase dont personne ne saura, dans six mois,
-s'il faut la mettre à jour ou la supprimer — « migration terminée », « mesuré à N erreurs ».
+**Aucune affirmation datée dans un support de référence.** La mesure, le récit et l'état
+d'avancement appartiennent au journal, ou au backlog qui les porte et les emporte avec la tâche.
+Symptôme : une phrase dont personne ne saura, dans six mois, s'il faut la mettre à jour ou la
+supprimer — « migration terminée », « mesuré à N erreurs ».
 
 **Aucun compte de ce qui est énuméré ailleurs.** « Sept gardes », « cinq vérifications » : le nombre
 vieillit sans que rien ne le signale, et se remplace par le renvoi à ce qui l'énumère. Un compte
 reste admis quand ses membres sont nommés dans la même phrase — en ajouter un force alors à corriger
 le nombre.
 
-**Aucune date de fraîcheur.** `git log -1 --format=%ad -- <fichier>` la donne sans mentir ; une ligne
-écrite à la main certifie une fraîcheur fausse dès la première modification.
+**Un document figé porte sa date** — une décision, un récit, un audit, une note de chantier. Git
+dit quand un fichier a bougé, jamais quand on a **arrêté** de l'écrire : cette date-là ne se déduit
+de rien.
+
+**Un support vivant ne se date pas.** Ce qu'une date à la main y donne est une **borne
+inférieure** — « au moins le 20, peut-être après » — qui ne répond pas à la question qu'on se pose
+en lisant : est-ce que je peux y croire ? Elle échoue en outre du mauvais côté, une page relue hier
+mais datée du mois dernier se faisant ignorer.
 
 **Une affirmation que la garde ne sait pas lire change de forme** — pas la garde. Si elle exige de
 lire une négation ou de peser une intention : une liste plutôt qu'une phrase, l'exception à côté de

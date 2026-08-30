@@ -1,6 +1,6 @@
 # Brief — convention de documentation et solde du contexte agent
 
-> **Statut — première moitié livrée, seconde ouverte.** Artefact de travail, sans autorité : il
+> **Statut (2026-08-30) — première moitié livrée, seconde ouverte.** Artefact de travail, sans autorité : il
 > transmet une analyse, il ne décide rien. Ce qu'il demandait d'écrire vit désormais dans la
 > [méthode de documentation](../README.md) ; reste le solde du contexte agent, destiné à une session
 > dédiée. Ce document meurt avec elle.

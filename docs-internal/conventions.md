@@ -43,16 +43,18 @@ sert aussi à la maintenance (`LIKE 'entity:%'` pour purger).
 **Quand une échelle de valeurs doit être close, on l'obtient en observant ce que le code produit
 réellement — pas en recopiant ce que la bibliothèque sous-jacente déclare pouvoir produire.**
 
-Le cas d'école est `ValidationReason` ([ADR-0050](./decisions/ADR-0050-exception-jamais-reponse-http.md)
-§7). TypeBox déclare **64** types d'erreur. Le générateur de `@repo/fields` n'en émet que **15**,
-parce qu'il n'emploie que neuf constructions de schéma. Le vocabulaire retenu en compte **6** — les
-15 mesurés regroupés par *geste de correction*, `StringMinLength` / `NumberMinimum` / `ArrayMinItems`
-disant tous « agrandis ».
+Le cas d'école est `ValidationReason` : le vocabulaire vit dans `@repo/shared`, la table qui y
+traduit les erreurs du validateur dans `@repo/fields/src/issues.ts`, et le test qui la remesure à
+côté d'elle. Le raisonnement qui l'a fermé est en
+[ADR-0050 §7](./decisions/ADR-0050-exception-jamais-reponse-http.md).
+
+Le compte, lui, ne s'écrit pas : il bouge dès que le générateur gagne une construction ou en perd
+une, sans que la règle change. La règle est la logique, pas le décompte.
 
 La méthode, en trois temps :
 
 1. **Mesurer** — un script jetable qui exerce chaque cas que la grammaire autorise et relève ce qui
-   sort. Le même travail avait déjà servi aux 401/403 (16 réponses → 3 concepts) et aux 409.
+   sort. Le même travail avait déjà servi aux 401/403 et aux 409.
 2. **Regrouper par le geste attendu**, pas par le mot-clé technique. Le lecteur doit savoir quoi
    corriger, pas quel prédicat a échoué.
 3. **Verrouiller par un test qui remesure** — c'est lui la garantie, pas une version épinglée. Si la
