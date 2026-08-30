@@ -53,6 +53,12 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
   `prisme:db:*`. Deux conventions cohabitent donc à la racine : le produit implicite et le produit
   nommé. C'est tenable à deux produits, et ça ne l'est déjà plus si on relit `bun run db:push` sans
   savoir laquelle des deux bases il vise.
+- [ ] ⚪ **Vérifier la première salve de PR Dependabot.** Le Dockerfile et les dix-neuf actions sont
+  épinglés ; `.github/dependabot.yml` est ce qui les relève. Reste à voir sur pièce ce que la doc
+  promet : qu'une PR change le digest en gardant `oven/bun:1`, et qu'une PR d'action actualise le SHA
+  **et** son commentaire `# v7`. Rien ne le prouve avant le premier passage. Le choix de l'outil
+  lui-même est un [sujet à discussion](./sujets-a-discussion.md).
+
 - [ ] 🟠 **Distribution mono-produit** : `Dockerfile` (les `COPY packages/*/package.json` énumérés,
   cible `api` nue, user système `echoppe`), `docker-build.yml` (`IMAGE_PREFIX`), `release.yml`
   (version runtime = `apps/echoppe-api/package.json`), `ship.ts` (4 canaux Échoppe) et
