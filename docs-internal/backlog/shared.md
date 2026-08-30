@@ -371,6 +371,14 @@ circonstancielle plutôt que sur une garde.
   Un premier relevé existe, à confirmer décision par décision plutôt qu'à croire — il dit seulement
   où regarder.
 
+  **Une contradiction n'est pas un défaut en soi** : une décision en corrige une autre, et une
+  troisième la corrige à son tour — c'est ce pour quoi
+  [ADR-0071](../decisions/ADR-0071-une-decision-peut-en-corriger-une-autre.md) a fermé le vocabulaire
+  des relations. Le défaut, c'est la contradiction **non tracée** : deux décisions `accepté` qui ne
+  se citent pas, et rien ne dit au lecteur laquelle vaut. D'où le premier geste sur chaque décision :
+  **lire son `Statut`** — `remplacé par` ne prescrit plus rien, `corrigé par` ne prescrit plus que
+  hors du point rectifié.
+
   *Contradictions repérées* : `0044` refuse toute route à un paquet partagé quand `0069` la lui donne
   — tous deux `accepté`, aucune relation, et le code suit `0069` (`packages/pages/src/http/admin.ts`)
   · `0015` dit « Zod reste le défaut hors API Elysia » quand `conventions.md § Frontière de
