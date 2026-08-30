@@ -1,7 +1,8 @@
 # ADR-0033 — Organisation du monorepo : disposition à plat, deux cores, packages partagés
 
-Statut : accepté · 2026-08-02
+Statut : accepté · 2026-08-02 · amendé en place le 2026-08-10 (×3) · précisé par [ADR-0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md)
 Portée : socle
+Type : Architecture
 
 ## Contexte
 

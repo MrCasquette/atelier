@@ -1,7 +1,8 @@
 # ADR-0048 — Inviter un utilisateur : le créateur ne connaît jamais le mot de passe
 
-Statut : accepté · 2026-08-12
+Statut : accepté · 2026-08-12 · précisé par [ADR-0057](./ADR-0057-amorcage-du-proprietaire.md)
 Portée : auth
+Type : Produit
 
 Complète [ADR-0047](./ADR-0047-autorite-principal.md) — l'autorité y était bornée, l'**identité**
 restait empruntable.

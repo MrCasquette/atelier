@@ -2,6 +2,7 @@
 
 Statut : accepté
 Portée : socle
+Type : Convention
 
 ## Contexte
 

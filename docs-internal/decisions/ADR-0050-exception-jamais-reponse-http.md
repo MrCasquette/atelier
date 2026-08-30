@@ -1,7 +1,8 @@
 # ADR-0050 — Une exception ne compose jamais une réponse HTTP
 
-Statut : accepté · 2026-08-15
+Statut : accepté · 2026-08-15 · amendé en place le 2026-08-16 · précisé par [ADR-0069](./ADR-0069-une-route-partagee-recoit-une-decision.md), [ADR-0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md)
 Portée : socle
+Type : Architecture
 
 Précise [ADR-0044](./ADR-0044-surface-http-paquets-partages.md) — qui interdit à un paquet partagé
 d'exposer des routes — en lui ajoutant son pendant : un paquet partagé n'écrit pas non plus le

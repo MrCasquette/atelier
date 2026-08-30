@@ -2,6 +2,7 @@
 
 Statut : accepté
 Portée : assets
+Type : Architecture
 
 ## Contexte
 

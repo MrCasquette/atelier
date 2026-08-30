@@ -1,6 +1,6 @@
 # ADR-0071 — Une décision peut en corriger une autre
 
-Statut : accepté · 2026-08-27
+Statut : accepté · 2026-08-27 · corrige [ADR-0060](./ADR-0060-natures-de-la-documentation.md)
 Portée : socle
 Type : Méthode
 
@@ -117,3 +117,7 @@ fermée contre un corpus qui dérive naît rouge, et se fait désarmer dans l'he
 | ADR-0060 est corrigé alors qu'un journal ne se réécrit pas | §1 — il est corrigé **par un nouveau document**, et son texte n'est pas touché |
 | Une décision porte deux statuts de relation à la fois | aucune règle ne l'interdit : ils pointent vers des décisions différentes |
 | Le solde modifie des en-têtes de décisions acceptées | §3 — un statut de relation est un pointeur, pas une affirmation (ADR-0068) |
+
+## Détail
+
+→ [conventions.md](../conventions.md)

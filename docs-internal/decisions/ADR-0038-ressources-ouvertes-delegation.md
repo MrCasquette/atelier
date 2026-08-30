@@ -1,7 +1,8 @@
 # ADR-0038 — Ressources ouvertes, délégation des droits, rôles système
 
-Statut : accepté · 2026-08-02
+Statut : accepté · 2026-08-02 · amendé en place le 2026-08-05, puis le 2026-08-10 (×2) · précisé par [ADR-0047](./ADR-0047-autorite-principal.md)
 Portée : auth
+Type : Architecture
 
 > Amende [ADR-0013](./ADR-0013-modele-rbac.md), dont le modèle — `role` + `permission`, bits CRUD,
 > `selfOnly`, `locked`, bypass owner, cache par rôle — est **inchangé**. Ce qui change : la liste des

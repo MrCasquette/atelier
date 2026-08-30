@@ -1,7 +1,8 @@
 # ADR-0024 — Portée des ADR : un compteur unique, un champ de portée
 
-Statut : accepté · 2026-08-01
+Statut : accepté · 2026-08-01 · précisé par [ADR-0060](./ADR-0060-natures-de-la-documentation.md)
 Portée : socle
+Type : Méthode
 
 ## Contexte
 

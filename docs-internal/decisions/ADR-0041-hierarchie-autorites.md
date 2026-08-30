@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-05
 Portée : socle
+Type : Méthode
 
 ## Contexte
 

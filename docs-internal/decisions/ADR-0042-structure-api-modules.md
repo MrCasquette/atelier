@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-05
 Portée : échoppe
+Type : Architecture
 
 > Application directe d'[ADR-0041](./ADR-0041-hierarchie-autorites.md) : la structure se dérive
 > d'Elysia (niveau 1), la réflexion produit tranche ce qu'Elysia ne couvre pas (niveau 2).

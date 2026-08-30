@@ -1,7 +1,8 @@
 # ADR-0039 — Cardinalité d'une entité : singleton déclaré, borne haute seulement
 
-Statut : accepté · 2026-08-02
+Statut : accepté · 2026-08-02 · amendé en place le 2026-08-10
 Portée : content
+Type : Produit
 
 ## Contexte
 

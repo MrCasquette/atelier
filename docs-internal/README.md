@@ -131,13 +131,19 @@ documentaire.
 | `Méthode` | ce fichier |
 | `Vocabulaire` | [`glossaire.md`](./glossaire.md) |
 
-Le champ est obligatoire ; sur les décisions antérieures, la colonne de l'index fait foi.
-**La ligne d'index** se range dans la section de la `Portée` et reprend l'en-tête, sa dernière
-colonne pointant vers le support qui porte l'état courant — `—` quand il n'y en a pas :
+Le champ est obligatoire. **Le support qui porte l'état courant se nomme dans le fichier**, sous
+`## Détail` — `→ [<fichier>](<chemin>)` — et son absence dit qu'aucun ne le porte encore.
+
+**Le fichier est la seule source de ces champs. La ligne d'index n'en est qu'une vue** : elle se
+range dans la section de la `Portée`, reprend le `Type` et le `Statut` sans les dates, et ne
+redit ni le support ni la portée, que le fichier porte seul :
 
 ```
-| [NNNN](./ADR-NNNN-<titre>.md) | <titre> | <Type> | <Statut> | [<fichier>](<chemin>) |
+| [NNNN](./ADR-NNNN-<titre>.md) | <titre> | <Type> | <Statut sans les dates> |
 ```
+
+Un index qui ajoute au fichier devient une seconde source, et deux sources divergent — c'est
+arrivé sur 66 lignes sur 72 avant qu'on ne les refonde.
 
 **Écrit au passé daté.** Elle peut montrer une arborescence ou un chemin si c'est la photographie
 qui rend la décision compréhensible, jamais comme l'état courant.

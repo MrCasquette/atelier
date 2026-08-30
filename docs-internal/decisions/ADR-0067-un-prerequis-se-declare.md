@@ -1,7 +1,8 @@
 # ADR-0067 — Un prérequis se déclare, et ce qui n'a pas de question se génère
 
-Statut : accepté · 2026-08-25
+Statut : accepté · 2026-08-25 · précise [ADR-0065](./ADR-0065-configuration-par-nature.md), [ADR-0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md)
 Portée : socle
+Type : Exploitation
 
 > Complète [ADR-0065](./ADR-0065-configuration-par-nature.md) (natures de configuration) et ajoute
 > une ligne au tableau de ce que possède `dev <produit>` dans
@@ -137,3 +138,7 @@ rencontrent jamais, et c'est la frontière qu'ADR-0066 avait déjà posée.
   ajouté : six flux de journaux entrelacés seraient illisibles et `Ctrl-C` deviendrait ambigu.
 - Le `.env` racine a disparu avec ADR-0066 et rien ne le disait à l'endroit où on le cherche. Une
   phrase rejoint `docs/guide/configuration.md` et le README.
+
+## Détail
+
+→ [configuration.md](../../docs/guide/configuration.md)

@@ -2,6 +2,7 @@
 
 Statut : proposé · 2026-08-17
 Portée : auth
+Type : Architecture
 
 ## Contexte
 

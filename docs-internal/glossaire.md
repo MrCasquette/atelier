@@ -40,6 +40,7 @@ Ces mots ne s'emploient **jamais seuls** dans ce dépôt — chacun désigne au 
 | **store** | `apps/echoppe-store`, la vitrine · le mot anglais pour stocker — d'où son refus comme suffixe de paquet |
 | **repository** | le dépôt git · le scope `@repo` · le pattern DDD. Inutilisable comme nom |
 | **convention** | le **genre** — une règle adressée à qui écrit, opposée à une spécification ([méthode §2](./README.md)) · les **conventions de code**, son instance pour le code. Sa seconde instance ne porte pas le mot : c'est la **méthode de documentation** |
+| **amender** | *transitif* — une décision en corrige **une autre** : « ADR-0052 amende ADR-0002 », préambule de sept décisions, synonyme long de `corrige` · *réfléchi* — un fichier s'est corrigé **lui-même**, ce que le `Statut` déclare par `amendé en place le <date>`. Cette seconde forme est **close** : ADR-0060 l'a interdite le 2026-08-20, le segment ne fait plus que constater ce qui a eu lieu avant |
 | **méthode** | la nature qui dit comment on écrit la documentation · le verbe d'une requête HTTP |
 
 ### Nommer un paquet

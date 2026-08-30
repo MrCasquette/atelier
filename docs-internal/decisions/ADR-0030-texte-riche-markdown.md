@@ -1,7 +1,8 @@
 # ADR-0030 — Texte riche : Markdown, attributs sémantiques, saut dur explicite
 
-Statut : accepté · 2026-08-01 · précisé par [ADR-0061](./ADR-0061-prose-directives-declarees.md) (notation et frontière prose / section) le 2026-08-20
+Statut : accepté · 2026-08-01 · précisé par [ADR-0061](./ADR-0061-prose-directives-declarees.md)
 Portée : content
+Type : Produit
 
 ## Contexte
 

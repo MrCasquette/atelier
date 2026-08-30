@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-02 · corrigé par [ADR-0040](./ADR-0040-identite-site-entite-legale.md)
 Portée : socle, échoppe
+Type : Architecture
 
 > **Amendé le 2026-08-04 par [ADR-0040](./ADR-0040-identite-site-entite-legale.md).** La décision
 > « `company` reste entière et partagée » et son argument « Prisme en a besoin intégralement » sont

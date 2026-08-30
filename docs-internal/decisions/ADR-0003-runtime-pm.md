@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-07-08
 Portée : socle
+Type : Architecture
 
 ## Contexte
 

@@ -1,7 +1,8 @@
 # ADR-0026 — Sections et entités, deux natures de contenu
 
-Statut : accepté · 2026-08-01
+Statut : accepté · 2026-08-01 · amendé en place le 2026-08-10
 Portée : content
+Type : Architecture
 
 ## Contexte
 

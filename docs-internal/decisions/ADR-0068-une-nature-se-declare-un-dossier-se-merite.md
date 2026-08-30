@@ -1,6 +1,6 @@
 # ADR-0068 — Une nature se déclare, un dossier se mérite
 
-Statut : accepté · 2026-08-26
+Statut : accepté · 2026-08-26 · précise [ADR-0060](./ADR-0060-natures-de-la-documentation.md)
 Portée : socle
 Type : Méthode
 

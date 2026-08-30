@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-02
 Portée : content
+Type : Produit
 
 ## Contexte
 

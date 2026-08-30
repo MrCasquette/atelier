@@ -1,7 +1,8 @@
 # ADR-0057 — Le premier compte naît d'une commande, jamais d'une variable
 
-Statut : accepté · 2026-08-18
+Statut : accepté · 2026-08-18 · précise [ADR-0048](./ADR-0048-invitation-utilisateur.md)
 Portée : auth
+Type : Produit
 
 > Applique au premier compte le principe posé par
 > [ADR-0048](./ADR-0048-invitation-utilisateur.md), dont il était jusqu'ici la seule exception.
@@ -106,3 +107,7 @@ non-technicien.
   vérification du mot de passe), le jeton de session conservé en clair là où le jeton de pose de mot
   de passe est haché, et l'adhérence du rate limiting à Redis. Aucun ne dépend de cette décision ni
   du mode d'identité.
+
+## Détail
+
+→ [installation.md](../../docs/guide/installation.md)

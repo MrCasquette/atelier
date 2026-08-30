@@ -1,7 +1,8 @@
 # ADR-0025 — Deux produits, un repo : frontière core / packages
 
-Statut : accepté · 2026-08-01 · précisé par [ADR-0058](./ADR-0058-fraternite-des-produits.md) (rapport entre périmètres) le 2026-08-20
+Statut : accepté · 2026-08-01 · précisé par [ADR-0058](./ADR-0058-fraternite-des-produits.md)
 Portée : socle
+Type : Architecture
 
 ## Contexte
 

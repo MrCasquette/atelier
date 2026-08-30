@@ -1,7 +1,8 @@
 # ADR-0023 — Versioning : épine `v*` produit, packages versionnés sur npm
 
-Statut : accepté · 2026-07-20 · amendé en place le 2026-08-18 · précise [ADR-0002](./ADR-0002-distribution.md), [ADR-0004](./ADR-0004-migrations-release.md)
+Statut : accepté · 2026-07-20 · amendé en place le 2026-08-18 (rang `1.0.0`, surfaces publiées, garde de couverture) · précise [ADR-0002](./ADR-0002-distribution.md), [ADR-0004](./ADR-0004-migrations-release.md)
 Portée : socle
+Type : Exploitation
 
 ## Contexte
 

@@ -1,7 +1,8 @@
 # ADR-0065 — Un fichier de configuration porte une nature, pas un produit par défaut
 
-Statut : accepté · 2026-08-24
+Statut : accepté · 2026-08-24 · précise [ADR-0055](./ADR-0055-publics-de-la-configuration.md) · précisé par [ADR-0067](./ADR-0067-un-prerequis-se-declare.md)
 Portée : socle
+Type : Exploitation
 
 > Amende [ADR-0055](./ADR-0055-publics-de-la-configuration.md), dont la décision « un seul `.env`
 > dans le dépôt, tous les scripts lisent la racine, **sans exception** » supposait un seul produit

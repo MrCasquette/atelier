@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-07-06
 Portée : client
+Type : Architecture
 
 ## Contexte
 

@@ -1,7 +1,8 @@
 # ADR-0044 — Un paquet partagé n'expose pas de routes
 
-Statut : accepté · 2026-08-06
+Statut : accepté · 2026-08-06 · amendé en place le 2026-08-09 (×2)
 Portée : socle
+Type : Architecture
 
 > Tranche la première des deux questions qu'[ADR-0042](./ADR-0042-structure-api-modules.md) a
 > délibérément laissées ouvertes. Débloque `#11` (l'extraction des paquets).

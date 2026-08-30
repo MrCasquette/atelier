@@ -1,7 +1,8 @@
 # ADR-0060 — La documentation a cinq natures, l'ADR n'en est qu'une
 
-Statut : accepté · 2026-08-20
+Statut : accepté · 2026-08-20 · précise [ADR-0024](./ADR-0024-portee-adr.md) · corrigé par [ADR-0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md)
 Portée : socle
+Type : Méthode
 
 Précise [ADR-0024](./ADR-0024-portee-adr.md) — qui pose le compteur unique et le champ de portée — en
 disant ce qu'un ADR **n'est pas**, et où va ce qu'il ne doit pas porter.

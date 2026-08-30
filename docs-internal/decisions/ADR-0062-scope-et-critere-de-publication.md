@@ -1,7 +1,8 @@
 # ADR-0062 — Un paquet sort s'il tourne chez le dev, et son scope nomme l'organisation
 
-Statut : accepté · 2026-08-22
+Statut : accepté · 2026-08-22 · précise [ADR-0002](./ADR-0002-distribution.md) · corrigé par [ADR-0063](./ADR-0063-appartenance-des-paquets.md)
 Portée : socle
+Type : Exploitation
 
 Complète [ADR-0002](./ADR-0002-distribution.md) — qui décide *quoi* distribuer, Docker pour le
 runtime et npm pour le SDK — en disant ce qu'elle n'a jamais dit : **quels paquets sortent, et sous

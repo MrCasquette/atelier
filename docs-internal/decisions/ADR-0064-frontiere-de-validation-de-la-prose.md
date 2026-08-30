@@ -1,7 +1,8 @@
 # ADR-0064 — La prose se corrige à l'édition, elle ne se refuse pas à l'écriture
 
-Statut : accepté · 2026-08-24
+Statut : accepté · 2026-08-24 · corrige [ADR-0061](./ADR-0061-prose-directives-declarees.md)
 Portée : content
+Type : Produit
 
 Révise **une conséquence** d'[ADR-0061](./ADR-0061-prose-directives-declarees.md) : *« `richText`
 cesse d'être un `t.String()` nu. La validation porte sur les directives du noyau. »* La seconde

@@ -1,6 +1,6 @@
 # ADR-0069 — Une route partagée reçoit une décision, pas un plugin
 
-Statut : accepté · 2026-08-26
+Statut : accepté · 2026-08-26 · précise [ADR-0050](./ADR-0050-exception-jamais-reponse-http.md), [ADR-0058](./ADR-0058-fraternite-des-produits.md) · corrigé par [ADR-0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md)
 Portée : socle
 Type : Architecture
 

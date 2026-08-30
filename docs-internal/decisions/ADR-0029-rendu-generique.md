@@ -1,7 +1,8 @@
 # ADR-0029 — Prisme : rendu générique et front livré (V2)
 
-Statut : accepté · 2026-08-01
+Statut : accepté · **V2** · 2026-08-01
 Portée : prisme
+Type : Produit
 
 > **Jalon V2.** La **V1 de Prisme est headless, dev only** : le dev écrit son front, comme pour
 > Échoppe. Rien de ce qui suit n'existe en V1. La décision est prise maintenant parce qu'elle

@@ -2,6 +2,7 @@
 
 Statut : accepté
 Portée : échoppe
+Type : Produit
 
 ## Contexte
 

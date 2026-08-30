@@ -1,6 +1,6 @@
 # ADR-0070 — Un produit compose son vocabulaire de fautes
 
-Statut : accepté · 2026-08-27 · précisé par [ADR-0072](./ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md) (la fabrique de constructeurs)
+Statut : accepté · 2026-08-27 · précise [ADR-0050](./ADR-0050-exception-jamais-reponse-http.md), [ADR-0058](./ADR-0058-fraternite-des-produits.md) · corrige [ADR-0069](./ADR-0069-une-route-partagee-recoit-une-decision.md) · précisé par [ADR-0072](./ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md)
 Portée : socle
 Type : Convention
 
@@ -91,3 +91,7 @@ plus simple, le socle n'ayant à produire que ce qu'il connaît.
 **La page de spécification du contrat de faute.** [ADR-0068](./ADR-0068-une-nature-se-declare-un-dossier-se-merite.md)
 §5 la désigne comme la première de sa nature, et ce chantier vient de traverser son sujet. Elle
 s'écrira depuis le code et ses verrous, jamais par copie d'une section de journal — donc pas ici.
+
+## Détail
+
+→ [conventions.md](../conventions.md)

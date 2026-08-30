@@ -1,7 +1,8 @@
 # ADR-0027 — Entités en vraies tables, déclarées en code et poussées
 
-Statut : accepté · 2026-08-02
+Statut : accepté · 2026-08-02 · amendé en place le 2026-08-02, puis le 2026-08-10
 Portée : content
+Type : Architecture
 
 > **Amendement 2026-08-02 — comment la table est créée.** La première rédaction disait « le dev écrit
 > la table Drizzle », sans dire comment elle atteignait une image Docker opaque — ce qui n'ouvrait

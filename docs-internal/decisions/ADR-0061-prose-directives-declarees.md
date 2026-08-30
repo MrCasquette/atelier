@@ -1,7 +1,8 @@
 # ADR-0061 — La prose déclare ses directives, l'outil reste remplaçable
 
-Statut : accepté · 2026-08-20
+Statut : accepté · 2026-08-20 · précise [ADR-0030](./ADR-0030-texte-riche-markdown.md) · corrigé par [ADR-0064](./ADR-0064-frontiere-de-validation-de-la-prose.md)
 Portée : content
+Type : Architecture
 
 Précise [ADR-0030](./ADR-0030-texte-riche-markdown.md) — qui choisit Markdown — en tranchant ce
 qu'elle laissait ouvert : **par quelle forme la prose porte ce que Markdown ne sait pas dire**, et

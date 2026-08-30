@@ -1,7 +1,8 @@
 # ADR-0028 — Prisme : activation à la carte, presets, masquer / supprimer
 
-Statut : accepté · 2026-08-01
+Statut : accepté · **V2** · 2026-08-01
 Portée : prisme
+Type : Produit
 
 > **Jalon V2.** La V1 de Prisme est **headless, dev only** : le dev écrit ses entités, il n'y a ni
 > preset ni écran d'activation. Tout ce qui suit décrit la V2, où Prisme devient un outil pour

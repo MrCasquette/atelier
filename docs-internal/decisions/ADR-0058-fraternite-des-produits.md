@@ -1,7 +1,8 @@
 # ADR-0058 — Deux produits frères, des recompositions inégales
 
-Statut : accepté · 2026-08-20
+Statut : accepté · 2026-08-20 · précise [ADR-0025](./ADR-0025-deux-produits-un-repo.md) · précisé par [ADR-0069](./ADR-0069-une-route-partagee-recoit-une-decision.md), [ADR-0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md)
 Portée : socle
+Type : Architecture
 
 Précise [ADR-0025](./ADR-0025-deux-produits-un-repo.md) — qui pose la frontière core / packages et
 la flèche de dépendance — en énonçant ce qu'elle laisse implicite : **le rapport entre les périmètres

@@ -1,7 +1,8 @@
 # ADR-0063 — Le scope dit qui publie, le nom dit à quoi le paquet appartient
 
-Statut : accepté · 2026-08-24
+Statut : accepté · 2026-08-24 · corrige [ADR-0062](./ADR-0062-scope-et-critere-de-publication.md)
 Portée : socle
+Type : Convention
 
 Complète [ADR-0062](./ADR-0062-scope-et-critere-de-publication.md) — dont le §3 tient, scope compris —
 et **révise son §4**, le nom nu du SDK. Le critère de publication, la signification de `@repo/*`, les

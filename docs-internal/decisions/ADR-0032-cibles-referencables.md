@@ -1,7 +1,8 @@
 # ADR-0032 — Cibles référençables : le lien déclaré, la résolution ouverte
 
-Statut : accepté · 2026-08-01
+Statut : accepté · 2026-08-01 · amendé en place le 2026-08-10
 Portée : content
+Type : Architecture
 
 > **Jalon V1.** C'est un correctif de dette, pas une fonctionnalité utilisateur — il ne doit pas être
 > repoussé. Même avec un dev qui écrit son front, l'éditeur de menus de l'admin doit proposer un

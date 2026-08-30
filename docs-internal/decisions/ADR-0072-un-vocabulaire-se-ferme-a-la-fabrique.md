@@ -1,6 +1,6 @@
 # ADR-0072 — Un vocabulaire se ferme à la fabrique, pas à l'appel
 
-Statut : accepté · 2026-08-27
+Statut : accepté · 2026-08-27 · précise [ADR-0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md)
 Portée : socle
 Type : Convention
 
@@ -114,3 +114,7 @@ l'impose depuis qu'un contrat identique s'est révélé compatible avec un typag
   introduite sans directive fait échouer `tsc`, nommément.
 
 Vingt-deux workspaces au type-check, dix-sept suites de tests, `lint` sans erreur.
+
+## Détail
+
+→ [conventions.md](../conventions.md)

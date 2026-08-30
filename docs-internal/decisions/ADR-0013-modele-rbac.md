@@ -1,7 +1,8 @@
 # ADR-0013 — Modèle RBAC (rôles / permissions)
 
-Statut : accepté
+Statut : accepté · précisé par [ADR-0037](./ADR-0037-principaux-surfaces.md), [ADR-0038](./ADR-0038-ressources-ouvertes-delegation.md)
 Portée : auth
+Type : Architecture
 
 ## Contexte
 

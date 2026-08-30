@@ -2,6 +2,7 @@
 
 Statut : accepté
 Portée : auth
+Type : Architecture
 
 ## Contexte
 

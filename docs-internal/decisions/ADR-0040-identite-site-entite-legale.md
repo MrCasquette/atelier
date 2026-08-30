@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-04
 Portée : identity
+Type : Architecture
 
 > Amende [ADR-0034](./ADR-0034-identite-referentiel-reglages.md), dont la décision « `company`
 > reste entière et partagée » tombe, ainsi que son argument « Prisme en a besoin intégralement ».

@@ -1,7 +1,8 @@
 # ADR-0054 — Un port publié appartient à l'instance, pas au produit
 
-Statut : accepté · 2026-08-18
+Statut : accepté · 2026-08-18 · précise [ADR-0004](./ADR-0004-migrations-release.md) · précisé par [ADR-0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md)
 Portée : socle
+Type : Architecture
 
 > Remplace l'allocation de [ports.md](../architecture/ports.md) (identité mathématique) et amende
 > [ADR-0004](./ADR-0004-migrations-release.md), dont la validation pré-publication reposait sur
@@ -137,3 +138,7 @@ de projet, comme le fait déjà le template livré.
   le profil `release` en ne couvrant qu'un des deux usages. `scripts/docker-init.sh` part avec eux —
   mort (une seule mention, en commentaire) et faux : il générait la clé de chiffrement en `hex 32`,
   soit 48 octets une fois décodée, que le garde-fou de `env.ts` refuse (32 attendus).
+
+## Détail
+
+→ [ports.md](../architecture/ports.md)

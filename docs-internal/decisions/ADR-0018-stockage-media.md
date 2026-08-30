@@ -1,7 +1,8 @@
 # ADR-0018 — Stockage média (disque local, arbre de dossiers)
 
-Statut : accepté
+Statut : accepté · précisé par [ADR-0056](./ADR-0056-racine-de-donnees.md)
 Portée : assets
+Type : Architecture
 
 ## Contexte
 

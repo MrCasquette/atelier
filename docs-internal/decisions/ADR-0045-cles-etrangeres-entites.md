@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-10
 Portée : content
+Type : Architecture
 
 ## Contexte
 
@@ -123,3 +124,7 @@ le mécanisme refuse partout ailleurs.
   nommée ici pour ne pas être découverte plus tard.
 - **L'affichage du « utilisé par »** : la FK rend l'information *disponible*, elle ne fabrique pas
   l'écran qui la montre.
+
+## Détail
+
+→ [entites.md](../architecture/entites.md)

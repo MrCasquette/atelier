@@ -1,7 +1,8 @@
 # ADR-0056 — Une racine de données, montée hors du répertoire applicatif
 
-Statut : accepté · 2026-08-18
+Statut : accepté · 2026-08-18 · précise [ADR-0018](./ADR-0018-stockage-media.md)
 Portée : socle
+Type : Architecture
 
 > Amende [ADR-0018](./ADR-0018-stockage-media.md), qui décide *ce qui* est stocké sur disque sans
 > dire *où* le montage vit.

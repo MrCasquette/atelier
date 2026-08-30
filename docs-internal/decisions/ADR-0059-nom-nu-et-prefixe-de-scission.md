@@ -1,7 +1,8 @@
 # ADR-0059 — Un paquet garde son nom, sa scission se qualifie
 
-Statut : accepté · 2026-08-20
+Statut : accepté · 2026-08-20 · précise [ADR-0033](./ADR-0033-organisation-monorepo.md) · précisé par [ADR-0063](./ADR-0063-appartenance-des-paquets.md)
 Portée : socle
+Type : Convention
 
 Précise [ADR-0033](./ADR-0033-organisation-monorepo.md) — qui pose la disposition à plat et les
 paquets partagés — en lui ajoutant ce qu'elle ne dit pas : **comment un paquet se nomme quand il se

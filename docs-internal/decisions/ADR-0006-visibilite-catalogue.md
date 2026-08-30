@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-07-15
 Portée : échoppe
+Type : Produit
 
 ## Contexte
 

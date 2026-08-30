@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-10
 Portée : content
+Type : Architecture
 
 ## Contexte
 
@@ -122,3 +123,7 @@ sans pouvoir l'éprouver.
 - **La validation de `link` contre les champs déclarés.** Un `href` qui nomme un champ inexistant,
   ou un `anchor` qui nomme un champ qui n'est pas un `ref`, doit être refusé au push — c'est une
   cohérence de registre, du même ordre que `unknownRefTargets`. Nommé ici, fait dans la tâche.
+
+## Détail
+
+→ [entites.md](../architecture/entites.md)

@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-12
 Portée : content
+Type : Architecture
 
 Corrige [ADR-0026](./ADR-0026-sections-entites.md) sur la **forme** du schema — le concept partagé
 ne change pas, sa représentation sérialisée oui. Rend caduque le contournement de #46.

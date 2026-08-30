@@ -1,7 +1,8 @@
 # ADR-0055 — Trois publics de la configuration, un fichier chacun
 
-Statut : accepté · 2026-08-18
+Statut : accepté · 2026-08-18 · précisé par [ADR-0065](./ADR-0065-configuration-par-nature.md)
 Portée : socle
+Type : Exploitation
 
 ## Contexte
 
@@ -87,3 +88,7 @@ référence des variables.
   aujourd'hui figerait une nomenclature en cours de remaniement. Inscrite au backlog `shared.md`.
 - `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` restent dans le fichier du contributeur bien
   qu'aucun code ne les lise : c'est `compose.yaml` qui les consomme, et il en a besoin.
+
+## Détail
+
+→ [configuration.md](../../docs/guide/configuration.md)

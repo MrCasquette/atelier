@@ -1,7 +1,8 @@
 # ADR-0066 — Ce qui exécute nomme son produit, ce qui vérifie n'en nomme aucun
 
-Statut : accepté · 2026-08-25
+Statut : accepté · 2026-08-25 · précise [ADR-0004](./ADR-0004-migrations-release.md), [ADR-0054](./ADR-0054-ports-rang-de-pile.md), [ADR-0065](./ADR-0065-configuration-par-nature.md) · précisé par [ADR-0067](./ADR-0067-un-prerequis-se-declare.md)
 Portée : socle
+Type : Exploitation
 
 > Complète [ADR-0054](./ADR-0054-ports-rang-de-pile.md) (rangs de pile) et
 > [ADR-0065](./ADR-0065-configuration-par-nature.md) (fichiers de configuration), et amende une

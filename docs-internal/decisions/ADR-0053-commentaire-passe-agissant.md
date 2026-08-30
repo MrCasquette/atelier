@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-18
 Portée : socle
+Type : Convention
 
 > Précise la SSOT personnelle (`00-philosophy.md` : « doc minimale — commentaires sur le *pourquoi* »),
 > qui ne dit pas ce qu'il advient d'un pourquoi devenu du passé. Ne la contredit pas : hiérarchie

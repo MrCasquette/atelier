@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-05
 Portée : content
+Type : Vocabulaire
 
 > Ratifie [`lexique-prisme.md`](../glossaire.md), établi comme **provisoire** en cours
 > de conception, et le complète sur les deux points qu'il ne couvrait pas. Aucun terme existant n'est
@@ -114,3 +115,7 @@ c'est le paquet ; si c'est de la réception, du stockage ou du service, c'est l'
 - `collection` n'est pas repris. Le mot ne subsiste que dans `refTarget` et `MenuLink.target`, où il
   désigne un **regroupement de produits** — un concept de commerce d'Échoppe, sans rapport avec le
   « collection » à la Directus que le lexique avait écarté.
+
+## Détail
+
+→ [glossaire.md](../glossaire.md)

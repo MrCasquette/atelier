@@ -2,6 +2,7 @@
 
 Statut : accepté · 2026-08-02 · amendé en place le 2026-08-04
 Portée : auth
+Type : Architecture
 
 > Amende [ADR-0008](./ADR-0008-auth-sessions.md), dont le mécanisme — sessions Postgres, cookie
 > HTTP-only, pas de JWT — est **inchangé**. Seule change la façon dont les principaux sont déclarés.
