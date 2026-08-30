@@ -4,8 +4,6 @@
 > [ADR](../decisions/README.md) ; les travaux concrets vivent dans le
 > [backlog Prisme](../backlog/prisme.md), et les briques communes dans le
 > [backlog shared](../backlog/shared.md). Ce document fait le lien.
->
-> Périmètre mesuré : [perimetre-prisme.md](../audits/audit-perimetre-prisme.md).
 
 ## Ce qu'est Prisme
 

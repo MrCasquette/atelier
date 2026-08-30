@@ -17,16 +17,12 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
 
 ### Compte et checkout
 
-Détail : [audit compte/checkout](../audits/audit-compte-checkout.md).
-
 - [ ] 🔴 **Checkout invité** : trancher puis implémenter l'achat sans compte.
 - [ ] 🟠 **RGPD self-service** : export et protocole de suppression avec rétention légale.
 - [ ] 🟡 **Double opt-in** à l'inscription.
 - [ ] ⚪ **Suivi de commande invité**, dépendant du checkout invité.
 
 ### Sécurité et durcissement
-
-Détail : [audit sécurité](../audits/security-audit.md).
 
 - [ ] 🔴 **Rate-limit fail-open sans Redis et IP de confiance** : choisir fallback mémoire ou
   démarrage refusé sans backend ; définir la politique de proxy de confiance.
@@ -39,8 +35,7 @@ Détail : [audit sécurité](../audits/security-audit.md).
 
 ### RBAC et observabilité
 
-- [ ] 🟡 **Nettoyer la matrice RBAC par surface** : ressources admin/public, gardes PATCH explicites →
-  [audit RBAC](../audits/audit-rbac-plan.md).
+- [ ] 🟡 **Nettoyer la matrice RBAC par surface** : ressources admin/public, gardes PATCH explicites.
 
 ### Stock et paiement
 

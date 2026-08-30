@@ -141,6 +141,22 @@ consommateur appartient à ce consommateur, jamais au dossier partagé.
 **Corollaire sur la profondeur** : un concept naît fichier et devient dossier quand il porte
 plusieurs natures. Pas d'arborescence posée d'avance (philosophy §4 appliquée à l'arbre).
 
+## Ce qu'un module importe, et ce qu'on lui injecte
+
+**Le graphe d'imports fait partie du contrat d'un module.** Un import au niveau module — pas dans une
+fonction — s'exécute chez tous ses consommateurs, y compris ceux qui n'appelleront jamais le code
+concerné. `@repo/pages` refusait de se charger sans `DATABASE_URL` pour cette seule raison, quand
+`@repo/auth` avait déjà résolu le même problème : ce qu'un module tire à l'import est une exigence
+qu'il impose, au même titre que sa signature.
+
+**Une dépendance dont le comportement dépend d'un état externe s'injecte** — configuration, base,
+horloge, réseau. Non injectée, elle déplace la sûreté de la structure vers un état de donnée
+circonstanciel, et cet état finit par changer : `@repo/communication` fabriquait son adapter depuis
+la configuration en base derrière un singleton de module, et ce qui protégeait les tests n'était pas
+l'architecture — c'était qu'aucune configuration n'existait encore. Valider la donnée ne remplace pas
+l'injection : cela borne ce que la dépendance reçoit, pas **qui elle est**. Un helper déterministe et
+sans effet n'a rien à injecter.
+
 ## Structure des packages
 
 ### Un contrat typé ne protège que ses consommateurs typés

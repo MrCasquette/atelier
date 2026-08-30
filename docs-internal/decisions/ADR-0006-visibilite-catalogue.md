@@ -34,4 +34,4 @@ possède `product:read`** (le storefront lit le catalogue).
 
 ## Détail
 
-→ [security-audit.md](../audits/security-audit.md), [audit-rbac-plan.md](../audits/audit-rbac-plan.md)
+→ des audits de sécurité et de RBAC ont été produits à l'époque ; ils sont dans l'historique git.

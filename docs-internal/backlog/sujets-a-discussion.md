@@ -133,8 +133,8 @@ migrations supprimant deux contraintes récurrentes au prix d'une réécriture c
 d'outillage neufs.
 
 Ce verdict n'est figé nulle part. Il est **daté**, et il se rouvrira de lui-même si le sujet revient
-— l'enquête complète reste dans l'historique git, au commit qui a supprimé
-`docs-internal/audits/audit-elysia.md`. On le note ici pour ne pas la refaire de zéro.
+— l'enquête complète reste dans l'historique git, au commit qui a supprimé l'audit
+correspondant. On le note ici pour ne pas la refaire de zéro.
 
 ## Sécurité
 

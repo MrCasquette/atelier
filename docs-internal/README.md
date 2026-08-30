@@ -46,7 +46,7 @@ documentation :
 | [`AGENTS.md`](../AGENTS.md) | le manuel de l'agent. Il **route, il ne répond pas** : chaque règle vit dans sa nature, et `CLAUDE.md` n'est qu'un pointeur vers lui |
 | [`README.md`](../README.md) racine | ce que voit un arrivant : les produits, le démarrage, les commandes, la structure. Aucun raisonnement — il renvoie à la nature qui le porte |
 | `CHANGELOG.md`, [`.changeset/`](../.changeset/README.md) | l'historique des versions. **Écrits par l'outil**, à l'exception du résumé d'un changeset |
-| [`audits/`](./audits/audit-couverture-documentaire.md), les notes de chantier | des relevés de travail, **sans autorité** : rien ne les cite comme référence. `audits/<sujet>.md`, aucune forme imposée, et ils meurent avec la tâche (§5) |
+| `audits/`, les notes de chantier | des relevés produits à un instant T, **sans autorité**. Ils portent leur date (§4) et meurent avec la tâche (§5). **Rien ne les lie** — une mention en prose atteste qu'un document a existé, un lien en ferait une cible qu'on n'oserait plus supprimer |
 | [`docs/`](../docs/index.md) | la documentation consommateur (VitePress). **Hors de cette méthode** : sa tenue, et sa frontière avec la roadmap interne, sont un [chantier ouvert](./backlog/shared.md) |
 
 ## 2. Où va ce que je viens d'apprendre ?
@@ -81,6 +81,11 @@ parle de **celui qui écrit**.
 
 « Où placer un code de faute » est une convention ; « quels codes le contrat contient » est une
 spécification. Les deux coexistent sans se périmer.
+
+**Le verrou n'est exigé que de la spécification.** Une convention sans verrou reste légitime : elle
+existe pour rendre le code propre, et une vérification qui arrive plus tard condamne le code produit,
+jamais la règle. Ce qu'une convention non vérifiée ne peut pas, c'est se présenter comme une
+garantie.
 
 **Étape 3 — quel support ?** L'échelle est **section → fichier → dossier**, et on ne monte d'un cran
 que quand la navigation le réclame. Un dossier à un fichier ne range rien. Une nature peut être
@@ -261,10 +266,12 @@ d'avancement appartiennent au journal, ou au backlog qui les porte et les emport
 Symptôme : une phrase dont personne ne saura, dans six mois, s'il faut la mettre à jour ou la
 supprimer — « migration terminée », « mesuré à N erreurs ».
 
-**Aucun compte de ce qui est énuméré ailleurs.** « Sept gardes », « cinq vérifications » : le nombre
-vieillit sans que rien ne le signale, et se remplace par le renvoi à ce qui l'énumère. Un compte
-reste admis quand ses membres sont nommés dans la même phrase — en ajouter un force alors à corriger
-le nombre.
+**La documentation nomme, elle ne dénombre pas.** Elle explique — une décision, un geste
+d'exploitation —, elle décrit — une architecture —, elle liste — des surfaces, des valeurs permises.
+Une liste sert le lecteur : il peut s'en servir. « Sept gardes », « cinq vérifications » ne lui sert
+à rien, vieillit sans que rien ne le signale, et ce que le nombre prétendait garantir —
+l'exhaustivité — est le travail d'une garde, donc du code. Un compte n'est admis que lorsqu'il est
+**l'information elle-même**, ses membres nommés dans la même phrase.
 
 **Un document figé porte sa date** — une décision, un récit, un audit, une note de chantier. Git
 dit quand un fichier a bougé, jamais quand on a **arrêté** de l'écrire : cette date-là ne se déduit

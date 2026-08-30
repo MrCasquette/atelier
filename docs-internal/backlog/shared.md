@@ -306,8 +306,7 @@ c'est la ligne qui suit, et c'est un autre sujet.
   l'[ADR-0051](../decisions/ADR-0051-garde-credentials.md) et, si nécessaire,
   l'[ADR-0008](../decisions/ADR-0008-auth-sessions.md).
 
-Relevés par l'[audit de couverture documentaire](../audits/audit-couverture-documentaire.md)
-(lot 2, 2026-08-16). Aucun n'est exploité aujourd'hui ; tous reposent sur une propriété
+Relevés lors d'un audit de couverture documentaire. Aucun n'est exploité aujourd'hui ; tous reposent sur une propriété
 circonstancielle plutôt que sur une garde.
 
 - [ ] 🟠 **Échapper les données utilisateur du gabarit `contact-form`**
@@ -359,8 +358,7 @@ circonstancielle plutôt que sur une garde.
   **critère** ; le **quoi** et l'**état** appartiennent au backlog et au code. Et la mémoire qui
   portera la convention la **pointe**, elle ne la recopie pas.
 
-  Contexte d'origine : [brief](../audits/brief-convention-documentation.md), dont la première moitié
-  est soldée.
+  Un brief a été produit pour cette tâche, dont la première moitié est soldée.
 
 - [ ] 🔴 **Trancher si le contrat de faute mérite une page, et laquelle.** Question ouverte, pas
   tâche : rien ne dit encore qu'il faut écrire.

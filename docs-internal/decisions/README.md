@@ -30,7 +30,7 @@ rétro-remplit quand un fichier est ouvert pour une autre raison.
 | [0033](./ADR-0033-organisation-monorepo.md) | Organisation du monorepo : disposition à plat, deux cores, packages partagés | Architecture | accepté · précisé par [0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md) | — |
 | [0041](./ADR-0041-hierarchie-autorites.md) | Hiérarchie des autorités : framework → décision produit → SSOT personnelle | Méthode | accepté | — |
 | [0044](./ADR-0044-surface-http-paquets-partages.md) | Un paquet partagé n'expose pas de routes : `service` + `model`, jamais Elysia | Architecture | accepté | — |
-| [0050](./ADR-0050-exception-jamais-reponse-http.md) | Une exception ne compose jamais une réponse HTTP | Architecture | accepté · amendé en place le 2026-08-16 · précisé par [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md), [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) | [audit-couverture-documentaire.md](../audits/audit-couverture-documentaire.md) |
+| [0050](./ADR-0050-exception-jamais-reponse-http.md) | Une exception ne compose jamais une réponse HTTP | Architecture | accepté · amendé en place le 2026-08-16 · précisé par [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md), [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) | — |
 | [0034](./ADR-0034-identite-referentiel-reglages.md) | Identité, référentiel et réglages : ce que l'outil possède | Architecture | accepté · corrigé par [0040](./ADR-0040-identite-site-entite-legale.md) | — |
 | [0052](./ADR-0052-surfaces-exploitation-image-unique.md) | Les surfaces d'exploitation sous `/-/`, le dashboard servi par l'API | Architecture | accepté · précise [0002](./ADR-0002-distribution.md) | [ports.md](../architecture/ports.md) |
 | [0053](./ADR-0053-commentaire-passe-agissant.md) | Un commentaire garde le passé seulement s'il est encore agissant | Convention | accepté | — |
@@ -62,7 +62,7 @@ rétro-remplit quand un fichier est ouvert pour une autre raison.
 | N° | Titre | Type | Statut | Détail |
 |----|-------|------|--------|--------|
 | [0008](./ADR-0008-auth-sessions.md) | Auth : sessions Postgres (pas JWT), cookies HTTP-only, RBAC | Architecture | accepté · précisé par [0037](./ADR-0037-principaux-surfaces.md), [0038](./ADR-0038-ressources-ouvertes-delegation.md) | [api-keys.md](../architecture/cles-api.md) |
-| [0013](./ADR-0013-modele-rbac.md) | Modèle RBAC (rôles / permissions) | Architecture | accepté · précisé par [0037](./ADR-0037-principaux-surfaces.md), [0038](./ADR-0038-ressources-ouvertes-delegation.md) | [audit-rbac-plan.md](../audits/audit-rbac-plan.md) |
+| [0013](./ADR-0013-modele-rbac.md) | Modèle RBAC (rôles / permissions) | Architecture | accepté · précisé par [0037](./ADR-0037-principaux-surfaces.md), [0038](./ADR-0038-ressources-ouvertes-delegation.md) | — |
 | [0014](./ADR-0014-cles-api-machine.md) | Authentification machine (clés d'API) | Architecture | accepté | [api-keys.md](../architecture/cles-api.md) |
 | [0037](./ADR-0037-principaux-surfaces.md) | Principaux, surfaces et sessions : un registre plutôt qu'une union fermée | Architecture | accepté | — |
 | [0038](./ADR-0038-ressources-ouvertes-delegation.md) | Ressources ouvertes, délégation des droits, rôles système | Architecture | accepté · précisé par [0047](./ADR-0047-autorite-principal.md) | — |
@@ -116,7 +116,7 @@ rétro-remplit quand un fichier est ouvert pour une autre raison.
 |----|-------|------|--------|--------|
 | [0001](./ADR-0001-stack-storefront.md) | Stack storefront : Astro hybrid + îlots Vue (topologie B) | Architecture | accepté | — |
 | [0005](./ADR-0005-panier-stock.md) | Panier & stock : capture manuelle Stripe + garde atomique Postgres | Produit | accepté | — |
-| [0006](./ADR-0006-visibilite-catalogue.md) | Sécurité visibilité catalogue : 404 vs 403, `adminOnly` | Produit | accepté | [security-audit.md](../audits/security-audit.md) |
+| [0006](./ADR-0006-visibilite-catalogue.md) | Sécurité visibilité catalogue : 404 vs 403, `adminOnly` | Produit | accepté | — |
 | [0009](./ADR-0009-variante-defaut-image.md) | Variante par défaut (exclusivité + fallback publié) & `featuredImage` | Produit | accepté | — |
 | [0010](./ADR-0010-personnalisation-produit.md) | Personnalisation produit (champs déclarés, optionnelle par produit) | Produit | accepté | — |
 | [0017](./ADR-0017-documents-typst.md) | Génération de documents (factures / reçus via Typst) | Architecture | accepté | — |
