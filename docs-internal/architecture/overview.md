@@ -32,13 +32,24 @@ vocabulaire du code, jamais son lieu de naissance — le dépôt a été écrit 
 |---|---|---|---|
 | `apps/echoppe-api` | Elysia (Bun) | API REST + OpenAPI, auth, RBAC, paiement, migrations au boot | image Docker |
 | `apps/echoppe-admin` | Vue 3 | dashboard, servi en statique par l'API sous `/-/admin` | dans l'image de l'API |
-| `apps/echoppe-store` | Astro + îlots Vue | storefront d'exemple, consommateur du SDK | non distribué |
+| `apps/echoppe-store` | Astro (SSR) | storefront d'exemple, consommateur du SDK | non distribué |
 | `apps/prisme-api` | Elysia (Bun) | API du CMS | image Docker |
 | `apps/prisme-admin` | Vue 3 | dashboard du CMS | dans l'image de l'API |
 
 Le dashboard n'a pas d'image propre : une seule image runtime par produit, les surfaces
 d'exploitation sous l'espace réservé `/-/`.
 → [ADR-0052](../decisions/ADR-0052-surfaces-exploitation-image-unique.md).
+
+**Le front d'une boutique n'appartient pas au dépôt.** `apps/echoppe-store` est un exemple qui
+consomme le SDK, pas un gabarit : une boutique choisit sa technologie de front, ses îlots et son
+rendu, et rien ici ne les lui prescrit.
+
+Ce que l'outil impose tient à un fait de l'API : **les cookies de session et de panier sont
+`httpOnly`** (`auth/customer.ts`, `cart/index.ts`) — le JavaScript du navigateur ne peut pas les
+lire. Un front qui porte une session ou un panier a donc un runtime serveur qui les relaie ; un
+front entièrement statique ne sert que le catalogue. La session client ajoute `sameSite: strict` :
+ce runtime se présente sur le même site que l'API, ou derrière un proxy qui l'y ramène.
+→ [ADR-0001](../decisions/ADR-0001-stack-storefront.md), qui nomme cette topologie « B ».
 
 ## Les paquets, en trois familles
 

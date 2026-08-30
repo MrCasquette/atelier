@@ -16,6 +16,7 @@ parce que chacun de ces mots a déjà coûté une discussion.
 | **Produit** | Échoppe ou Prisme. Ils ne dépendent jamais l'un de l'autre |
 | **Cœur** | le paquet qui possède la base d'un produit : connexion, manifeste de schémas, migrations. Un produit = un cœur = une base |
 | **Paquet partagé** | scope `@repo/*`, jamais publié, recomposé par les deux produits |
+| **Paquet de produit** | scope `@echoppe/*` ou `@prisme/*`, jamais publié : ce qui appartient à un seul produit — ses applications et son cœur. Le scope y **définit** le produit, il ne le décore pas : `product-isolation` découvre un produit comme « un scope npm possédant au moins une application dans `apps/` » |
 | **Paquet publié** | ce qui sort sur npm, toujours sous `@axiome-apps/*` — le **scope dit qui publie**, le **préfixe du nom dit l'appartenance** : `atelier-` pour le partagé, le produit pour ce qui lui appartient (ADR-0063). Seuls les initializers restent nus, contrainte de `npm create` |
 | **Atelier** | le niveau entre l'organisation et les produits : le lieu où l'on fabrique les outils du web. Ni une marque, ni un produit — il nomme une relation, et il préfixe les paquets partagés publiés |
 | **Garde** | un script qui **refuse** une dérive au lieu de la documenter. Une garde découvre, elle n'énumère jamais |
