@@ -39,6 +39,12 @@ attend, avec sa bannière de consentement et sa politique d'archivage.
 - Webhooks sortants et intégrations Zapier / n8n / Make.
 - Analytics *privacy-first*.
 
+### Extensibilité
+
+- **Modules et extensions installables par une boutique** — aujourd'hui, la seule voie de
+  personnalisation de l'API ou du dashboard est le fork de l'image. Le modèle visé est celui d'un
+  framework dont une boutique dépend, et qu'elle étend depuis son propre dépôt.
+
 ### Storefront et expérience
 
 - **Thèmes, personnalisation et aperçu** — deux ou trois thèmes de base, sélection et prévisualisation.

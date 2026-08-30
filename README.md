@@ -33,9 +33,10 @@ le démarrage rapide ci-dessous concerne donc Échoppe.
 
 > [!IMPORTANT]
 > **Dépôt privé, usage personnel.** Le code source, les images Docker et la documentation
-> ne sont pas distribués publiquement. Seuls trois paquets npm restent publics —
-> `@axiome-apps/echoppe-client`, `@axiome-apps/atelier-content` et `create-echoppe` — parce que les boutiques
-> les consomment depuis leur propre dépôt. Aucune contribution externe n'est ouverte.
+> ne sont pas distribués publiquement. Seuls restent publics les paquets npm que les boutiques
+> consomment depuis leur propre dépôt — `@axiome-apps/echoppe-client`,
+> `@axiome-apps/atelier-content`, `@axiome-apps/atelier-prose` et `create-echoppe`. Aucune
+> contribution externe n'est ouverte.
 
 **Documentation** : `bun run docs:dev` · **API Docs** : http://localhost:8100/-/docs
 

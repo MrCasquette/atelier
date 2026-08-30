@@ -89,3 +89,8 @@ Détail : [ADR-0005](../decisions/ADR-0005-panier-stock.md).
 
 Avant tout bump : migration committée, SDK régénéré, smoke fresh/upgrade vert et versions alignées.
 Voir [publication](../operations/release.md).
+
+- [ ] ⚪ **Installer une boutique réelle depuis `create-echoppe`, sur une machine x86.** Le flux
+  complet — scaffold, `docker compose up`, front qui parle à l'API — n'a jamais tourné ailleurs que
+  sur l'arm64 de la machine de développement. Tant que ce test n'a pas eu lieu, rien ne dit que
+  l'artefact publié s'installe chez quelqu'un d'autre.

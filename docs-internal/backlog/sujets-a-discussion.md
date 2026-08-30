@@ -92,18 +92,21 @@ topologie d'une pile — il ne se règle pas dans un backlog.
 *Ouvert : 2026-08-24, en héritage du sujet du nom — tranché par
 [ADR-0063](../decisions/ADR-0063-appartenance-des-paquets.md) le même jour.*
 
-Le dépôt est privé, et trois chantiers butent dessus sans qu'aucun ne le possède :
+Le dépôt est privé, et quatre chantiers butent dessus sans qu'aucun ne le possède :
 
 - **les métadonnées npm** — ADR-0062 §6 rend `repository` obligatoire sur tout paquet publié, mais il
-  pointerait aujourd'hui vers un 404. Trois paquets publics sous licence CeCILL dont le code n'est pas
+  pointerait aujourd'hui vers un 404. Quatre paquets publics sous licence CeCILL dont le code n'est pas
   consultable : c'est légal, les sources voyageant dans le tarball, mais contradictoire avec ce que la
   licence annonce ;
+- **les images runtime** — publiées sur GHCR privé parce que le dépôt l'est, ce qui oblige tout
+  hébergeur à un PAT `read:packages` avant de tirer quoi que ce soit. Les ouvrir est envisagé, et
+  c'est le même geste ;
 - **le redéploiement de la documentation sur Pages** ;
 - **la langue du système documentaire**, plus bas dans cette liste, qui est une décision de
   positionnement — publication ouverte ou non.
 
 À trancher : le dépôt s'ouvre, il reste privé, ou il se scinde en une partie publiée et une partie
-privée. Les trois chantiers se débloquent d'un seul geste, et aucun ne se débloque seul.
+privée. Les quatre chantiers se débloquent d'un seul geste, et aucun ne se débloque seul.
 
 ## Socle et contrats
 

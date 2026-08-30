@@ -10,7 +10,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 
 | N° | Titre | Type | Statut |
 |----|-------|------|--------|
-| [0002](./ADR-0002-distribution.md) | Distribution : Docker (runtime) + npm (SDK/CLI), modèle déploiement A | Architecture | accepté · précisé par [0023](./ADR-0023-versioning-tags.md), [0062](./ADR-0062-scope-et-critere-de-publication.md) |
+| [0002](./ADR-0002-distribution.md) | Distribution : Docker (runtime) + npm (SDK/CLI), modèle déploiement A | Architecture | accepté · corrigé par [0052](./ADR-0052-surfaces-exploitation-image-unique.md) · précisé par [0023](./ADR-0023-versioning-tags.md), [0062](./ADR-0062-scope-et-critere-de-publication.md) |
 | [0003](./ADR-0003-runtime-pm.md) | Runtime & package manager : PM-agnostique, Bun API / Node front | Architecture | accepté |
 | [0004](./ADR-0004-migrations-release.md) | Migrations au boot + validation release (sources vs artefact) | Architecture | accepté · précisé par [0023](./ADR-0023-versioning-tags.md), [0054](./ADR-0054-ports-rang-de-pile.md), [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) |
 | [0015](./ADR-0015-validation-typebox.md) | Validation à la frontière : TypeBox / Elysia (pas Zod) | Architecture | accepté |
@@ -23,7 +23,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0044](./ADR-0044-surface-http-paquets-partages.md) | Un paquet partagé n'expose pas de routes : `service` + `model`, jamais Elysia | Architecture | accepté |
 | [0050](./ADR-0050-exception-jamais-reponse-http.md) | Une exception ne compose jamais une réponse HTTP | Architecture | accepté · précisé par [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md), [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) |
 | [0034](./ADR-0034-identite-referentiel-reglages.md) | Identité, référentiel et réglages : ce que l'outil possède | Architecture | accepté · corrigé par [0040](./ADR-0040-identite-site-entite-legale.md) |
-| [0052](./ADR-0052-surfaces-exploitation-image-unique.md) | Les surfaces d'exploitation sous `/-/`, le dashboard servi par l'API | Architecture | accepté · précise [0002](./ADR-0002-distribution.md) |
+| [0052](./ADR-0052-surfaces-exploitation-image-unique.md) | Les surfaces d'exploitation sous `/-/`, le dashboard servi par l'API | Architecture | accepté · corrige [0002](./ADR-0002-distribution.md) |
 | [0053](./ADR-0053-commentaire-passe-agissant.md) | Un commentaire garde le passé seulement s'il est encore agissant | Convention | accepté |
 | [0054](./ADR-0054-ports-rang-de-pile.md) | Un port publié appartient à l'instance : la grille et le rang de pile | Architecture | accepté · précise [0004](./ADR-0004-migrations-release.md) · précisé par [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) |
 | [0055](./ADR-0055-publics-de-la-configuration.md) | Trois publics de la configuration, un fichier chacun | Exploitation | accepté · précisé par [0065](./ADR-0065-configuration-par-nature.md) |
