@@ -358,8 +358,6 @@ circonstancielle plutôt que sur une garde.
   **critère** ; le **quoi** et l'**état** appartiennent au backlog et au code. Et la mémoire qui
   portera la convention la **pointe**, elle ne la recopie pas.
 
-  Un brief a été produit pour cette tâche, dont la première moitié est soldée.
-
 - [ ] 🔴 **Trancher si le contrat de faute mérite une page, et laquelle.** Question ouverte, pas
   tâche : rien ne dit encore qu'il faut écrire.
 

@@ -46,7 +46,7 @@ documentation :
 | [`AGENTS.md`](../AGENTS.md) | le manuel de l'agent. Il **route, il ne répond pas** : chaque règle vit dans sa nature, et `CLAUDE.md` n'est qu'un pointeur vers lui |
 | [`README.md`](../README.md) racine | ce que voit un arrivant : les produits, le démarrage, les commandes, la structure. Aucun raisonnement — il renvoie à la nature qui le porte |
 | `CHANGELOG.md`, [`.changeset/`](../.changeset/README.md) | l'historique des versions. **Écrits par l'outil**, à l'exception du résumé d'un changeset |
-| `audits/`, les notes de chantier | des relevés produits à un instant T, **sans autorité**. Ils portent leur date (§4) et meurent avec la tâche (§5). **Rien ne les lie** — une mention en prose atteste qu'un document a existé, un lien en ferait une cible qu'on n'oserait plus supprimer |
+| une note de chantier, un relevé, un audit | **rien de tout cela ne vit ici.** Un artefact de travail n'a aucune autorité, ne se cite jamais par un lien — qui en ferait une cible qu'on n'ose plus supprimer — et ne survit pas à la tâche qui l'a produit. Ce qu'il apprend de durable se consolide dans la nature concernée **avant** qu'il disparaisse (§5) |
 | [`docs/`](../docs/index.md) | la documentation consommateur (VitePress). **Hors de cette méthode** : sa tenue, et sa frontière avec la roadmap interne, sont un [chantier ouvert](./backlog/shared.md) |
 
 ## 2. Où va ce que je viens d'apprendre ?
