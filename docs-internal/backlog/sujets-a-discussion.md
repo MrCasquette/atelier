@@ -85,6 +85,29 @@ livrée, et de chaque produit séparément.
 **Porte de sortie : un ADR.** Le sujet touche la sécurité du produit livré, pas seulement la
 topologie d'une pile — il ne se règle pas dans un backlog.
 
+### Dependabot suffit aujourd'hui, Renovate servira plus tard
+
+*Ouvert : 2026-08-31, en épinglant la base Docker et les actions.*
+
+L'épinglage impose un mécanisme de relève : un digest et dix-neuf SHA figés ne reçoivent plus rien si
+personne ne les relève, et personne n'est prévenu. `.github/dependabot.yml` couvre les deux
+écosystèmes concernés, `docker` et `github-actions`, et rien d'autre.
+
+**Il tient pour ce périmètre.** Dependabot met à jour un `FROM image:tag@sha256:…` en gardant le tag,
+et un `uses: …@<sha> # v7` en actualisant le SHA et le commentaire ensemble.
+
+**Ce qui fera basculer**, c'est l'ajout des dépendances npm : `dependabot-core#14223` — `bun.lock`
+non mis à jour dans un dépôt en npm workspaces — est ouvert et sans contournement, et c'est
+exactement cette configuration. S'y ajoutent deux avantages propres à ce dépôt : `typescript` est
+déclaré dans 27 manifests sur 28, ce que les `packageRules` de Renovate savent traiter d'un geste, et
+son *Dependency Dashboard* liste l'attente sans ouvrir de PR — le bon régime pour un mainteneur seul.
+
+**Le piège si on bascule** : le dépôt déclare ses workspaces deux fois, en `workspaces` npm et en
+`pnpm-workspace.yaml`, pour rester PM-agnostique
+([ADR-0003](../decisions/ADR-0003-runtime-pm.md)). Renovate reconnaît le second comme une
+configuration pnpm, alors que le lockfile commité est `bun.lock`. Le manager npm se désactive
+explicitement ; la détection ne se devine pas.
+
 ### `echoppe-api` nomme une image qui porte aussi l'administration
 
 *Ouvert : 2026-08-31, en parcourant le Dockerfile.*
