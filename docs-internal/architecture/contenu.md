@@ -52,8 +52,12 @@ Distinction structurante (`packages/content/src/types.ts`) :
 
 - **Authoring** — descripteurs riches manipulés dans le repo du dev. Un champ imbriqué ou une
   `list` porte la `Definition` **par référence** (l'objet lui-même, ex. `cta: link`,
-  `f.list(card)`). C'est ce qui permet l'**auto-collecte** des components ET l'**inférence de
-  types** (les builders sont génériques, `const` type params → littéraux préservés).
+  `f.component(link)`, `f.list(card)`). C'est ce qui permet l'**auto-collecte** des components ET
+  l'**inférence de types** (les builders sont génériques, `const` type params → littéraux
+  préservés). Un component s'imbrique sous **deux formes** qui sérialisent vers le même
+  `kind: 'component'` : la définition **nue**, courte et sans méta possible, et `f.component`, qui
+  porte `label`/`hint`/`required` — la méta appartient au site d'usage, pas au type
+  ([ADR-0075](../decisions/ADR-0075-un-champ-imbrique-porte-sa-meta.md)).
 - **Registre** (`serialize.ts`) — forme JSON sérialisable, références résolues **par nom**.
   Poussé vers l'API (P2b) et lu par le générateur de formulaires admin (P3). Le **front n'en
   dépend pas pour se typer** : il infère depuis l'authoring (cf. P2c ci-dessous).

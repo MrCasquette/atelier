@@ -67,7 +67,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 
 | N° | Titre | Type | Statut |
 |----|-------|------|--------|
-| [0012](./ADR-0012-module-contenu.md) | Module contenu / page-builder headless (`@mrcasquette/content`) | Architecture | accepté |
+| [0012](./ADR-0012-module-contenu.md) | Module contenu / page-builder headless (`@mrcasquette/content`) | Architecture | accepté · précisé par [0075](./ADR-0075-un-champ-imbrique-porte-sa-meta.md) |
 | [0030](./ADR-0030-texte-riche-markdown.md) | Texte riche : Markdown, attributs sémantiques, saut dur explicite | Produit | accepté · précisé par [0061](./ADR-0061-prose-directives-declarees.md) |
 | [0031](./ADR-0031-i18n-champs-localises.md) | i18n de contenu : champs localisés, décidé mais non implémenté | Produit | accepté |
 | [0032](./ADR-0032-cibles-referencables.md) | Cibles référençables : le lien déclaré, la résolution ouverte | Architecture | accepté |
@@ -81,6 +81,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0046](./ADR-0046-entites-referencables.md) | Une entité déclare son lien : les trois modes résolus, inscription à la poussée | Architecture | accepté |
 | [0061](./ADR-0061-prose-directives-declarees.md) | La prose déclare ses directives, l'outil reste remplaçable | Architecture | accepté · précise [0030](./ADR-0030-texte-riche-markdown.md) · corrigé par [0064](./ADR-0064-frontiere-de-validation-de-la-prose.md) |
 | [0064](./ADR-0064-frontiere-de-validation-de-la-prose.md) | La prose se corrige à l'édition, elle ne se refuse pas à l'écriture | Produit | accepté · corrige [0061](./ADR-0061-prose-directives-declarees.md) |
+| [0075](./ADR-0075-un-champ-imbrique-porte-sa-meta.md) | Un champ imbriqué porte sa méta au site d'usage | Architecture | accepté · précise [0012](./ADR-0012-module-contenu.md) |
 
 ## Index — `assets` · Média et images
 

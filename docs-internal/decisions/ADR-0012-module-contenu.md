@@ -1,6 +1,6 @@
 # ADR-0012 — Module contenu / page-builder headless (`@mrcasquette/content`)
 
-Statut : accepté · amendé en place le 2026-07-31
+Statut : accepté · amendé en place le 2026-07-31 · précisé par [ADR-0075](./ADR-0075-un-champ-imbrique-porte-sa-meta.md)
 Portée : content
 Type : Architecture
 
