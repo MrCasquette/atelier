@@ -327,11 +327,12 @@ occurrences déclenchent la factorisation, pas l'anticipation).
 
 ## Tests
 
-Filet **lean anti-régression** (esprit CI/CD, sans gonfler la CI) : `bun test` intégré. Suite d'intégration via
-`bun run integration echoppe api` sur **base Postgres jetable éphémère** (conteneur sur port libre,
-**jamais** la base dev ni `dpc-*`/5432). Les routes auth-gated se testent **sans Redis** en injectant
-user+rôle+session Postgres et le cookie `echoppe_admin_session` (owner bypass). Chaque capacité ajoute
-1–2 assertions ciblées (contrat + comportement clé), rien de plus.
+Filet **lean anti-régression** (esprit CI/CD, sans gonfler la CI) : `bun test` intégré. Un test qui a
+besoin d'une base vit dans `apps/<produit>-api/tests/`, jamais sous `src/` : `bun run test` doit passer
+sans base. Suite d'intégration via `bun run integration <produit> api` sur **base Postgres jetable
+éphémère** (conteneur dédié, **jamais** la base dev ni `dpc-*`/5432). Les routes auth-gated d'Échoppe se
+testent **sans Redis** en injectant user+rôle+session Postgres et le cookie `echoppe_admin_session`
+(owner bypass). Chaque capacité ajoute 1–2 assertions ciblées (contrat + comportement clé), rien de plus.
 
 ## Contrat SDK — régénération & garde anti-dérive
 

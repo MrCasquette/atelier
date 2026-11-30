@@ -180,3 +180,36 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql://echoppe:echoppe@localhost:5432/echoppe
         run: bun run integration echoppe api
+
+  # La même suite pour Prisme, dans son propre job : sa base vierge ne doit pas être celle d'Échoppe.
+  api-prisme:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: prisme
+          POSTGRES_PASSWORD: prisme
+          POSTGRES_DB: prisme
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U prisme -d prisme"
+          --health-interval 5s --health-timeout 5s --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: API tests
+        env:
+          TEST_DATABASE_URL: postgresql://prisme:prisme@localhost:5432/prisme
+        run: bun run integration prisme api
+

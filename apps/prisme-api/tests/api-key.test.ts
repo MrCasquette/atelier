@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { apiKey, auditLog, role, user } from '@repo/auth';
 import { db, eq } from '@repo/db';
-import { app } from '../../app';
+import { app } from '../src/app';
+import { migrate, requireDisposableDb } from './harness';
 
 // Preuve de bout en bout des clés machine, sur un vrai serveur.
 //
@@ -35,6 +36,9 @@ function readString(payload: unknown, ...path: string[]): string {
 }
 
 beforeAll(async () => {
+  requireDisposableDb();
+  await migrate();
+
   let [adminRole] = await db.select().from(role).where(eq(role.key, 'admin'));
   if (!adminRole) {
     [adminRole] = await db

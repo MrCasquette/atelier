@@ -10,7 +10,8 @@
     "start": "bun --env-file=../../.env.prisme --env-file=../../.env.prisme.local run dist/index.js",
     "admin:create": "bun --env-file=../../.env.prisme --env-file=../../.env.prisme.local run src/scripts/create-admin.ts",
     "type-check": "tsc --noEmit",
-    "test": "bun --env-file=../../.env.prisme --env-file=../../.env.prisme.local test src"
+    "test": "bun --env-file=../../.env.prisme --env-file=../../.env.prisme.local test src",
+    "test:api": "bun run scripts/test-api.ts"
   },
   "dependencies": {
     "@elysiajs/openapi": "^1.4.15",

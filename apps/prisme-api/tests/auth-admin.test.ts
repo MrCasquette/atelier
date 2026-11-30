@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { auditLog, role, user } from '@repo/auth';
 import { db, eq } from '@repo/db';
-import { app } from '../../app';
+import { app } from '../src/app';
+import { migrate, requireDisposableDb } from './harness';
 
 // Preuve de bout en bout de la session d'administration, sur un VRAI serveur : `app.handle()` ne
 // route pas les POST de façon fiable ici, et une sonde qui ne route pas rend un vert vide.
@@ -19,6 +20,9 @@ let createdRoleId: string | null = null;
 let probeUserId: string | null = null;
 
 beforeAll(async () => {
+  requireDisposableDb();
+  await migrate();
+
   let [adminRole] = await db.select().from(role).where(eq(role.key, 'admin'));
   if (!adminRole) {
     [adminRole] = await db
