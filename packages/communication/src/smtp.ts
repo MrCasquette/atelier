@@ -70,7 +70,7 @@ export class SmtpAdapter implements CommunicationAdapter {
       const html = renderTemplate(message.template, message.data);
 
       const info = await this.transporter.sendMail({
-        from: `"${config.fromName}" <${config.fromEmail}>`,
+        from: { name: config.fromName, address: config.fromEmail },
         to: message.to,
         subject: message.subject,
         html,
