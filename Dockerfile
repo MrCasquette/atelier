@@ -72,21 +72,24 @@ COPY . .
 # ==============================================================================
 # Dashboard (site statique, servi par l'API)
 # ==============================================================================
-# `--platform=$BUILDPLATFORM` : le `dist` de Vite est arch-indépendant, et le construire sous
-# émulation QEMU arm64 coûtait ~4 min (~70× le natif) — c'est ce qui obligeait à publier le
-# dashboard en amd64 seul. Épinglé sur la plateforme de BUILD, il se construit une fois
-# nativement, et le même `dist` part dans les deux architectures.
-FROM --platform=$BUILDPLATFORM source AS dashboard-builder
+# `--platform=$BUILDPLATFORM` : le `dist` de Vite est arch-indépendant, il se construit une fois,
+# nativement, et part dans les deux architectures. Sous émulation QEMU arm64 il coûtait ~220 s à
+# chaque publication.
+#
+# L'étape part de l'IMAGE, jamais d'une étape précédente, et refait donc son installation : sur
+# `FROM <étape>`, `--platform` est sans effet et l'étape suit l'architecture de sa mère — le dashboard
+# a ainsi été émulé alors que ce fichier le disait natif.
+FROM --platform=$BUILDPLATFORM oven/bun:1@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS dashboard-builder
+WORKDIR /app
+COPY --parents package.json bun.lock packages/*/package.json apps/*/package.json docs/package.json ./
+RUN bun install --frozen-lockfile
+COPY . .
 # Le dashboard consomme `@axiome-apps/atelier-prose` par son `dist`, comme un front extérieur le
 # ferait — la surface d'édition d'un `richText` s'en sert pour l'aperçu et les constats. Son build
 # précède donc celui de l'admin, sinon `vue-tsc` ne trouve pas ses types.
 #
-# NOMMÉ, et non `--filter './packages/*'` comme la CI et `release.sh` : l'image ne transporte que
-# les `node_modules` des workspaces dont elle a besoin — c'est ce que garde `image-manifests`.
-# Élargir le build élargirait ce qu'il faut embarquer, à l'exact opposé de ce qu'on veut d'une
-# image. L'essai a d'ailleurs échoué ainsi : `content` et `echoppe-client` s'y construisent sans
-# leurs `@types`. Ce qui se construit ici est donc ce que le dashboard consomme, et rien de plus —
-# et si cette liste s'allonge un jour, `image-manifests` le dira avant la CI.
+# NOMMÉ, et non `--filter './packages/*'` comme la CI et `release.sh` : ce qui se construit ici est ce
+# que le dashboard consomme, et rien de plus.
 RUN bun run --cwd packages/prose build \
  && bun run --cwd apps/echoppe-admin build
 
