@@ -756,15 +756,18 @@ export interface components {
             id: string;
             /** @enum {string} */
             type: "shipping" | "billing";
-            label: (string | null) | null;
+            /** @description Libellé personnalisé (ex. « Domicile »). */
+            label: ((string | null) | null) | null;
             /** @description Prénom du destinataire. */
             firstName: string;
             /** @description Nom du destinataire. */
             lastName: string;
-            company: (string | null) | null;
+            /** @description Société (optionnel). */
+            company: ((string | null) | null) | null;
             /** @description Rue et numéro. */
             street: string;
-            street2: (string | null) | null;
+            /** @description Complément d'adresse. */
+            street2: ((string | null) | null) | null;
             /** @description Code postal. */
             postalCode: string;
             /** @description Ville. */
@@ -781,7 +784,8 @@ export interface components {
                 /** @description Code ISO du pays (ex. « FR »). */
                 code: string;
             };
-            phone: (string | null) | null;
+            /** @description Téléphone de contact pour la livraison. */
+            phone: ((string | null) | null) | null;
             /** @description Adresse par défaut pour ce type. */
             isDefault: boolean;
         };
@@ -793,15 +797,18 @@ export interface components {
             id: string;
             /** @enum {string} */
             type: "shipping" | "billing";
-            label: (string | null) | null;
+            /** @description Libellé personnalisé (ex. « Domicile »). */
+            label: ((string | null) | null) | null;
             /** @description Prénom du destinataire. */
             firstName: string;
             /** @description Nom du destinataire. */
             lastName: string;
-            company: (string | null) | null;
+            /** @description Société (optionnel). */
+            company: ((string | null) | null) | null;
             /** @description Rue et numéro. */
             street: string;
-            street2: (string | null) | null;
+            /** @description Complément d'adresse. */
+            street2: ((string | null) | null) | null;
             /** @description Code postal. */
             postalCode: string;
             /** @description Ville. */
@@ -818,12 +825,16 @@ export interface components {
                 /** @description Code ISO du pays (ex. « FR »). */
                 code: string;
             };
-            phone: (string | null) | null;
+            /** @description Téléphone de contact pour la livraison. */
+            phone: ((string | null) | null) | null;
             /** @description Adresse par défaut pour ce type. */
             isDefault: boolean;
         }[];
         Cart: {
-            /** @description UUID du panier, ou null si aucun panier actif. */
+            /**
+             * Format: uuid
+             * @description UUID du panier, ou null si aucun panier actif.
+             */
             id: string | null;
             /** @enum {string} */
             status: "active" | "converted" | "abandoned" | "empty";
@@ -840,10 +851,12 @@ export interface components {
                      * @description UUID de la variante.
                      */
                     id: string;
-                    sku: (string | null) | null;
+                    /** @description Référence interne (SKU). */
+                    sku: ((string | null) | null) | null;
                     /** @description Prix HT unitaire, décimal en chaîne (ex. « 12.90 »). */
                     priceHt: string;
-                    compareAtPriceHt: (string | null) | null;
+                    /** @description Prix HT barré (avant remise), ou null. Décimal en chaîne. */
+                    compareAtPriceHt: ((string | null) | null) | null;
                     /** @description Options de la variante (ex. Couleur : Argent, Taille : 52). */
                     optionValues: {
                         /** @description Nom de l’option (ex. « Couleur »). */
@@ -862,7 +875,11 @@ export interface components {
                         name: string;
                         /** @description Identifiant lisible pour l'URL. */
                         slug: string;
-                        featuredImage: (string | null) | null;
+                        /**
+                         * Format: uuid
+                         * @description UUID du média mis en avant.
+                         */
+                        featuredImage: ((string | null) | null) | null;
                     };
                 };
                 /** @description Quantité commandée. */
@@ -882,16 +899,16 @@ export interface components {
                 /** @description Supplément de personnalisation HT (unitaire), décimal en chaîne. « 0.00 » si aucun. */
                 addonPriceHt: string;
                 /** @description Date d’ajout au panier. */
-                dateAdded: Record<string, never> | string | number;
+                dateAdded: string | number;
             }[];
             /** @description Nombre total d’articles (somme des quantités). */
             itemCount: number;
             /** @description Total HT, décimal en chaîne. */
             totalHt: string;
             /** @description Date de création, ou null. */
-            dateCreated: (Record<string, never> | string | number) | null;
+            dateCreated: (string | number) | null;
             /** @description Date de dernière modification, ou null. */
-            dateUpdated: (Record<string, never> | string | number) | null;
+            dateUpdated: (string | number) | null;
         };
         CartMerge: {
             /** @description Opération réussie. */
@@ -911,9 +928,18 @@ export interface components {
             name: string;
             /** @description Identifiant lisible pour l'URL (ex. « vaisselle »). */
             slug: string;
-            description: (string | null) | null;
-            parent: (string | null) | null;
-            image: (string | null) | null;
+            /** @description Description de la catégorie. */
+            description: ((string | null) | null) | null;
+            /**
+             * Format: uuid
+             * @description UUID de la catégorie parente (arborescence).
+             */
+            parent: ((string | null) | null) | null;
+            /**
+             * Format: uuid
+             * @description UUID du média illustrant la catégorie.
+             */
+            image: ((string | null) | null) | null;
             /** @description Ordre d'affichage parmi les catégories de même niveau. */
             sortOrder: number;
             /** @description Visible dans la boutique. */
@@ -929,9 +955,18 @@ export interface components {
             name: string;
             /** @description Identifiant lisible pour l'URL (ex. « vaisselle »). */
             slug: string;
-            description: (string | null) | null;
-            parent: (string | null) | null;
-            image: (string | null) | null;
+            /** @description Description de la catégorie. */
+            description: ((string | null) | null) | null;
+            /**
+             * Format: uuid
+             * @description UUID de la catégorie parente (arborescence).
+             */
+            parent: ((string | null) | null) | null;
+            /**
+             * Format: uuid
+             * @description UUID du média illustrant la catégorie.
+             */
+            image: ((string | null) | null) | null;
             /** @description Ordre d'affichage parmi les catégories de même niveau. */
             sortOrder: number;
             /** @description Visible dans la boutique. */
@@ -960,12 +995,17 @@ export interface components {
             name: string;
             /** @description Identifiant lisible pour l'URL (ex. « nouveautes »). */
             slug: string;
-            description: (string | null) | null;
-            image: (string | null) | null;
+            /** @description Description de la collection. */
+            description: ((string | null) | null) | null;
+            /**
+             * Format: uuid
+             * @description UUID du média illustrant la collection.
+             */
+            image: ((string | null) | null) | null;
             /** @description Visible dans la boutique. */
             isVisible: boolean;
             /** @description Date de création. */
-            dateCreated: Record<string, never> | string | number;
+            dateCreated: string | number;
         };
         CollectionList: {
             data: {
@@ -978,12 +1018,17 @@ export interface components {
                 name: string;
                 /** @description Identifiant lisible pour l'URL (ex. « nouveautes »). */
                 slug: string;
-                description: (string | null) | null;
-                image: (string | null) | null;
+                /** @description Description de la collection. */
+                description: ((string | null) | null) | null;
+                /**
+                 * Format: uuid
+                 * @description UUID du média illustrant la collection.
+                 */
+                image: ((string | null) | null) | null;
                 /** @description Visible dans la boutique. */
                 isVisible: boolean;
                 /** @description Date de création. */
-                dateCreated: Record<string, never> | string | number;
+                dateCreated: string | number;
             }[];
             meta: {
                 total: number;
@@ -1021,7 +1066,8 @@ export interface components {
                 firstName: string;
                 /** @description Nom. */
                 lastName: string;
-                phone: (string | null) | null;
+                /** @description Numéro de téléphone. */
+                phone: ((string | null) | null) | null;
                 /** @description L'adresse e-mail a été vérifiée. */
                 emailVerified: boolean;
                 /** @description Consentement aux communications marketing. */
@@ -1046,25 +1092,25 @@ export interface components {
             fault: {
                 /** @constant */
                 code: "not_found";
-                /** @description Ressource concernée par la faute */
+                /** @enum {string} */
                 resource: "media" | "folder" | "file" | "user" | "role" | "permission" | "api_key" | "session" | "email_template" | "communication_provider" | "entity" | "entity_row" | "site" | "legal_entity" | "country" | "menu" | "page" | "section" | "definition" | "reference_target" | "product" | "product_media" | "product_option" | "category" | "collection" | "variant" | "option" | "option_value" | "personalization_field" | "tax_rate" | "order" | "invoice" | "cart" | "cart_item" | "wishlist" | "customer" | "address" | "payment" | "payment_provider" | "shipping_provider" | "stock";
             } | {
                 /** @constant */
                 code: "already_exists";
-                /** @description Ressource concernée par la faute */
+                /** @enum {string} */
                 resource: "media" | "folder" | "file" | "user" | "role" | "permission" | "api_key" | "session" | "email_template" | "communication_provider" | "entity" | "entity_row" | "site" | "legal_entity" | "country" | "menu" | "page" | "section" | "definition" | "reference_target" | "product" | "product_media" | "product_option" | "category" | "collection" | "variant" | "option" | "option_value" | "personalization_field" | "tax_rate" | "order" | "invoice" | "cart" | "cart_item" | "wishlist" | "customer" | "address" | "payment" | "payment_provider" | "shipping_provider" | "stock";
                 field: string;
             } | {
                 /** @constant */
                 code: "in_use";
-                /** @description Ressource concernée par la faute */
+                /** @enum {string} */
                 resource: "media" | "folder" | "file" | "user" | "role" | "permission" | "api_key" | "session" | "email_template" | "communication_provider" | "entity" | "entity_row" | "site" | "legal_entity" | "country" | "menu" | "page" | "section" | "definition" | "reference_target" | "product" | "product_media" | "product_option" | "category" | "collection" | "variant" | "option" | "option_value" | "personalization_field" | "tax_rate" | "order" | "invoice" | "cart" | "cart_item" | "wishlist" | "customer" | "address" | "payment" | "payment_provider" | "shipping_provider" | "stock";
-                /** @description Ressource concernée par la faute */
+                /** @enum {string} */
                 usedBy: "media" | "folder" | "file" | "user" | "role" | "permission" | "api_key" | "session" | "email_template" | "communication_provider" | "entity" | "entity_row" | "site" | "legal_entity" | "country" | "menu" | "page" | "section" | "definition" | "reference_target" | "product" | "product_media" | "product_option" | "category" | "collection" | "variant" | "option" | "option_value" | "personalization_field" | "tax_rate" | "order" | "invoice" | "cart" | "cart_item" | "wishlist" | "customer" | "address" | "payment" | "payment_provider" | "shipping_provider" | "stock";
             } | {
                 /** @constant */
                 code: "invalid_state";
-                /** @description Ressource concernée par la faute */
+                /** @enum {string} */
                 resource: "media" | "folder" | "file" | "user" | "role" | "permission" | "api_key" | "session" | "email_template" | "communication_provider" | "entity" | "entity_row" | "site" | "legal_entity" | "country" | "menu" | "page" | "section" | "definition" | "reference_target" | "product" | "product_media" | "product_option" | "category" | "collection" | "variant" | "option" | "option_value" | "personalization_field" | "tax_rate" | "order" | "invoice" | "cart" | "cart_item" | "wishlist" | "customer" | "address" | "payment" | "payment_provider" | "shipping_provider" | "stock";
                 current: string;
                 expected: string;
@@ -1091,7 +1137,7 @@ export interface components {
             } | {
                 /** @constant */
                 code: "protected_subject";
-                /** @description Ressource concernée par la faute */
+                /** @enum {string} */
                 resource: "media" | "folder" | "file" | "user" | "role" | "permission" | "api_key" | "session" | "email_template" | "communication_provider" | "entity" | "entity_row" | "site" | "legal_entity" | "country" | "menu" | "page" | "section" | "definition" | "reference_target" | "product" | "product_media" | "product_option" | "category" | "collection" | "variant" | "option" | "option_value" | "personalization_field" | "tax_rate" | "order" | "invoice" | "cart" | "cart_item" | "wishlist" | "customer" | "address" | "payment" | "payment_provider" | "shipping_provider" | "stock";
             } | {
                 /** @constant */
@@ -1105,7 +1151,7 @@ export interface components {
                 /** @constant */
                 code: "rank_reserved";
                 action: string;
-                /** @description Rang exigé pour cet acte */
+                /** @enum {string} */
                 requires: "owner" | "first_rank";
                 grants?: string[];
             } | {
@@ -1113,12 +1159,13 @@ export interface components {
                 code: "undelegatable_grants";
                 grants: {
                     grant: string;
+                    /** @enum {string} */
                     reason: "not_held" | "rank_bound" | "self_only_widened";
                 }[];
             } | {
                 /** @constant */
                 code: "forbidden_resource";
-                /** @description Ressource concernée par la faute */
+                /** @enum {string} */
                 resource: "media" | "folder" | "file" | "user" | "role" | "permission" | "api_key" | "session" | "email_template" | "communication_provider" | "entity" | "entity_row" | "site" | "legal_entity" | "country" | "menu" | "page" | "section" | "definition" | "reference_target" | "product" | "product_media" | "product_option" | "category" | "collection" | "variant" | "option" | "option_value" | "personalization_field" | "tax_rate" | "order" | "invoice" | "cart" | "cart_item" | "wishlist" | "customer" | "address" | "payment" | "payment_provider" | "shipping_provider" | "stock";
             } | {
                 /** @constant */
@@ -1128,16 +1175,18 @@ export interface components {
                 /** @constant */
                 code: "personalization_rejected";
                 field: string;
+                /** @enum {string} */
                 reason: "unknown" | "required" | "too_long";
             } | {
                 /** @constant */
                 code: "cardinality_exceeded";
-                /** @description Ressource concernée par la faute */
+                /** @enum {string} */
                 resource: "media" | "folder" | "file" | "user" | "role" | "permission" | "api_key" | "session" | "email_template" | "communication_provider" | "entity" | "entity_row" | "site" | "legal_entity" | "country" | "menu" | "page" | "section" | "definition" | "reference_target" | "product" | "product_media" | "product_option" | "category" | "collection" | "variant" | "option" | "option_value" | "personalization_field" | "tax_rate" | "order" | "invoice" | "cart" | "cart_item" | "wishlist" | "customer" | "address" | "payment" | "payment_provider" | "shipping_provider" | "stock";
             } | {
                 /** @constant */
                 code: "destructive_plan";
                 steps: {
+                    /** @enum {string} */
                     kind: "recreate_table" | "drop_column" | "drop_table";
                     target: string;
                 }[];
@@ -1154,6 +1203,7 @@ export interface components {
                 code: "validation_failed";
                 details: {
                     path: string;
+                    /** @enum {string} */
                     reason: "required" | "type" | "not_allowed" | "too_small" | "too_large" | "format";
                 }[];
             } | {
@@ -1164,6 +1214,7 @@ export interface components {
                 code: "registry_incoherent";
                 issues: {
                     path: string;
+                    /** @enum {string} */
                     reason: "duplicate_field" | "unknown_component" | "circular_component" | "invalid_name" | "name_mismatch" | "link_cardinality" | "link_unknown_field" | "link_field_type";
                 }[];
             } | {
@@ -1208,7 +1259,7 @@ export interface components {
             incident?: string;
         };
         Identity: {
-            site: ({
+            site: (({
                 /**
                  * Format: uuid
                  * @description Identifiant unique de la fiche site.
@@ -1216,35 +1267,62 @@ export interface components {
                 id: string;
                 /** @description Nom du site. */
                 name: string;
-                logo: (string | null) | null;
-                url: (string | null) | null;
-                description: (string | null) | null;
-                publicEmail: (string | null) | null;
-                publicPhone: (string | null) | null;
-                publisherName: (string | null) | null;
-                hostName: (string | null) | null;
-                hostAddress: (string | null) | null;
-                hostPhone: (string | null) | null;
-            } | null) | null;
-            legal: ({
+                /**
+                 * Format: uuid
+                 * @description UUID du média du logo.
+                 */
+                logo: ((string | null) | null) | null;
+                /** @description URL publique du site. */
+                url: ((string | null) | null) | null;
+                /** @description Description courte du site. */
+                description: ((string | null) | null) | null;
+                /** @description E-mail de contact public. */
+                publicEmail: ((string | null) | null) | null;
+                /** @description Téléphone de contact public. */
+                publicPhone: ((string | null) | null) | null;
+                /** @description Nom du directeur de la publication. */
+                publisherName: ((string | null) | null) | null;
+                /** @description Nom de l'hébergeur du site. */
+                hostName: ((string | null) | null) | null;
+                /** @description Adresse de l'hébergeur. */
+                hostAddress: ((string | null) | null) | null;
+                /** @description Téléphone de l'hébergeur. */
+                hostPhone: ((string | null) | null) | null;
+            } | null) | null) | null;
+            legal: (({
                 /**
                  * Format: uuid
                  * @description Identifiant unique de l'entité légale.
                  */
                 id: string;
-                name: (string | null) | null;
-                legalForm: (string | null) | null;
-                siren: (string | null) | null;
-                siret: (string | null) | null;
-                tvaIntra: (string | null) | null;
-                rcsCity: (string | null) | null;
-                shareCapital: (string | null) | null;
-                street: (string | null) | null;
-                street2: (string | null) | null;
-                postalCode: (string | null) | null;
-                city: (string | null) | null;
-                country: (string | null) | null;
-            } | null) | null;
+                /** @description Raison sociale, ou prénom et nom. */
+                name: ((string | null) | null) | null;
+                /** @description Forme juridique (ex. « SASU », « AE »). */
+                legalForm: ((string | null) | null) | null;
+                /** @description Numéro SIREN (9 chiffres). */
+                siren: ((string | null) | null) | null;
+                /** @description Numéro SIRET (14 chiffres). */
+                siret: ((string | null) | null) | null;
+                /** @description Numéro de TVA intracommunautaire. */
+                tvaIntra: ((string | null) | null) | null;
+                /** @description Ville d'immatriculation au RCS. */
+                rcsCity: ((string | null) | null) | null;
+                /** @description Capital social, décimal en chaîne. */
+                shareCapital: ((string | null) | null) | null;
+                /** @description Rue et numéro du siège. */
+                street: ((string | null) | null) | null;
+                /** @description Complément d'adresse. */
+                street2: ((string | null) | null) | null;
+                /** @description Code postal. */
+                postalCode: ((string | null) | null) | null;
+                /** @description Ville. */
+                city: ((string | null) | null) | null;
+                /**
+                 * Format: uuid
+                 * @description UUID du pays du siège.
+                 */
+                country: ((string | null) | null) | null;
+            } | null) | null) | null;
             settings: {
                 /** @description Préfixe des numéros de documents (ex. « REC »). */
                 documentPrefix: string;
@@ -1284,12 +1362,12 @@ export interface components {
                     newTab?: boolean;
                 } | {
                     target: string;
-                    entity: ({
+                    entity: (({
                         id: string;
                         slug: string;
                         name: string;
-                        url?: (string | null) | null;
-                    } | null) | null;
+                        url?: ((string | null) | null) | null;
+                    } | null) | null) | null;
                     newTab?: boolean;
                 };
                 children: components["schemas"]["MenuItemResolved"][];
@@ -1321,11 +1399,12 @@ export interface components {
             totalTax: string;
             /** @description Total TTC (chaîne décimale). */
             totalTtc: string;
-            customerNote: (string | null) | null;
+            /** @description Note laissée par le client à la commande. */
+            customerNote: ((string | null) | null) | null;
             /** @description Date de création de la commande. */
-            dateCreated: Record<string, never> | string | number;
+            dateCreated: string | number;
             /** @description Date de dernière mise à jour. */
-            dateUpdated: Record<string, never> | string | number;
+            dateUpdated: string | number;
             /** @description Lignes de la commande. */
             items: {
                 /**
@@ -1333,7 +1412,11 @@ export interface components {
                  * @description Identifiant unique de la ligne.
                  */
                 id: string;
-                variant: (string | null) | null;
+                /**
+                 * Format: uuid
+                 * @description UUID de la variante achetée (null si la variante a depuis été supprimée).
+                 */
+                variant: ((string | null) | null) | null;
                 /** @description Libellé du produit tel qu’acheté (ex. « Bague Lune — Argent / 52 »). */
                 label: string;
                 /** @description Quantité commandée. */
@@ -1347,7 +1430,8 @@ export interface components {
                 /** @description Total TTC de la ligne (chaîne décimale). */
                 totalTtc: string;
             }[];
-            payment: ({
+            /** @description Paiement de la commande, ou null si non réglée. */
+            payment: (({
                 /** @description Prestataire de paiement (ex. « stripe », « paypal »). */
                 provider: string;
                 /** @description Statut du paiement. */
@@ -1355,15 +1439,18 @@ export interface components {
                 /** @description Montant payé (chaîne décimale). */
                 amount: string;
                 /** @description Date du paiement. */
-                dateCreated: Record<string, never> | string | number;
-            } | null) | null;
-            shipment: ({
+                dateCreated: string | number;
+            } | null) | null) | null;
+            /** @description Expédition de la commande, ou null si non expédiée. */
+            shipment: (({
                 /** @description Statut de l’expédition. */
                 status: string;
-                trackingNumber: (string | null) | null;
-                trackingUrl: (string | null) | null;
-                shippedAt: ((Record<string, never> | string | number) | null) | null;
-                deliveredAt: ((Record<string, never> | string | number) | null) | null;
+                /** @description Numéro de suivi transporteur. */
+                trackingNumber: ((string | null) | null) | null;
+                /** @description URL de suivi transporteur. */
+                trackingUrl: ((string | null) | null) | null;
+                shippedAt: ((string | number) | null) | null;
+                deliveredAt: ((string | number) | null) | null;
                 /** @description Transporteur. */
                 provider: {
                     /** @description Nom du transporteur (ex. « Colissimo »). */
@@ -1371,7 +1458,7 @@ export interface components {
                     /** @description Type de transporteur (ex. « colissimo »). */
                     type: string;
                 };
-            } | null) | null;
+            } | null) | null) | null;
         };
         OrderList: {
             data: {
@@ -1387,7 +1474,7 @@ export interface components {
                 /** @description Total TTC de la commande (chaîne décimale). */
                 totalTtc: string;
                 /** @description Date de création de la commande. */
-                dateCreated: Record<string, never> | string | number;
+                dateCreated: string | number;
             }[];
             meta: {
                 total: number;
@@ -1408,8 +1495,10 @@ export interface components {
             slug: string;
             /** @description Titre de la page. */
             title: string;
-            seoTitle: (string | null) | null;
-            seoDescription: (string | null) | null;
+            /** @description Titre SEO, ou null. */
+            seoTitle: ((string | null) | null) | null;
+            /** @description Meta description SEO, ou null. */
+            seoDescription: ((string | null) | null) | null;
             /** @enum {string} */
             status: "draft" | "published";
             /** @description Sections de la page, ordonnées. */
@@ -1464,13 +1553,14 @@ export interface components {
             name: string;
             /** @description Identifiant lisible pour l'URL. */
             slug: string;
-            description: (string | null) | null;
+            /** @description Description du produit. */
+            description: ((string | null) | null) | null;
             /** @enum {string} */
             status: "draft" | "published" | "archived";
             /** @description Date de création. */
-            dateCreated: Record<string, never> | string | number;
+            dateCreated: string | number;
             /** @description Date de dernière modification. */
-            dateUpdated: Record<string, never> | string | number;
+            dateUpdated: string | number;
             /** @description Variantes du produit. */
             variants: {
                 /**
@@ -1483,15 +1573,22 @@ export interface components {
                  * @description UUID du produit parent.
                  */
                 product: string;
-                sku: (string | null) | null;
-                barcode: (string | null) | null;
+                /** @description Référence interne (SKU). */
+                sku: ((string | null) | null) | null;
+                /** @description Code-barres (EAN/UPC). */
+                barcode: ((string | null) | null) | null;
                 /** @description Prix HT, décimal en chaîne (ex. « 12.90 »). */
                 priceHt: string;
-                compareAtPriceHt: (string | null) | null;
-                weight: (string | null) | null;
-                length: (string | null) | null;
-                width: (string | null) | null;
-                height: (string | null) | null;
+                /** @description Prix barré HT (avant remise), décimal en chaîne. */
+                compareAtPriceHt: ((string | null) | null) | null;
+                /** @description Poids en kg, décimal en chaîne. */
+                weight: ((string | null) | null) | null;
+                /** @description Longueur en cm, décimal en chaîne. */
+                length: ((string | null) | null) | null;
+                /** @description Largeur en cm, décimal en chaîne. */
+                width: ((string | null) | null) | null;
+                /** @description Hauteur en cm, décimal en chaîne. */
+                height: ((string | null) | null) | null;
                 /** @description Variante affichée par défaut sur la fiche produit. */
                 isDefault: boolean;
                 /** @enum {string} */
@@ -1503,15 +1600,17 @@ export interface components {
                 /** @description Valeurs d’option qui définissent cette variante. */
                 optionValues: string[];
                 /** @description Média de la variante (`featuredForVariant`) + dimensions, sinon null. */
-                featuredImage: ({
+                featuredImage: (({
                     /**
                      * Format: uuid
                      * @description UUID du média.
                      */
                     id: string;
-                    width: (number | null) | null;
-                    height: (number | null) | null;
-                } | null) | null;
+                    /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                    width: ((number | null) | null) | null;
+                    /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                    height: ((number | null) | null) | null;
+                } | null) | null) | null;
             }[];
             /** @description Options du produit. */
             options: {
@@ -1540,7 +1639,8 @@ export interface components {
                     option: string;
                     /** @description Valeur (ex. « M », « Rouge »). */
                     value: string;
-                    metadata: ({
+                    /** @description Couleur oklch canonique (type=color). */
+                    metadata: (({
                         /** @description Lightness 0–1. */
                         l: number;
                         /** @description Chroma (garde-fou 0–0.4). */
@@ -1549,22 +1649,24 @@ export interface components {
                         h: number;
                         /** @description Opacité 0–1. */
                         alpha: number;
-                    } | null) | null;
+                    } | null) | null) | null;
                     /** @description Ordre d'affichage. */
                     sortOrder: number;
                 }[];
             }[];
             /** @description Tags du produit (noms), triés par nom. Vide si aucun. */
             tags: string[];
-            featuredImage: ({
+            featuredImage: (({
                 /**
                  * Format: uuid
                  * @description UUID du média.
                  */
                 id: string;
-                width: (number | null) | null;
-                height: (number | null) | null;
-            } | null) | null;
+                /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                width: ((number | null) | null) | null;
+                /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                height: ((number | null) | null) | null;
+            } | null) | null) | null;
             /** @description Galerie de médias du produit. */
             images: {
                 /**
@@ -1572,8 +1674,10 @@ export interface components {
                  * @description UUID du média.
                  */
                 id: string;
-                width: (number | null) | null;
-                height: (number | null) | null;
+                /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                width: ((number | null) | null) | null;
+                /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                height: ((number | null) | null) | null;
             }[];
             /** @description Le produit accepte une personnalisation (ADR-0010). */
             personalizationEnabled: boolean;
@@ -1590,7 +1694,8 @@ export interface components {
                 type: "text" | "textarea";
                 /** @description Saisie obligatoire. */
                 required: boolean;
-                maxLength: (number | null) | null;
+                /** @description Longueur max, ou null (illimité). */
+                maxLength: ((number | null) | null) | null;
                 /** @description Supplément HT si rempli, décimal en chaîne (ex. « 5.00 »). */
                 priceHt: string;
             }[];
@@ -1616,23 +1721,26 @@ export interface components {
                 name: string;
                 /** @description Identifiant lisible pour l'URL. */
                 slug: string;
-                description: (string | null) | null;
+                /** @description Description du produit. */
+                description: ((string | null) | null) | null;
                 /** @enum {string} */
                 status: "draft" | "published" | "archived";
                 /** @description Date de création. */
-                dateCreated: Record<string, never> | string | number;
+                dateCreated: string | number;
                 /** @description Date de dernière modification. */
-                dateUpdated: Record<string, never> | string | number;
-                featuredImage: ({
+                dateUpdated: string | number;
+                featuredImage: (({
                     /**
                      * Format: uuid
                      * @description UUID du média.
                      */
                     id: string;
-                    width: (number | null) | null;
-                    height: (number | null) | null;
-                } | null) | null;
-                defaultVariant: ({
+                    /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                    width: ((number | null) | null) | null;
+                    /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                    height: ((number | null) | null) | null;
+                } | null) | null) | null;
+                defaultVariant: (({
                     /**
                      * Format: uuid
                      * @description UUID de la variante par défaut.
@@ -1640,10 +1748,11 @@ export interface components {
                     id: string;
                     /** @description Prix HT, décimal en chaîne (ex. « 12.90 »). */
                     priceHt: string;
-                    compareAtPriceHt: (string | null) | null;
+                    /** @description Prix barré HT (avant remise), décimal en chaîne. */
+                    compareAtPriceHt: ((string | null) | null) | null;
                     /** @description Stock disponible. */
                     quantity: number;
-                } | null) | null;
+                } | null) | null) | null;
                 /** @description Galerie ordonnée (image principale en tête) — survol, miniatures. */
                 images: {
                     /**
@@ -1651,8 +1760,10 @@ export interface components {
                      * @description UUID du média.
                      */
                     id: string;
-                    width: (number | null) | null;
-                    height: (number | null) | null;
+                    /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                    width: ((number | null) | null) | null;
+                    /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                    height: ((number | null) | null) | null;
                 }[];
                 /** @description Axe couleur (option type=color) — pastilles, vide si aucune. */
                 swatches: {
@@ -1665,15 +1776,17 @@ export interface components {
                     label: string;
                     /** @description Couleur CSS oklch prête au rendu (ex. « oklch(0.65 0.12 220 / 1) »). */
                     color: string;
-                    image: ({
+                    image: (({
                         /**
                          * Format: uuid
                          * @description UUID du média.
                          */
                         id: string;
-                        width: (number | null) | null;
-                        height: (number | null) | null;
-                    } | null) | null;
+                        /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                        width: ((number | null) | null) | null;
+                        /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                        height: ((number | null) | null) | null;
+                    } | null) | null) | null;
                 }[];
                 /** @description Tags du produit (noms), triés par nom. Vide si aucun. */
                 tags: string[];
@@ -1707,13 +1820,14 @@ export interface components {
             name: string;
             /** @description Identifiant lisible pour l'URL. */
             slug: string;
-            description: (string | null) | null;
+            /** @description Description du produit. */
+            description: ((string | null) | null) | null;
             /** @enum {string} */
             status: "draft" | "published" | "archived";
             /** @description Date de création. */
-            dateCreated: Record<string, never> | string | number;
+            dateCreated: string | number;
             /** @description Date de dernière modification. */
-            dateUpdated: Record<string, never> | string | number;
+            dateUpdated: string | number;
             /** @description Variantes du produit. */
             variants: {
                 /**
@@ -1726,15 +1840,22 @@ export interface components {
                  * @description UUID du produit parent.
                  */
                 product: string;
-                sku: (string | null) | null;
-                barcode: (string | null) | null;
+                /** @description Référence interne (SKU). */
+                sku: ((string | null) | null) | null;
+                /** @description Code-barres (EAN/UPC). */
+                barcode: ((string | null) | null) | null;
                 /** @description Prix HT, décimal en chaîne (ex. « 12.90 »). */
                 priceHt: string;
-                compareAtPriceHt: (string | null) | null;
-                weight: (string | null) | null;
-                length: (string | null) | null;
-                width: (string | null) | null;
-                height: (string | null) | null;
+                /** @description Prix barré HT (avant remise), décimal en chaîne. */
+                compareAtPriceHt: ((string | null) | null) | null;
+                /** @description Poids en kg, décimal en chaîne. */
+                weight: ((string | null) | null) | null;
+                /** @description Longueur en cm, décimal en chaîne. */
+                length: ((string | null) | null) | null;
+                /** @description Largeur en cm, décimal en chaîne. */
+                width: ((string | null) | null) | null;
+                /** @description Hauteur en cm, décimal en chaîne. */
+                height: ((string | null) | null) | null;
                 /** @description Variante affichée par défaut sur la fiche produit. */
                 isDefault: boolean;
                 /** @enum {string} */
@@ -1746,15 +1867,17 @@ export interface components {
                 /** @description Valeurs d’option qui définissent cette variante. */
                 optionValues: string[];
                 /** @description Média de la variante (`featuredForVariant`) + dimensions, sinon null. */
-                featuredImage: ({
+                featuredImage: (({
                     /**
                      * Format: uuid
                      * @description UUID du média.
                      */
                     id: string;
-                    width: (number | null) | null;
-                    height: (number | null) | null;
-                } | null) | null;
+                    /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                    width: ((number | null) | null) | null;
+                    /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                    height: ((number | null) | null) | null;
+                } | null) | null) | null;
             }[];
             /** @description Options du produit. */
             options: {
@@ -1783,7 +1906,8 @@ export interface components {
                     option: string;
                     /** @description Valeur (ex. « M », « Rouge »). */
                     value: string;
-                    metadata: ({
+                    /** @description Couleur oklch canonique (type=color). */
+                    metadata: (({
                         /** @description Lightness 0–1. */
                         l: number;
                         /** @description Chroma (garde-fou 0–0.4). */
@@ -1792,7 +1916,7 @@ export interface components {
                         h: number;
                         /** @description Opacité 0–1. */
                         alpha: number;
-                    } | null) | null;
+                    } | null) | null) | null;
                     /** @description Ordre d'affichage. */
                     sortOrder: number;
                 }[];
@@ -1821,23 +1945,26 @@ export interface components {
             name: string;
             /** @description Identifiant lisible pour l'URL. */
             slug: string;
-            description: (string | null) | null;
+            /** @description Description du produit. */
+            description: ((string | null) | null) | null;
             /** @enum {string} */
             status: "draft" | "published" | "archived";
             /** @description Date de création. */
-            dateCreated: Record<string, never> | string | number;
+            dateCreated: string | number;
             /** @description Date de dernière modification. */
-            dateUpdated: Record<string, never> | string | number;
-            featuredImage: ({
+            dateUpdated: string | number;
+            featuredImage: (({
                 /**
                  * Format: uuid
                  * @description UUID du média.
                  */
                 id: string;
-                width: (number | null) | null;
-                height: (number | null) | null;
-            } | null) | null;
-            defaultVariant: ({
+                /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                width: ((number | null) | null) | null;
+                /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                height: ((number | null) | null) | null;
+            } | null) | null) | null;
+            defaultVariant: (({
                 /**
                  * Format: uuid
                  * @description UUID de la variante par défaut.
@@ -1845,10 +1972,11 @@ export interface components {
                 id: string;
                 /** @description Prix HT, décimal en chaîne (ex. « 12.90 »). */
                 priceHt: string;
-                compareAtPriceHt: (string | null) | null;
+                /** @description Prix barré HT (avant remise), décimal en chaîne. */
+                compareAtPriceHt: ((string | null) | null) | null;
                 /** @description Stock disponible. */
                 quantity: number;
-            } | null) | null;
+            } | null) | null) | null;
             /** @description Galerie ordonnée (image principale en tête) — survol, miniatures. */
             images: {
                 /**
@@ -1856,8 +1984,10 @@ export interface components {
                  * @description UUID du média.
                  */
                 id: string;
-                width: (number | null) | null;
-                height: (number | null) | null;
+                /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                width: ((number | null) | null) | null;
+                /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                height: ((number | null) | null) | null;
             }[];
             /** @description Axe couleur (option type=color) — pastilles, vide si aucune. */
             swatches: {
@@ -1870,15 +2000,17 @@ export interface components {
                 label: string;
                 /** @description Couleur CSS oklch prête au rendu (ex. « oklch(0.65 0.12 220 / 1) »). */
                 color: string;
-                image: ({
+                image: (({
                     /**
                      * Format: uuid
                      * @description UUID du média.
                      */
                     id: string;
-                    width: (number | null) | null;
-                    height: (number | null) | null;
-                } | null) | null;
+                    /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                    width: ((number | null) | null) | null;
+                    /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                    height: ((number | null) | null) | null;
+                } | null) | null) | null;
             }[];
             /** @description Tags du produit (noms), triés par nom. Vide si aucun. */
             tags: string[];
@@ -1904,10 +2036,12 @@ export interface components {
                  * @description UUID de la variante épinglée.
                  */
                 id: string;
-                sku: (string | null) | null;
+                /** @description Référence interne (SKU). */
+                sku: ((string | null) | null) | null;
                 /** @description Prix HT, décimal en chaîne (ex. « 12.90 »). */
                 priceHt: string;
-                compareAtPriceHt: (string | null) | null;
+                /** @description Prix HT barré (avant remise), ou null. Décimal en chaîne. */
+                compareAtPriceHt: ((string | null) | null) | null;
                 /** @description Stock disponible (0 = rupture). */
                 quantity: number;
             };
@@ -1923,17 +2057,19 @@ export interface components {
                 slug: string;
             };
             /** @description Image mise en avant du produit + dimensions (ADR-0021), sinon null. */
-            featuredImage: ({
+            featuredImage: (({
                 /**
                  * Format: uuid
                  * @description UUID du média.
                  */
                 id: string;
-                width: (number | null) | null;
-                height: (number | null) | null;
-            } | null) | null;
+                /** @description Largeur intrinsèque en pixels, ou null si inconnue. */
+                width: ((number | null) | null) | null;
+                /** @description Hauteur intrinsèque en pixels, ou null si inconnue. */
+                height: ((number | null) | null) | null;
+            } | null) | null) | null;
             /** @description Date d'ajout à la wishlist. */
-            dateAdded: Record<string, never> | string | number;
+            dateAdded: string | number;
         }[];
         MenuItemResolved: {
             label: string;
@@ -1944,12 +2080,12 @@ export interface components {
                 newTab?: boolean;
             } | {
                 target: string;
-                entity: ({
+                entity: (({
                     id: string;
                     slug: string;
                     name: string;
-                    url?: (string | null) | null;
-                } | null) | null;
+                    url?: ((string | null) | null) | null;
+                } | null) | null) | null;
                 newTab?: boolean;
             };
             children: components["schemas"]["MenuItemResolved"][];
@@ -2174,15 +2310,22 @@ export interface operations {
                          * @description UUID du produit parent.
                          */
                         product: string;
-                        sku: (string | null) | null;
-                        barcode: (string | null) | null;
+                        /** @description Référence interne (SKU). */
+                        sku: ((string | null) | null) | null;
+                        /** @description Code-barres (EAN/UPC). */
+                        barcode: ((string | null) | null) | null;
                         /** @description Prix HT, décimal en chaîne (ex. « 12.90 »). */
                         priceHt: string;
-                        compareAtPriceHt: (string | null) | null;
-                        weight: (string | null) | null;
-                        length: (string | null) | null;
-                        width: (string | null) | null;
-                        height: (string | null) | null;
+                        /** @description Prix barré HT (avant remise), décimal en chaîne. */
+                        compareAtPriceHt: ((string | null) | null) | null;
+                        /** @description Poids en kg, décimal en chaîne. */
+                        weight: ((string | null) | null) | null;
+                        /** @description Longueur en cm, décimal en chaîne. */
+                        length: ((string | null) | null) | null;
+                        /** @description Largeur en cm, décimal en chaîne. */
+                        width: ((string | null) | null) | null;
+                        /** @description Hauteur en cm, décimal en chaîne. */
+                        height: ((string | null) | null) | null;
                         /** @description Variante affichée par défaut sur la fiche produit. */
                         isDefault: boolean;
                         /** @enum {string} */
@@ -2250,7 +2393,11 @@ export interface operations {
                         sortOrder: number;
                         /** @description Média mis en avant (image principale). */
                         isFeatured: boolean;
-                        featuredForVariant: (string | null) | null;
+                        /**
+                         * Format: uuid
+                         * @description UUID de la variante pour laquelle ce média est mis en avant.
+                         */
+                        featuredForVariant: ((string | null) | null) | null;
                     }[];
                 };
             };
@@ -3875,19 +4022,19 @@ export interface operations {
                 "application/json": {
                     firstName?: string;
                     lastName?: string;
-                    phone?: (string | null) | null;
+                    phone?: ((string | null) | null) | null;
                     marketingOptin?: boolean;
                 };
                 "application/x-www-form-urlencoded": {
                     firstName?: string;
                     lastName?: string;
-                    phone?: (string | null) | null;
+                    phone?: ((string | null) | null) | null;
                     marketingOptin?: boolean;
                 };
                 "multipart/form-data": {
                     firstName?: string;
                     lastName?: string;
-                    phone?: (string | null) | null;
+                    phone?: ((string | null) | null) | null;
                     marketingOptin?: boolean;
                 };
             };

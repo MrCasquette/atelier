@@ -44,15 +44,15 @@ jobs:
         with:
           bun-version: latest
 
-      # Node 24 : runtime requis pour le handshake OIDC de npm. Sur Node 22, le
+      # Node 26, celui de `.nvmrc`. Le handshake OIDC de npm exige un runtime récent : sur Node 22, le
       # CLI rate le handshake trusted-publishing → le registre traite la session
       # comme anonyme et renvoie un 404 trompeur sur la résolution de version, ce
       # qui fait croire à changesets qu'aucun paquet n'est publié (il retente
       # alors de republier les versions déjà en ligne → échec). Cf. npm/cli #8678.
       - name: Setup Node
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: 26
 
       # npm 11.x : compatible OIDC (>= 11.5.1) ET avec la détection de changesets.
       # PAS npm@latest → tire npm 12, dont la sortie `npm info` casse le

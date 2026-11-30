@@ -200,7 +200,7 @@ async function handleFileSelect(e: Event) {
             </button>
             <template
               v-for="(item, index) in breadcrumb"
-              :key="item.id"
+              :key="item.id ?? 'racine'"
             >
               <ChevronRightIcon
                 size="xs"

@@ -46,8 +46,8 @@
     "@axiome-apps/atelier-prose": "^0.1.1"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
-    "bun-types": "^1.3.14",
+    "@types/node": "^26.6.11",
+    "bun-types": "^1.4.5",
     "typescript": "6.0.3"
   }
 }

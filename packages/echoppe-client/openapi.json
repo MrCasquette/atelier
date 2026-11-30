@@ -1,5 +1,4 @@
 {
-  "openapi": "3.0.3",
   "info": {
     "title": "Échoppe API",
     "description": "API e-commerce pour artisans français",
@@ -103,6 +102,7 @@
       "description": "Journal d'audit"
     }
   ],
+  "openapi": "3.1.2",
   "paths": {
     "/assets/{id}": {
       "get": {
@@ -535,26 +535,18 @@
                       },
                       "sku": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Référence interne (SKU).",
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Référence interne (SKU).",
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       },
                       "barcode": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Code-barres (EAN/UPC).",
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Code-barres (EAN/UPC).",
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       },
                       "priceHt": {
@@ -563,62 +555,42 @@
                       },
                       "compareAtPriceHt": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Prix barré HT (avant remise), décimal en chaîne.",
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Prix barré HT (avant remise), décimal en chaîne.",
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       },
                       "weight": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Poids en kg, décimal en chaîne.",
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Poids en kg, décimal en chaîne.",
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       },
                       "length": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Longueur en cm, décimal en chaîne.",
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Longueur en cm, décimal en chaîne.",
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       },
                       "width": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Largeur en cm, décimal en chaîne.",
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Largeur en cm, décimal en chaîne.",
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       },
                       "height": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Hauteur en cm, décimal en chaîne.",
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Hauteur en cm, décimal en chaîne.",
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       },
                       "isDefault": {
@@ -735,15 +707,11 @@
                       },
                       "featuredForVariant": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "format": "uuid",
-                            "description": "UUID de la variante pour laquelle ce média est mis en avant.",
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "format": "uuid",
+                        "description": "UUID de la variante pour laquelle ce média est mis en avant.",
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       }
                     },
@@ -3572,14 +3540,10 @@
                   },
                   "phone": {
                     "nullable": true,
-                    "anyOf": [
-                      {
-                        "maxLength": 20,
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
+                    "maxLength": 20,
+                    "type": [
+                      "string",
+                      "null"
                     ]
                   },
                   "marketingOptin": {
@@ -3604,14 +3568,10 @@
                   },
                   "phone": {
                     "nullable": true,
-                    "anyOf": [
-                      {
-                        "maxLength": 20,
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
+                    "maxLength": 20,
+                    "type": [
+                      "string",
+                      "null"
                     ]
                   },
                   "marketingOptin": {
@@ -3636,14 +3596,10 @@
                   },
                   "phone": {
                     "nullable": true,
-                    "anyOf": [
-                      {
-                        "maxLength": 20,
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
+                    "maxLength": 20,
+                    "type": [
+                      "string",
+                      "null"
                     ]
                   },
                   "marketingOptin": {
@@ -5462,14 +5418,10 @@
           },
           "label": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Libellé personnalisé (ex. « Domicile »).",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Libellé personnalisé (ex. « Domicile »).",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "firstName": {
@@ -5482,14 +5434,10 @@
           },
           "company": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Société (optionnel).",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Société (optionnel).",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "street": {
@@ -5498,14 +5446,10 @@
           },
           "street2": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Complément d'adresse.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Complément d'adresse.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "postalCode": {
@@ -5542,14 +5486,10 @@
           },
           "phone": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Téléphone de contact pour la livraison.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Téléphone de contact pour la livraison.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "isDefault": {
@@ -5593,14 +5533,10 @@
             },
             "label": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "description": "Libellé personnalisé (ex. « Domicile »).",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
+              "description": "Libellé personnalisé (ex. « Domicile »).",
+              "type": [
+                "string",
+                "null"
               ]
             },
             "firstName": {
@@ -5613,14 +5549,10 @@
             },
             "company": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "description": "Société (optionnel).",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
+              "description": "Société (optionnel).",
+              "type": [
+                "string",
+                "null"
               ]
             },
             "street": {
@@ -5629,14 +5561,10 @@
             },
             "street2": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "description": "Complément d'adresse.",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
+              "description": "Complément d'adresse.",
+              "type": [
+                "string",
+                "null"
               ]
             },
             "postalCode": {
@@ -5673,14 +5601,10 @@
             },
             "phone": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "description": "Téléphone de contact pour la livraison.",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
+              "description": "Téléphone de contact pour la livraison.",
+              "type": [
+                "string",
+                "null"
               ]
             },
             "isDefault": {
@@ -5706,14 +5630,10 @@
         "properties": {
           "id": {
             "description": "UUID du panier, ou null si aucun panier actif.",
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "status": {
@@ -5762,14 +5682,10 @@
                     },
                     "sku": {
                       "nullable": true,
-                      "anyOf": [
-                        {
-                          "description": "Référence interne (SKU).",
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
+                      "description": "Référence interne (SKU).",
+                      "type": [
+                        "string",
+                        "null"
                       ]
                     },
                     "priceHt": {
@@ -5778,14 +5694,10 @@
                     },
                     "compareAtPriceHt": {
                       "nullable": true,
-                      "anyOf": [
-                        {
-                          "description": "Prix HT barré (avant remise), ou null. Décimal en chaîne.",
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
+                      "description": "Prix HT barré (avant remise), ou null. Décimal en chaîne.",
+                      "type": [
+                        "string",
+                        "null"
                       ]
                     },
                     "optionValues": {
@@ -5834,15 +5746,11 @@
                         },
                         "featuredImage": {
                           "nullable": true,
-                          "anyOf": [
-                            {
-                              "format": "uuid",
-                              "description": "UUID du média mis en avant.",
-                              "type": "string"
-                            },
-                            {
-                              "type": "null"
-                            }
+                          "format": "uuid",
+                          "description": "UUID du média mis en avant.",
+                          "type": [
+                            "string",
+                            "null"
                           ]
                         }
                       }
@@ -5888,12 +5796,8 @@
                   "description": "Date d’ajout au panier.",
                   "anyOf": [
                     {
-                      "description": "Date d’ajout au panier.",
-                      "type": "Date"
-                    },
-                    {
-                      "format": "date-time",
-                      "type": "string"
+                      "type": "string",
+                      "format": "date-time"
                     },
                     {
                       "format": "date",
@@ -5921,11 +5825,8 @@
               {
                 "anyOf": [
                   {
-                    "type": "Date"
-                  },
-                  {
-                    "format": "date-time",
-                    "type": "string"
+                    "type": "string",
+                    "format": "date-time"
                   },
                   {
                     "format": "date",
@@ -5947,11 +5848,8 @@
               {
                 "anyOf": [
                   {
-                    "type": "Date"
-                  },
-                  {
-                    "format": "date-time",
-                    "type": "string"
+                    "type": "string",
+                    "format": "date-time"
                   },
                   {
                     "format": "date",
@@ -6019,40 +5917,28 @@
           },
           "description": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Description de la catégorie.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Description de la catégorie.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "parent": {
             "nullable": true,
-            "anyOf": [
-              {
-                "format": "uuid",
-                "description": "UUID de la catégorie parente (arborescence).",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "format": "uuid",
+            "description": "UUID de la catégorie parente (arborescence).",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "image": {
             "nullable": true,
-            "anyOf": [
-              {
-                "format": "uuid",
-                "description": "UUID du média illustrant la catégorie.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "format": "uuid",
+            "description": "UUID du média illustrant la catégorie.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "sortOrder": {
@@ -6096,40 +5982,28 @@
             },
             "description": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "description": "Description de la catégorie.",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
+              "description": "Description de la catégorie.",
+              "type": [
+                "string",
+                "null"
               ]
             },
             "parent": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "format": "uuid",
-                  "description": "UUID de la catégorie parente (arborescence).",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
+              "format": "uuid",
+              "description": "UUID de la catégorie parente (arborescence).",
+              "type": [
+                "string",
+                "null"
               ]
             },
             "image": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "format": "uuid",
-                  "description": "UUID du média illustrant la catégorie.",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
+              "format": "uuid",
+              "description": "UUID du média illustrant la catégorie.",
+              "type": [
+                "string",
+                "null"
               ]
             },
             "sortOrder": {
@@ -6201,27 +6075,19 @@
           },
           "description": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Description de la collection.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Description de la collection.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "image": {
             "nullable": true,
-            "anyOf": [
-              {
-                "format": "uuid",
-                "description": "UUID du média illustrant la collection.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "format": "uuid",
+            "description": "UUID du média illustrant la collection.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "isVisible": {
@@ -6232,12 +6098,8 @@
             "description": "Date de création.",
             "anyOf": [
               {
-                "description": "Date de création.",
-                "type": "Date"
-              },
-              {
-                "format": "date-time",
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               {
                 "format": "date",
@@ -6287,27 +6149,19 @@
                 },
                 "description": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Description de la collection.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Description de la collection.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "image": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "format": "uuid",
-                      "description": "UUID du média illustrant la collection.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "format": "uuid",
+                  "description": "UUID du média illustrant la collection.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "isVisible": {
@@ -6318,12 +6172,8 @@
                   "description": "Date de création.",
                   "anyOf": [
                     {
-                      "description": "Date de création.",
-                      "type": "Date"
-                    },
-                    {
-                      "format": "date-time",
-                      "type": "string"
+                      "type": "string",
+                      "format": "date-time"
                     },
                     {
                       "format": "date",
@@ -6438,14 +6288,10 @@
               },
               "phone": {
                 "nullable": true,
-                "anyOf": [
-                  {
-                    "description": "Numéro de téléphone.",
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
+                "description": "Numéro de téléphone.",
+                "type": [
+                  "string",
+                  "null"
                 ]
               },
               "emailVerified": {
@@ -6526,172 +6372,49 @@
                     "type": "string"
                   },
                   "resource": {
-                    "description": "Ressource concernée par la faute",
-                    "anyOf": [
-                      {
-                        "const": "media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "folder",
-                        "type": "string"
-                      },
-                      {
-                        "const": "file",
-                        "type": "string"
-                      },
-                      {
-                        "const": "user",
-                        "type": "string"
-                      },
-                      {
-                        "const": "role",
-                        "type": "string"
-                      },
-                      {
-                        "const": "permission",
-                        "type": "string"
-                      },
-                      {
-                        "const": "api_key",
-                        "type": "string"
-                      },
-                      {
-                        "const": "session",
-                        "type": "string"
-                      },
-                      {
-                        "const": "email_template",
-                        "type": "string"
-                      },
-                      {
-                        "const": "communication_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity_row",
-                        "type": "string"
-                      },
-                      {
-                        "const": "site",
-                        "type": "string"
-                      },
-                      {
-                        "const": "legal_entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "country",
-                        "type": "string"
-                      },
-                      {
-                        "const": "menu",
-                        "type": "string"
-                      },
-                      {
-                        "const": "page",
-                        "type": "string"
-                      },
-                      {
-                        "const": "section",
-                        "type": "string"
-                      },
-                      {
-                        "const": "definition",
-                        "type": "string"
-                      },
-                      {
-                        "const": "reference_target",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "category",
-                        "type": "string"
-                      },
-                      {
-                        "const": "collection",
-                        "type": "string"
-                      },
-                      {
-                        "const": "variant",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option_value",
-                        "type": "string"
-                      },
-                      {
-                        "const": "personalization_field",
-                        "type": "string"
-                      },
-                      {
-                        "const": "tax_rate",
-                        "type": "string"
-                      },
-                      {
-                        "const": "order",
-                        "type": "string"
-                      },
-                      {
-                        "const": "invoice",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart_item",
-                        "type": "string"
-                      },
-                      {
-                        "const": "wishlist",
-                        "type": "string"
-                      },
-                      {
-                        "const": "customer",
-                        "type": "string"
-                      },
-                      {
-                        "const": "address",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "shipping_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "stock",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "media",
+                      "folder",
+                      "file",
+                      "user",
+                      "role",
+                      "permission",
+                      "api_key",
+                      "session",
+                      "email_template",
+                      "communication_provider",
+                      "entity",
+                      "entity_row",
+                      "site",
+                      "legal_entity",
+                      "country",
+                      "menu",
+                      "page",
+                      "section",
+                      "definition",
+                      "reference_target",
+                      "product",
+                      "product_media",
+                      "product_option",
+                      "category",
+                      "collection",
+                      "variant",
+                      "option",
+                      "option_value",
+                      "personalization_field",
+                      "tax_rate",
+                      "order",
+                      "invoice",
+                      "cart",
+                      "cart_item",
+                      "wishlist",
+                      "customer",
+                      "address",
+                      "payment",
+                      "payment_provider",
+                      "shipping_provider",
+                      "stock"
                     ]
                   }
                 }
@@ -6709,172 +6432,49 @@
                     "type": "string"
                   },
                   "resource": {
-                    "description": "Ressource concernée par la faute",
-                    "anyOf": [
-                      {
-                        "const": "media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "folder",
-                        "type": "string"
-                      },
-                      {
-                        "const": "file",
-                        "type": "string"
-                      },
-                      {
-                        "const": "user",
-                        "type": "string"
-                      },
-                      {
-                        "const": "role",
-                        "type": "string"
-                      },
-                      {
-                        "const": "permission",
-                        "type": "string"
-                      },
-                      {
-                        "const": "api_key",
-                        "type": "string"
-                      },
-                      {
-                        "const": "session",
-                        "type": "string"
-                      },
-                      {
-                        "const": "email_template",
-                        "type": "string"
-                      },
-                      {
-                        "const": "communication_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity_row",
-                        "type": "string"
-                      },
-                      {
-                        "const": "site",
-                        "type": "string"
-                      },
-                      {
-                        "const": "legal_entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "country",
-                        "type": "string"
-                      },
-                      {
-                        "const": "menu",
-                        "type": "string"
-                      },
-                      {
-                        "const": "page",
-                        "type": "string"
-                      },
-                      {
-                        "const": "section",
-                        "type": "string"
-                      },
-                      {
-                        "const": "definition",
-                        "type": "string"
-                      },
-                      {
-                        "const": "reference_target",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "category",
-                        "type": "string"
-                      },
-                      {
-                        "const": "collection",
-                        "type": "string"
-                      },
-                      {
-                        "const": "variant",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option_value",
-                        "type": "string"
-                      },
-                      {
-                        "const": "personalization_field",
-                        "type": "string"
-                      },
-                      {
-                        "const": "tax_rate",
-                        "type": "string"
-                      },
-                      {
-                        "const": "order",
-                        "type": "string"
-                      },
-                      {
-                        "const": "invoice",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart_item",
-                        "type": "string"
-                      },
-                      {
-                        "const": "wishlist",
-                        "type": "string"
-                      },
-                      {
-                        "const": "customer",
-                        "type": "string"
-                      },
-                      {
-                        "const": "address",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "shipping_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "stock",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "media",
+                      "folder",
+                      "file",
+                      "user",
+                      "role",
+                      "permission",
+                      "api_key",
+                      "session",
+                      "email_template",
+                      "communication_provider",
+                      "entity",
+                      "entity_row",
+                      "site",
+                      "legal_entity",
+                      "country",
+                      "menu",
+                      "page",
+                      "section",
+                      "definition",
+                      "reference_target",
+                      "product",
+                      "product_media",
+                      "product_option",
+                      "category",
+                      "collection",
+                      "variant",
+                      "option",
+                      "option_value",
+                      "personalization_field",
+                      "tax_rate",
+                      "order",
+                      "invoice",
+                      "cart",
+                      "cart_item",
+                      "wishlist",
+                      "customer",
+                      "address",
+                      "payment",
+                      "payment_provider",
+                      "shipping_provider",
+                      "stock"
                     ]
                   },
                   "field": {
@@ -6895,341 +6495,95 @@
                     "type": "string"
                   },
                   "resource": {
-                    "description": "Ressource concernée par la faute",
-                    "anyOf": [
-                      {
-                        "const": "media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "folder",
-                        "type": "string"
-                      },
-                      {
-                        "const": "file",
-                        "type": "string"
-                      },
-                      {
-                        "const": "user",
-                        "type": "string"
-                      },
-                      {
-                        "const": "role",
-                        "type": "string"
-                      },
-                      {
-                        "const": "permission",
-                        "type": "string"
-                      },
-                      {
-                        "const": "api_key",
-                        "type": "string"
-                      },
-                      {
-                        "const": "session",
-                        "type": "string"
-                      },
-                      {
-                        "const": "email_template",
-                        "type": "string"
-                      },
-                      {
-                        "const": "communication_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity_row",
-                        "type": "string"
-                      },
-                      {
-                        "const": "site",
-                        "type": "string"
-                      },
-                      {
-                        "const": "legal_entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "country",
-                        "type": "string"
-                      },
-                      {
-                        "const": "menu",
-                        "type": "string"
-                      },
-                      {
-                        "const": "page",
-                        "type": "string"
-                      },
-                      {
-                        "const": "section",
-                        "type": "string"
-                      },
-                      {
-                        "const": "definition",
-                        "type": "string"
-                      },
-                      {
-                        "const": "reference_target",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "category",
-                        "type": "string"
-                      },
-                      {
-                        "const": "collection",
-                        "type": "string"
-                      },
-                      {
-                        "const": "variant",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option_value",
-                        "type": "string"
-                      },
-                      {
-                        "const": "personalization_field",
-                        "type": "string"
-                      },
-                      {
-                        "const": "tax_rate",
-                        "type": "string"
-                      },
-                      {
-                        "const": "order",
-                        "type": "string"
-                      },
-                      {
-                        "const": "invoice",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart_item",
-                        "type": "string"
-                      },
-                      {
-                        "const": "wishlist",
-                        "type": "string"
-                      },
-                      {
-                        "const": "customer",
-                        "type": "string"
-                      },
-                      {
-                        "const": "address",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "shipping_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "stock",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "media",
+                      "folder",
+                      "file",
+                      "user",
+                      "role",
+                      "permission",
+                      "api_key",
+                      "session",
+                      "email_template",
+                      "communication_provider",
+                      "entity",
+                      "entity_row",
+                      "site",
+                      "legal_entity",
+                      "country",
+                      "menu",
+                      "page",
+                      "section",
+                      "definition",
+                      "reference_target",
+                      "product",
+                      "product_media",
+                      "product_option",
+                      "category",
+                      "collection",
+                      "variant",
+                      "option",
+                      "option_value",
+                      "personalization_field",
+                      "tax_rate",
+                      "order",
+                      "invoice",
+                      "cart",
+                      "cart_item",
+                      "wishlist",
+                      "customer",
+                      "address",
+                      "payment",
+                      "payment_provider",
+                      "shipping_provider",
+                      "stock"
                     ]
                   },
                   "usedBy": {
-                    "description": "Ressource concernée par la faute",
-                    "anyOf": [
-                      {
-                        "const": "media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "folder",
-                        "type": "string"
-                      },
-                      {
-                        "const": "file",
-                        "type": "string"
-                      },
-                      {
-                        "const": "user",
-                        "type": "string"
-                      },
-                      {
-                        "const": "role",
-                        "type": "string"
-                      },
-                      {
-                        "const": "permission",
-                        "type": "string"
-                      },
-                      {
-                        "const": "api_key",
-                        "type": "string"
-                      },
-                      {
-                        "const": "session",
-                        "type": "string"
-                      },
-                      {
-                        "const": "email_template",
-                        "type": "string"
-                      },
-                      {
-                        "const": "communication_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity_row",
-                        "type": "string"
-                      },
-                      {
-                        "const": "site",
-                        "type": "string"
-                      },
-                      {
-                        "const": "legal_entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "country",
-                        "type": "string"
-                      },
-                      {
-                        "const": "menu",
-                        "type": "string"
-                      },
-                      {
-                        "const": "page",
-                        "type": "string"
-                      },
-                      {
-                        "const": "section",
-                        "type": "string"
-                      },
-                      {
-                        "const": "definition",
-                        "type": "string"
-                      },
-                      {
-                        "const": "reference_target",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "category",
-                        "type": "string"
-                      },
-                      {
-                        "const": "collection",
-                        "type": "string"
-                      },
-                      {
-                        "const": "variant",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option_value",
-                        "type": "string"
-                      },
-                      {
-                        "const": "personalization_field",
-                        "type": "string"
-                      },
-                      {
-                        "const": "tax_rate",
-                        "type": "string"
-                      },
-                      {
-                        "const": "order",
-                        "type": "string"
-                      },
-                      {
-                        "const": "invoice",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart_item",
-                        "type": "string"
-                      },
-                      {
-                        "const": "wishlist",
-                        "type": "string"
-                      },
-                      {
-                        "const": "customer",
-                        "type": "string"
-                      },
-                      {
-                        "const": "address",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "shipping_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "stock",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "media",
+                      "folder",
+                      "file",
+                      "user",
+                      "role",
+                      "permission",
+                      "api_key",
+                      "session",
+                      "email_template",
+                      "communication_provider",
+                      "entity",
+                      "entity_row",
+                      "site",
+                      "legal_entity",
+                      "country",
+                      "menu",
+                      "page",
+                      "section",
+                      "definition",
+                      "reference_target",
+                      "product",
+                      "product_media",
+                      "product_option",
+                      "category",
+                      "collection",
+                      "variant",
+                      "option",
+                      "option_value",
+                      "personalization_field",
+                      "tax_rate",
+                      "order",
+                      "invoice",
+                      "cart",
+                      "cart_item",
+                      "wishlist",
+                      "customer",
+                      "address",
+                      "payment",
+                      "payment_provider",
+                      "shipping_provider",
+                      "stock"
                     ]
                   }
                 }
@@ -7248,172 +6602,49 @@
                     "type": "string"
                   },
                   "resource": {
-                    "description": "Ressource concernée par la faute",
-                    "anyOf": [
-                      {
-                        "const": "media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "folder",
-                        "type": "string"
-                      },
-                      {
-                        "const": "file",
-                        "type": "string"
-                      },
-                      {
-                        "const": "user",
-                        "type": "string"
-                      },
-                      {
-                        "const": "role",
-                        "type": "string"
-                      },
-                      {
-                        "const": "permission",
-                        "type": "string"
-                      },
-                      {
-                        "const": "api_key",
-                        "type": "string"
-                      },
-                      {
-                        "const": "session",
-                        "type": "string"
-                      },
-                      {
-                        "const": "email_template",
-                        "type": "string"
-                      },
-                      {
-                        "const": "communication_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity_row",
-                        "type": "string"
-                      },
-                      {
-                        "const": "site",
-                        "type": "string"
-                      },
-                      {
-                        "const": "legal_entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "country",
-                        "type": "string"
-                      },
-                      {
-                        "const": "menu",
-                        "type": "string"
-                      },
-                      {
-                        "const": "page",
-                        "type": "string"
-                      },
-                      {
-                        "const": "section",
-                        "type": "string"
-                      },
-                      {
-                        "const": "definition",
-                        "type": "string"
-                      },
-                      {
-                        "const": "reference_target",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "category",
-                        "type": "string"
-                      },
-                      {
-                        "const": "collection",
-                        "type": "string"
-                      },
-                      {
-                        "const": "variant",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option_value",
-                        "type": "string"
-                      },
-                      {
-                        "const": "personalization_field",
-                        "type": "string"
-                      },
-                      {
-                        "const": "tax_rate",
-                        "type": "string"
-                      },
-                      {
-                        "const": "order",
-                        "type": "string"
-                      },
-                      {
-                        "const": "invoice",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart_item",
-                        "type": "string"
-                      },
-                      {
-                        "const": "wishlist",
-                        "type": "string"
-                      },
-                      {
-                        "const": "customer",
-                        "type": "string"
-                      },
-                      {
-                        "const": "address",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "shipping_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "stock",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "media",
+                      "folder",
+                      "file",
+                      "user",
+                      "role",
+                      "permission",
+                      "api_key",
+                      "session",
+                      "email_template",
+                      "communication_provider",
+                      "entity",
+                      "entity_row",
+                      "site",
+                      "legal_entity",
+                      "country",
+                      "menu",
+                      "page",
+                      "section",
+                      "definition",
+                      "reference_target",
+                      "product",
+                      "product_media",
+                      "product_option",
+                      "category",
+                      "collection",
+                      "variant",
+                      "option",
+                      "option_value",
+                      "personalization_field",
+                      "tax_rate",
+                      "order",
+                      "invoice",
+                      "cart",
+                      "cart_item",
+                      "wishlist",
+                      "customer",
+                      "address",
+                      "payment",
+                      "payment_provider",
+                      "shipping_provider",
+                      "stock"
                     ]
                   },
                   "current": {
@@ -7516,172 +6747,49 @@
                     "type": "string"
                   },
                   "resource": {
-                    "description": "Ressource concernée par la faute",
-                    "anyOf": [
-                      {
-                        "const": "media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "folder",
-                        "type": "string"
-                      },
-                      {
-                        "const": "file",
-                        "type": "string"
-                      },
-                      {
-                        "const": "user",
-                        "type": "string"
-                      },
-                      {
-                        "const": "role",
-                        "type": "string"
-                      },
-                      {
-                        "const": "permission",
-                        "type": "string"
-                      },
-                      {
-                        "const": "api_key",
-                        "type": "string"
-                      },
-                      {
-                        "const": "session",
-                        "type": "string"
-                      },
-                      {
-                        "const": "email_template",
-                        "type": "string"
-                      },
-                      {
-                        "const": "communication_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity_row",
-                        "type": "string"
-                      },
-                      {
-                        "const": "site",
-                        "type": "string"
-                      },
-                      {
-                        "const": "legal_entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "country",
-                        "type": "string"
-                      },
-                      {
-                        "const": "menu",
-                        "type": "string"
-                      },
-                      {
-                        "const": "page",
-                        "type": "string"
-                      },
-                      {
-                        "const": "section",
-                        "type": "string"
-                      },
-                      {
-                        "const": "definition",
-                        "type": "string"
-                      },
-                      {
-                        "const": "reference_target",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "category",
-                        "type": "string"
-                      },
-                      {
-                        "const": "collection",
-                        "type": "string"
-                      },
-                      {
-                        "const": "variant",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option_value",
-                        "type": "string"
-                      },
-                      {
-                        "const": "personalization_field",
-                        "type": "string"
-                      },
-                      {
-                        "const": "tax_rate",
-                        "type": "string"
-                      },
-                      {
-                        "const": "order",
-                        "type": "string"
-                      },
-                      {
-                        "const": "invoice",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart_item",
-                        "type": "string"
-                      },
-                      {
-                        "const": "wishlist",
-                        "type": "string"
-                      },
-                      {
-                        "const": "customer",
-                        "type": "string"
-                      },
-                      {
-                        "const": "address",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "shipping_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "stock",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "media",
+                      "folder",
+                      "file",
+                      "user",
+                      "role",
+                      "permission",
+                      "api_key",
+                      "session",
+                      "email_template",
+                      "communication_provider",
+                      "entity",
+                      "entity_row",
+                      "site",
+                      "legal_entity",
+                      "country",
+                      "menu",
+                      "page",
+                      "section",
+                      "definition",
+                      "reference_target",
+                      "product",
+                      "product_media",
+                      "product_option",
+                      "category",
+                      "collection",
+                      "variant",
+                      "option",
+                      "option_value",
+                      "personalization_field",
+                      "tax_rate",
+                      "order",
+                      "invoice",
+                      "cart",
+                      "cart_item",
+                      "wishlist",
+                      "customer",
+                      "address",
+                      "payment",
+                      "payment_provider",
+                      "shipping_provider",
+                      "stock"
                     ]
                   }
                 }
@@ -7734,16 +6842,10 @@
                     "type": "string"
                   },
                   "requires": {
-                    "description": "Rang exigé pour cet acte",
-                    "anyOf": [
-                      {
-                        "const": "owner",
-                        "type": "string"
-                      },
-                      {
-                        "const": "first_rank",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "owner",
+                      "first_rank"
                     ]
                   },
                   "grants": {
@@ -7778,19 +6880,11 @@
                           "type": "string"
                         },
                         "reason": {
-                          "anyOf": [
-                            {
-                              "const": "not_held",
-                              "type": "string"
-                            },
-                            {
-                              "const": "rank_bound",
-                              "type": "string"
-                            },
-                            {
-                              "const": "self_only_widened",
-                              "type": "string"
-                            }
+                          "type": "string",
+                          "enum": [
+                            "not_held",
+                            "rank_bound",
+                            "self_only_widened"
                           ]
                         }
                       }
@@ -7810,172 +6904,49 @@
                     "type": "string"
                   },
                   "resource": {
-                    "description": "Ressource concernée par la faute",
-                    "anyOf": [
-                      {
-                        "const": "media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "folder",
-                        "type": "string"
-                      },
-                      {
-                        "const": "file",
-                        "type": "string"
-                      },
-                      {
-                        "const": "user",
-                        "type": "string"
-                      },
-                      {
-                        "const": "role",
-                        "type": "string"
-                      },
-                      {
-                        "const": "permission",
-                        "type": "string"
-                      },
-                      {
-                        "const": "api_key",
-                        "type": "string"
-                      },
-                      {
-                        "const": "session",
-                        "type": "string"
-                      },
-                      {
-                        "const": "email_template",
-                        "type": "string"
-                      },
-                      {
-                        "const": "communication_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity_row",
-                        "type": "string"
-                      },
-                      {
-                        "const": "site",
-                        "type": "string"
-                      },
-                      {
-                        "const": "legal_entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "country",
-                        "type": "string"
-                      },
-                      {
-                        "const": "menu",
-                        "type": "string"
-                      },
-                      {
-                        "const": "page",
-                        "type": "string"
-                      },
-                      {
-                        "const": "section",
-                        "type": "string"
-                      },
-                      {
-                        "const": "definition",
-                        "type": "string"
-                      },
-                      {
-                        "const": "reference_target",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "category",
-                        "type": "string"
-                      },
-                      {
-                        "const": "collection",
-                        "type": "string"
-                      },
-                      {
-                        "const": "variant",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option_value",
-                        "type": "string"
-                      },
-                      {
-                        "const": "personalization_field",
-                        "type": "string"
-                      },
-                      {
-                        "const": "tax_rate",
-                        "type": "string"
-                      },
-                      {
-                        "const": "order",
-                        "type": "string"
-                      },
-                      {
-                        "const": "invoice",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart_item",
-                        "type": "string"
-                      },
-                      {
-                        "const": "wishlist",
-                        "type": "string"
-                      },
-                      {
-                        "const": "customer",
-                        "type": "string"
-                      },
-                      {
-                        "const": "address",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "shipping_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "stock",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "media",
+                      "folder",
+                      "file",
+                      "user",
+                      "role",
+                      "permission",
+                      "api_key",
+                      "session",
+                      "email_template",
+                      "communication_provider",
+                      "entity",
+                      "entity_row",
+                      "site",
+                      "legal_entity",
+                      "country",
+                      "menu",
+                      "page",
+                      "section",
+                      "definition",
+                      "reference_target",
+                      "product",
+                      "product_media",
+                      "product_option",
+                      "category",
+                      "collection",
+                      "variant",
+                      "option",
+                      "option_value",
+                      "personalization_field",
+                      "tax_rate",
+                      "order",
+                      "invoice",
+                      "cart",
+                      "cart_item",
+                      "wishlist",
+                      "customer",
+                      "address",
+                      "payment",
+                      "payment_provider",
+                      "shipping_provider",
+                      "stock"
                     ]
                   }
                 }
@@ -8012,19 +6983,11 @@
                     "type": "string"
                   },
                   "reason": {
-                    "anyOf": [
-                      {
-                        "const": "unknown",
-                        "type": "string"
-                      },
-                      {
-                        "const": "required",
-                        "type": "string"
-                      },
-                      {
-                        "const": "too_long",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "unknown",
+                      "required",
+                      "too_long"
                     ]
                   }
                 }
@@ -8041,172 +7004,49 @@
                     "type": "string"
                   },
                   "resource": {
-                    "description": "Ressource concernée par la faute",
-                    "anyOf": [
-                      {
-                        "const": "media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "folder",
-                        "type": "string"
-                      },
-                      {
-                        "const": "file",
-                        "type": "string"
-                      },
-                      {
-                        "const": "user",
-                        "type": "string"
-                      },
-                      {
-                        "const": "role",
-                        "type": "string"
-                      },
-                      {
-                        "const": "permission",
-                        "type": "string"
-                      },
-                      {
-                        "const": "api_key",
-                        "type": "string"
-                      },
-                      {
-                        "const": "session",
-                        "type": "string"
-                      },
-                      {
-                        "const": "email_template",
-                        "type": "string"
-                      },
-                      {
-                        "const": "communication_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "entity_row",
-                        "type": "string"
-                      },
-                      {
-                        "const": "site",
-                        "type": "string"
-                      },
-                      {
-                        "const": "legal_entity",
-                        "type": "string"
-                      },
-                      {
-                        "const": "country",
-                        "type": "string"
-                      },
-                      {
-                        "const": "menu",
-                        "type": "string"
-                      },
-                      {
-                        "const": "page",
-                        "type": "string"
-                      },
-                      {
-                        "const": "section",
-                        "type": "string"
-                      },
-                      {
-                        "const": "definition",
-                        "type": "string"
-                      },
-                      {
-                        "const": "reference_target",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_media",
-                        "type": "string"
-                      },
-                      {
-                        "const": "product_option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "category",
-                        "type": "string"
-                      },
-                      {
-                        "const": "collection",
-                        "type": "string"
-                      },
-                      {
-                        "const": "variant",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option",
-                        "type": "string"
-                      },
-                      {
-                        "const": "option_value",
-                        "type": "string"
-                      },
-                      {
-                        "const": "personalization_field",
-                        "type": "string"
-                      },
-                      {
-                        "const": "tax_rate",
-                        "type": "string"
-                      },
-                      {
-                        "const": "order",
-                        "type": "string"
-                      },
-                      {
-                        "const": "invoice",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart",
-                        "type": "string"
-                      },
-                      {
-                        "const": "cart_item",
-                        "type": "string"
-                      },
-                      {
-                        "const": "wishlist",
-                        "type": "string"
-                      },
-                      {
-                        "const": "customer",
-                        "type": "string"
-                      },
-                      {
-                        "const": "address",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment",
-                        "type": "string"
-                      },
-                      {
-                        "const": "payment_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "shipping_provider",
-                        "type": "string"
-                      },
-                      {
-                        "const": "stock",
-                        "type": "string"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "media",
+                      "folder",
+                      "file",
+                      "user",
+                      "role",
+                      "permission",
+                      "api_key",
+                      "session",
+                      "email_template",
+                      "communication_provider",
+                      "entity",
+                      "entity_row",
+                      "site",
+                      "legal_entity",
+                      "country",
+                      "menu",
+                      "page",
+                      "section",
+                      "definition",
+                      "reference_target",
+                      "product",
+                      "product_media",
+                      "product_option",
+                      "category",
+                      "collection",
+                      "variant",
+                      "option",
+                      "option_value",
+                      "personalization_field",
+                      "tax_rate",
+                      "order",
+                      "invoice",
+                      "cart",
+                      "cart_item",
+                      "wishlist",
+                      "customer",
+                      "address",
+                      "payment",
+                      "payment_provider",
+                      "shipping_provider",
+                      "stock"
                     ]
                   }
                 }
@@ -8232,19 +7072,11 @@
                       ],
                       "properties": {
                         "kind": {
-                          "anyOf": [
-                            {
-                              "const": "recreate_table",
-                              "type": "string"
-                            },
-                            {
-                              "const": "drop_column",
-                              "type": "string"
-                            },
-                            {
-                              "const": "drop_table",
-                              "type": "string"
-                            }
+                          "type": "string",
+                          "enum": [
+                            "recreate_table",
+                            "drop_column",
+                            "drop_table"
                           ]
                         },
                         "target": {
@@ -8311,31 +7143,14 @@
                           "type": "string"
                         },
                         "reason": {
-                          "anyOf": [
-                            {
-                              "const": "required",
-                              "type": "string"
-                            },
-                            {
-                              "const": "type",
-                              "type": "string"
-                            },
-                            {
-                              "const": "not_allowed",
-                              "type": "string"
-                            },
-                            {
-                              "const": "too_small",
-                              "type": "string"
-                            },
-                            {
-                              "const": "too_large",
-                              "type": "string"
-                            },
-                            {
-                              "const": "format",
-                              "type": "string"
-                            }
+                          "type": "string",
+                          "enum": [
+                            "required",
+                            "type",
+                            "not_allowed",
+                            "too_small",
+                            "too_large",
+                            "format"
                           ]
                         }
                       }
@@ -8379,39 +7194,16 @@
                           "type": "string"
                         },
                         "reason": {
-                          "anyOf": [
-                            {
-                              "const": "duplicate_field",
-                              "type": "string"
-                            },
-                            {
-                              "const": "unknown_component",
-                              "type": "string"
-                            },
-                            {
-                              "const": "circular_component",
-                              "type": "string"
-                            },
-                            {
-                              "const": "invalid_name",
-                              "type": "string"
-                            },
-                            {
-                              "const": "name_mismatch",
-                              "type": "string"
-                            },
-                            {
-                              "const": "link_cardinality",
-                              "type": "string"
-                            },
-                            {
-                              "const": "link_unknown_field",
-                              "type": "string"
-                            },
-                            {
-                              "const": "link_field_type",
-                              "type": "string"
-                            }
+                          "type": "string",
+                          "enum": [
+                            "duplicate_field",
+                            "unknown_component",
+                            "circular_component",
+                            "invalid_name",
+                            "name_mismatch",
+                            "link_cardinality",
+                            "link_unknown_field",
+                            "link_field_type"
                           ]
                         }
                       }
@@ -8599,327 +7391,235 @@
         "properties": {
           "site": {
             "nullable": true,
-            "anyOf": [
-              {
-                "type": "object",
-                "required": [
-                  "id",
-                  "name",
-                  "logo",
-                  "url",
-                  "description",
-                  "publicEmail",
-                  "publicPhone",
-                  "publisherName",
-                  "hostName",
-                  "hostAddress",
-                  "hostPhone"
-                ],
-                "properties": {
-                  "id": {
-                    "format": "uuid",
-                    "description": "Identifiant unique de la fiche site.",
-                    "type": "string"
-                  },
-                  "name": {
-                    "description": "Nom du site.",
-                    "type": "string"
-                  },
-                  "logo": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "format": "uuid",
-                        "description": "UUID du média du logo.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "url": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "URL publique du site.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "description": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Description courte du site.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "publicEmail": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "E-mail de contact public.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "publicPhone": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Téléphone de contact public.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "publisherName": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Nom du directeur de la publication.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "hostName": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Nom de l'hébergeur du site.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "hostAddress": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Adresse de l'hébergeur.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "hostPhone": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Téléphone de l'hébergeur.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                },
-                "$id": "#/components/schemas/Site"
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "id",
+              "name",
+              "logo",
+              "url",
+              "description",
+              "publicEmail",
+              "publicPhone",
+              "publisherName",
+              "hostName",
+              "hostAddress",
+              "hostPhone"
+            ],
+            "properties": {
+              "id": {
+                "format": "uuid",
+                "description": "Identifiant unique de la fiche site.",
+                "type": "string"
               },
-              {
-                "type": "null"
+              "name": {
+                "description": "Nom du site.",
+                "type": "string"
+              },
+              "logo": {
+                "nullable": true,
+                "format": "uuid",
+                "description": "UUID du média du logo.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "nullable": true,
+                "description": "URL publique du site.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "nullable": true,
+                "description": "Description courte du site.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publicEmail": {
+                "nullable": true,
+                "description": "E-mail de contact public.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publicPhone": {
+                "nullable": true,
+                "description": "Téléphone de contact public.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publisherName": {
+                "nullable": true,
+                "description": "Nom du directeur de la publication.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hostName": {
+                "nullable": true,
+                "description": "Nom de l'hébergeur du site.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hostAddress": {
+                "nullable": true,
+                "description": "Adresse de l'hébergeur.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hostPhone": {
+                "nullable": true,
+                "description": "Téléphone de l'hébergeur.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
-            ]
+            },
+            "$id": "#/components/schemas/Site"
           },
           "legal": {
             "nullable": true,
-            "anyOf": [
-              {
-                "type": "object",
-                "required": [
-                  "id",
-                  "name",
-                  "legalForm",
-                  "siren",
-                  "siret",
-                  "tvaIntra",
-                  "rcsCity",
-                  "shareCapital",
-                  "street",
-                  "street2",
-                  "postalCode",
-                  "city",
-                  "country"
-                ],
-                "properties": {
-                  "id": {
-                    "format": "uuid",
-                    "description": "Identifiant unique de l'entité légale.",
-                    "type": "string"
-                  },
-                  "name": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Raison sociale, ou prénom et nom.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "legalForm": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Forme juridique (ex. « SASU », « AE »).",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "siren": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Numéro SIREN (9 chiffres).",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "siret": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Numéro SIRET (14 chiffres).",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "tvaIntra": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Numéro de TVA intracommunautaire.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "rcsCity": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Ville d'immatriculation au RCS.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "shareCapital": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Capital social, décimal en chaîne.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "street": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Rue et numéro du siège.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "street2": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Complément d'adresse.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "postalCode": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Code postal.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "city": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Ville.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "country": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "format": "uuid",
-                        "description": "UUID du pays du siège.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                },
-                "$id": "#/components/schemas/LegalEntity"
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "id",
+              "name",
+              "legalForm",
+              "siren",
+              "siret",
+              "tvaIntra",
+              "rcsCity",
+              "shareCapital",
+              "street",
+              "street2",
+              "postalCode",
+              "city",
+              "country"
+            ],
+            "properties": {
+              "id": {
+                "format": "uuid",
+                "description": "Identifiant unique de l'entité légale.",
+                "type": "string"
               },
-              {
-                "type": "null"
+              "name": {
+                "nullable": true,
+                "description": "Raison sociale, ou prénom et nom.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "legalForm": {
+                "nullable": true,
+                "description": "Forme juridique (ex. « SASU », « AE »).",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "siren": {
+                "nullable": true,
+                "description": "Numéro SIREN (9 chiffres).",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "siret": {
+                "nullable": true,
+                "description": "Numéro SIRET (14 chiffres).",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tvaIntra": {
+                "nullable": true,
+                "description": "Numéro de TVA intracommunautaire.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rcsCity": {
+                "nullable": true,
+                "description": "Ville d'immatriculation au RCS.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "shareCapital": {
+                "nullable": true,
+                "description": "Capital social, décimal en chaîne.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "street": {
+                "nullable": true,
+                "description": "Rue et numéro du siège.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "street2": {
+                "nullable": true,
+                "description": "Complément d'adresse.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "postalCode": {
+                "nullable": true,
+                "description": "Code postal.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "city": {
+                "nullable": true,
+                "description": "Ville.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "country": {
+                "nullable": true,
+                "format": "uuid",
+                "description": "UUID du pays du siège.",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
-            ]
+            },
+            "$id": "#/components/schemas/LegalEntity"
           },
           "settings": {
             "type": "object",
@@ -9044,41 +7744,33 @@
                         },
                         "entity": {
                           "nullable": true,
-                          "anyOf": [
-                            {
-                              "type": "object",
-                              "required": [
-                                "id",
-                                "slug",
-                                "name"
-                              ],
-                              "properties": {
-                                "id": {
-                                  "type": "string"
-                                },
-                                "slug": {
-                                  "type": "string"
-                                },
-                                "name": {
-                                  "type": "string"
-                                },
-                                "url": {
-                                  "nullable": true,
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ]
-                                }
-                              }
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "required": [
+                            "id",
+                            "slug",
+                            "name"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string"
                             },
-                            {
-                              "type": "null"
+                            "slug": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "nullable": true,
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             }
-                          ]
+                          }
                         },
                         "newTab": {
                           "type": "boolean"
@@ -9174,26 +7866,18 @@
           },
           "customerNote": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Note laissée par le client à la commande.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Note laissée par le client à la commande.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "dateCreated": {
             "description": "Date de création de la commande.",
             "anyOf": [
               {
-                "description": "Date de création de la commande.",
-                "type": "Date"
-              },
-              {
-                "format": "date-time",
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               {
                 "format": "date",
@@ -9208,12 +7892,8 @@
             "description": "Date de dernière mise à jour.",
             "anyOf": [
               {
-                "description": "Date de dernière mise à jour.",
-                "type": "Date"
-              },
-              {
-                "format": "date-time",
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               {
                 "format": "date",
@@ -9247,15 +7927,11 @@
                 },
                 "variant": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "format": "uuid",
-                      "description": "UUID de la variante achetée (null si la variante a depuis été supprimée).",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "format": "uuid",
+                  "description": "UUID de la variante achetée (null si la variante a depuis été supprimée).",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "label": {
@@ -9287,39 +7963,93 @@
           },
           "payment": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Paiement de la commande, ou null si non réglée.",
-                "type": "object",
-                "required": [
-                  "provider",
-                  "status",
-                  "amount",
-                  "dateCreated"
-                ],
-                "properties": {
-                  "provider": {
-                    "description": "Prestataire de paiement (ex. « stripe », « paypal »).",
+            "description": "Paiement de la commande, ou null si non réglée.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "provider",
+              "status",
+              "amount",
+              "dateCreated"
+            ],
+            "properties": {
+              "provider": {
+                "description": "Prestataire de paiement (ex. « stripe », « paypal »).",
+                "type": "string"
+              },
+              "status": {
+                "description": "Statut du paiement.",
+                "type": "string"
+              },
+              "amount": {
+                "description": "Montant payé (chaîne décimale).",
+                "type": "string"
+              },
+              "dateCreated": {
+                "description": "Date du paiement.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "format": "date",
                     "type": "string"
                   },
-                  "status": {
-                    "description": "Statut du paiement.",
-                    "type": "string"
-                  },
-                  "amount": {
-                    "description": "Montant payé (chaîne décimale).",
-                    "type": "string"
-                  },
-                  "dateCreated": {
-                    "description": "Date du paiement.",
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            }
+          },
+          "shipment": {
+            "nullable": true,
+            "description": "Expédition de la commande, ou null si non expédiée.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "status",
+              "trackingNumber",
+              "trackingUrl",
+              "shippedAt",
+              "deliveredAt",
+              "provider"
+            ],
+            "properties": {
+              "status": {
+                "description": "Statut de l’expédition.",
+                "type": "string"
+              },
+              "trackingNumber": {
+                "nullable": true,
+                "description": "Numéro de suivi transporteur.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "trackingUrl": {
+                "nullable": true,
+                "description": "URL de suivi transporteur.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "shippedAt": {
+                "nullable": true,
+                "anyOf": [
+                  {
+                    "description": "Date d’expédition.",
                     "anyOf": [
                       {
-                        "description": "Date du paiement.",
-                        "type": "Date"
-                      },
-                      {
-                        "format": "date-time",
-                        "type": "string"
+                        "type": "string",
+                        "format": "date-time"
                       },
                       {
                         "format": "date",
@@ -9329,137 +8059,55 @@
                         "type": "number"
                       }
                     ]
+                  },
+                  {
+                    "type": "null"
                   }
-                }
+                ]
               },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "shipment": {
-            "nullable": true,
-            "anyOf": [
-              {
-                "description": "Expédition de la commande, ou null si non expédiée.",
+              "deliveredAt": {
+                "nullable": true,
+                "anyOf": [
+                  {
+                    "description": "Date de livraison.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "format": "date",
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "provider": {
+                "description": "Transporteur.",
                 "type": "object",
                 "required": [
-                  "status",
-                  "trackingNumber",
-                  "trackingUrl",
-                  "shippedAt",
-                  "deliveredAt",
-                  "provider"
+                  "name",
+                  "type"
                 ],
                 "properties": {
-                  "status": {
-                    "description": "Statut de l’expédition.",
+                  "name": {
+                    "description": "Nom du transporteur (ex. « Colissimo »).",
                     "type": "string"
                   },
-                  "trackingNumber": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Numéro de suivi transporteur.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "trackingUrl": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "URL de suivi transporteur.",
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "shippedAt": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Date d’expédition.",
-                        "anyOf": [
-                          {
-                            "description": "Date d’expédition.",
-                            "type": "Date"
-                          },
-                          {
-                            "format": "date-time",
-                            "type": "string"
-                          },
-                          {
-                            "format": "date",
-                            "type": "string"
-                          },
-                          {
-                            "type": "number"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "deliveredAt": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Date de livraison.",
-                        "anyOf": [
-                          {
-                            "description": "Date de livraison.",
-                            "type": "Date"
-                          },
-                          {
-                            "format": "date-time",
-                            "type": "string"
-                          },
-                          {
-                            "format": "date",
-                            "type": "string"
-                          },
-                          {
-                            "type": "number"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "provider": {
-                    "description": "Transporteur.",
-                    "type": "object",
-                    "required": [
-                      "name",
-                      "type"
-                    ],
-                    "properties": {
-                      "name": {
-                        "description": "Nom du transporteur (ex. « Colissimo »).",
-                        "type": "string"
-                      },
-                      "type": {
-                        "description": "Type de transporteur (ex. « colissimo »).",
-                        "type": "string"
-                      }
-                    }
+                  "type": {
+                    "description": "Type de transporteur (ex. « colissimo »).",
+                    "type": "string"
                   }
                 }
-              },
-              {
-                "type": "null"
               }
-            ]
+            }
           }
         },
         "$id": "#/components/schemas/Order"
@@ -9512,12 +8160,8 @@
                   "description": "Date de création de la commande.",
                   "anyOf": [
                     {
-                      "description": "Date de création de la commande.",
-                      "type": "Date"
-                    },
-                    {
-                      "format": "date-time",
-                      "type": "string"
+                      "type": "string",
+                      "format": "date-time"
                     },
                     {
                       "format": "date",
@@ -9592,26 +8236,18 @@
           },
           "seoTitle": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Titre SEO, ou null.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Titre SEO, ou null.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "seoDescription": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Meta description SEO, ou null.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Meta description SEO, ou null.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "status": {
@@ -9751,14 +8387,10 @@
           },
           "description": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Description du produit.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Description du produit.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "status": {
@@ -9773,12 +8405,8 @@
             "description": "Date de création.",
             "anyOf": [
               {
-                "description": "Date de création.",
-                "type": "Date"
-              },
-              {
-                "format": "date-time",
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               {
                 "format": "date",
@@ -9793,12 +8421,8 @@
             "description": "Date de dernière modification.",
             "anyOf": [
               {
-                "description": "Date de dernière modification.",
-                "type": "Date"
-              },
-              {
-                "format": "date-time",
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               {
                 "format": "date",
@@ -9845,26 +8469,18 @@
                 },
                 "sku": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Référence interne (SKU).",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Référence interne (SKU).",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "barcode": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Code-barres (EAN/UPC).",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Code-barres (EAN/UPC).",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "priceHt": {
@@ -9873,62 +8489,42 @@
                 },
                 "compareAtPriceHt": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Prix barré HT (avant remise), décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Prix barré HT (avant remise), décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "weight": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Poids en kg, décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Poids en kg, décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "length": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Longueur en cm, décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Longueur en cm, décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "width": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Largeur en cm, décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Largeur en cm, décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "height": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Hauteur en cm, décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Hauteur en cm, décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "isDefault": {
@@ -9963,50 +8559,38 @@
                 "featuredImage": {
                   "description": "Média de la variante (`featuredForVariant`) + dimensions, sinon null.",
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "required": [
-                        "id",
-                        "width",
-                        "height"
-                      ],
-                      "properties": {
-                        "id": {
-                          "format": "uuid",
-                          "description": "UUID du média.",
-                          "type": "string"
-                        },
-                        "width": {
-                          "nullable": true,
-                          "anyOf": [
-                            {
-                              "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                              "type": "number"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "height": {
-                          "nullable": true,
-                          "anyOf": [
-                            {
-                              "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                              "type": "number"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        }
-                      }
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "id",
+                    "width",
+                    "height"
+                  ],
+                  "properties": {
+                    "id": {
+                      "format": "uuid",
+                      "description": "UUID du média.",
+                      "type": "string"
                     },
-                    {
-                      "type": "null"
+                    "width": {
+                      "nullable": true,
+                      "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "height": {
+                      "nullable": true,
+                      "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     }
-                  ]
+                  }
                 }
               }
             }
@@ -10073,47 +8657,43 @@
                       },
                       "metadata": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Couleur oklch canonique (type=color).",
-                            "type": "object",
-                            "required": [
-                              "l",
-                              "c",
-                              "h",
-                              "alpha"
-                            ],
-                            "properties": {
-                              "l": {
-                                "minimum": 0,
-                                "maximum": 1,
-                                "description": "Lightness 0–1.",
-                                "type": "number"
-                              },
-                              "c": {
-                                "minimum": 0,
-                                "maximum": 0.4,
-                                "description": "Chroma (garde-fou 0–0.4).",
-                                "type": "number"
-                              },
-                              "h": {
-                                "minimum": 0,
-                                "maximum": 360,
-                                "description": "Hue 0–360.",
-                                "type": "number"
-                              },
-                              "alpha": {
-                                "minimum": 0,
-                                "maximum": 1,
-                                "description": "Opacité 0–1.",
-                                "type": "number"
-                              }
-                            }
+                        "description": "Couleur oklch canonique (type=color).",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "required": [
+                          "l",
+                          "c",
+                          "h",
+                          "alpha"
+                        ],
+                        "properties": {
+                          "l": {
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Lightness 0–1.",
+                            "type": "number"
                           },
-                          {
-                            "type": "null"
+                          "c": {
+                            "minimum": 0,
+                            "maximum": 0.4,
+                            "description": "Chroma (garde-fou 0–0.4).",
+                            "type": "number"
+                          },
+                          "h": {
+                            "minimum": 0,
+                            "maximum": 360,
+                            "description": "Hue 0–360.",
+                            "type": "number"
+                          },
+                          "alpha": {
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Opacité 0–1.",
+                            "type": "number"
                           }
-                        ]
+                        }
                       },
                       "sortOrder": {
                         "description": "Ordre d'affichage.",
@@ -10136,50 +8716,38 @@
           },
           "featuredImage": {
             "nullable": true,
-            "anyOf": [
-              {
-                "type": "object",
-                "required": [
-                  "id",
-                  "width",
-                  "height"
-                ],
-                "properties": {
-                  "id": {
-                    "format": "uuid",
-                    "description": "UUID du média.",
-                    "type": "string"
-                  },
-                  "width": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                        "type": "number"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "height": {
-                    "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                        "type": "number"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                }
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "id",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "id": {
+                "format": "uuid",
+                "description": "UUID du média.",
+                "type": "string"
               },
-              {
-                "type": "null"
+              "width": {
+                "nullable": true,
+                "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "nullable": true,
+                "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                "type": [
+                  "number",
+                  "null"
+                ]
               }
-            ]
+            }
           },
           "images": {
             "description": "Galerie de médias du produit.",
@@ -10199,26 +8767,18 @@
                 },
                 "width": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                  "type": [
+                    "number",
+                    "null"
                   ]
                 },
                 "height": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                  "type": [
+                    "number",
+                    "null"
                   ]
                 }
               }
@@ -10264,14 +8824,10 @@
                 },
                 "maxLength": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Longueur max, ou null (illimité).",
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Longueur max, ou null (illimité).",
+                  "type": [
+                    "number",
+                    "null"
                   ]
                 },
                 "priceHt": {
@@ -10337,14 +8893,10 @@
                 },
                 "description": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Description du produit.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Description du produit.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "status": {
@@ -10359,12 +8911,8 @@
                   "description": "Date de création.",
                   "anyOf": [
                     {
-                      "description": "Date de création.",
-                      "type": "Date"
-                    },
-                    {
-                      "format": "date-time",
-                      "type": "string"
+                      "type": "string",
+                      "format": "date-time"
                     },
                     {
                       "format": "date",
@@ -10379,12 +8927,8 @@
                   "description": "Date de dernière modification.",
                   "anyOf": [
                     {
-                      "description": "Date de dernière modification.",
-                      "type": "Date"
-                    },
-                    {
-                      "format": "date-time",
-                      "type": "string"
+                      "type": "string",
+                      "format": "date-time"
                     },
                     {
                       "format": "date",
@@ -10397,94 +8941,74 @@
                 },
                 "featuredImage": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "required": [
-                        "id",
-                        "width",
-                        "height"
-                      ],
-                      "properties": {
-                        "id": {
-                          "format": "uuid",
-                          "description": "UUID du média.",
-                          "type": "string"
-                        },
-                        "width": {
-                          "nullable": true,
-                          "anyOf": [
-                            {
-                              "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                              "type": "number"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "height": {
-                          "nullable": true,
-                          "anyOf": [
-                            {
-                              "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                              "type": "number"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        }
-                      }
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "id",
+                    "width",
+                    "height"
+                  ],
+                  "properties": {
+                    "id": {
+                      "format": "uuid",
+                      "description": "UUID du média.",
+                      "type": "string"
                     },
-                    {
-                      "type": "null"
+                    "width": {
+                      "nullable": true,
+                      "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "height": {
+                      "nullable": true,
+                      "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     }
-                  ]
+                  }
                 },
                 "defaultVariant": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "required": [
-                        "id",
-                        "priceHt",
-                        "compareAtPriceHt",
-                        "quantity"
-                      ],
-                      "properties": {
-                        "id": {
-                          "format": "uuid",
-                          "description": "UUID de la variante par défaut.",
-                          "type": "string"
-                        },
-                        "priceHt": {
-                          "description": "Prix HT, décimal en chaîne (ex. « 12.90 »).",
-                          "type": "string"
-                        },
-                        "compareAtPriceHt": {
-                          "nullable": true,
-                          "anyOf": [
-                            {
-                              "description": "Prix barré HT (avant remise), décimal en chaîne.",
-                              "type": "string"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "quantity": {
-                          "description": "Stock disponible.",
-                          "type": "number"
-                        }
-                      }
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "id",
+                    "priceHt",
+                    "compareAtPriceHt",
+                    "quantity"
+                  ],
+                  "properties": {
+                    "id": {
+                      "format": "uuid",
+                      "description": "UUID de la variante par défaut.",
+                      "type": "string"
                     },
-                    {
-                      "type": "null"
+                    "priceHt": {
+                      "description": "Prix HT, décimal en chaîne (ex. « 12.90 »).",
+                      "type": "string"
+                    },
+                    "compareAtPriceHt": {
+                      "nullable": true,
+                      "description": "Prix barré HT (avant remise), décimal en chaîne.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "quantity": {
+                      "description": "Stock disponible.",
+                      "type": "number"
                     }
-                  ]
+                  }
                 },
                 "images": {
                   "description": "Galerie ordonnée (image principale en tête) — survol, miniatures.",
@@ -10504,26 +9028,18 @@
                       },
                       "width": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                            "type": "number"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                        "type": [
+                          "number",
+                          "null"
                         ]
                       },
                       "height": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                            "type": "number"
-                          },
-                          {
-                            "type": "null"
-                          }
+                        "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                        "type": [
+                          "number",
+                          "null"
                         ]
                       }
                     }
@@ -10556,50 +9072,38 @@
                       },
                       "image": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "required": [
-                              "id",
-                              "width",
-                              "height"
-                            ],
-                            "properties": {
-                              "id": {
-                                "format": "uuid",
-                                "description": "UUID du média.",
-                                "type": "string"
-                              },
-                              "width": {
-                                "nullable": true,
-                                "anyOf": [
-                                  {
-                                    "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                                    "type": "number"
-                                  },
-                                  {
-                                    "type": "null"
-                                  }
-                                ]
-                              },
-                              "height": {
-                                "nullable": true,
-                                "anyOf": [
-                                  {
-                                    "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                                    "type": "number"
-                                  },
-                                  {
-                                    "type": "null"
-                                  }
-                                ]
-                              }
-                            }
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "required": [
+                          "id",
+                          "width",
+                          "height"
+                        ],
+                        "properties": {
+                          "id": {
+                            "format": "uuid",
+                            "description": "UUID du média.",
+                            "type": "string"
                           },
-                          {
-                            "type": "null"
+                          "width": {
+                            "nullable": true,
+                            "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "height": {
+                            "nullable": true,
+                            "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           }
-                        ]
+                        }
                       }
                     }
                   }
@@ -10691,14 +9195,10 @@
           },
           "description": {
             "nullable": true,
-            "anyOf": [
-              {
-                "description": "Description du produit.",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "description": "Description du produit.",
+            "type": [
+              "string",
+              "null"
             ]
           },
           "status": {
@@ -10713,12 +9213,8 @@
             "description": "Date de création.",
             "anyOf": [
               {
-                "description": "Date de création.",
-                "type": "Date"
-              },
-              {
-                "format": "date-time",
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               {
                 "format": "date",
@@ -10733,12 +9229,8 @@
             "description": "Date de dernière modification.",
             "anyOf": [
               {
-                "description": "Date de dernière modification.",
-                "type": "Date"
-              },
-              {
-                "format": "date-time",
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               {
                 "format": "date",
@@ -10785,26 +9277,18 @@
                 },
                 "sku": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Référence interne (SKU).",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Référence interne (SKU).",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "barcode": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Code-barres (EAN/UPC).",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Code-barres (EAN/UPC).",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "priceHt": {
@@ -10813,62 +9297,42 @@
                 },
                 "compareAtPriceHt": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Prix barré HT (avant remise), décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Prix barré HT (avant remise), décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "weight": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Poids en kg, décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Poids en kg, décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "length": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Longueur en cm, décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Longueur en cm, décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "width": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Largeur en cm, décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Largeur en cm, décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "height": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Hauteur en cm, décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Hauteur en cm, décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "isDefault": {
@@ -10903,50 +9367,38 @@
                 "featuredImage": {
                   "description": "Média de la variante (`featuredForVariant`) + dimensions, sinon null.",
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "required": [
-                        "id",
-                        "width",
-                        "height"
-                      ],
-                      "properties": {
-                        "id": {
-                          "format": "uuid",
-                          "description": "UUID du média.",
-                          "type": "string"
-                        },
-                        "width": {
-                          "nullable": true,
-                          "anyOf": [
-                            {
-                              "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                              "type": "number"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "height": {
-                          "nullable": true,
-                          "anyOf": [
-                            {
-                              "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                              "type": "number"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        }
-                      }
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "id",
+                    "width",
+                    "height"
+                  ],
+                  "properties": {
+                    "id": {
+                      "format": "uuid",
+                      "description": "UUID du média.",
+                      "type": "string"
                     },
-                    {
-                      "type": "null"
+                    "width": {
+                      "nullable": true,
+                      "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "height": {
+                      "nullable": true,
+                      "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     }
-                  ]
+                  }
                 }
               }
             }
@@ -11013,47 +9465,43 @@
                       },
                       "metadata": {
                         "nullable": true,
-                        "anyOf": [
-                          {
-                            "description": "Couleur oklch canonique (type=color).",
-                            "type": "object",
-                            "required": [
-                              "l",
-                              "c",
-                              "h",
-                              "alpha"
-                            ],
-                            "properties": {
-                              "l": {
-                                "minimum": 0,
-                                "maximum": 1,
-                                "description": "Lightness 0–1.",
-                                "type": "number"
-                              },
-                              "c": {
-                                "minimum": 0,
-                                "maximum": 0.4,
-                                "description": "Chroma (garde-fou 0–0.4).",
-                                "type": "number"
-                              },
-                              "h": {
-                                "minimum": 0,
-                                "maximum": 360,
-                                "description": "Hue 0–360.",
-                                "type": "number"
-                              },
-                              "alpha": {
-                                "minimum": 0,
-                                "maximum": 1,
-                                "description": "Opacité 0–1.",
-                                "type": "number"
-                              }
-                            }
+                        "description": "Couleur oklch canonique (type=color).",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "required": [
+                          "l",
+                          "c",
+                          "h",
+                          "alpha"
+                        ],
+                        "properties": {
+                          "l": {
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Lightness 0–1.",
+                            "type": "number"
                           },
-                          {
-                            "type": "null"
+                          "c": {
+                            "minimum": 0,
+                            "maximum": 0.4,
+                            "description": "Chroma (garde-fou 0–0.4).",
+                            "type": "number"
+                          },
+                          "h": {
+                            "minimum": 0,
+                            "maximum": 360,
+                            "description": "Hue 0–360.",
+                            "type": "number"
+                          },
+                          "alpha": {
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Opacité 0–1.",
+                            "type": "number"
                           }
-                        ]
+                        }
                       },
                       "sortOrder": {
                         "description": "Ordre d'affichage.",
@@ -11124,14 +9572,10 @@
             },
             "description": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "description": "Description du produit.",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
+              "description": "Description du produit.",
+              "type": [
+                "string",
+                "null"
               ]
             },
             "status": {
@@ -11146,12 +9590,8 @@
               "description": "Date de création.",
               "anyOf": [
                 {
-                  "description": "Date de création.",
-                  "type": "Date"
-                },
-                {
-                  "format": "date-time",
-                  "type": "string"
+                  "type": "string",
+                  "format": "date-time"
                 },
                 {
                   "format": "date",
@@ -11166,12 +9606,8 @@
               "description": "Date de dernière modification.",
               "anyOf": [
                 {
-                  "description": "Date de dernière modification.",
-                  "type": "Date"
-                },
-                {
-                  "format": "date-time",
-                  "type": "string"
+                  "type": "string",
+                  "format": "date-time"
                 },
                 {
                   "format": "date",
@@ -11184,94 +9620,74 @@
             },
             "featuredImage": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "type": "object",
-                  "required": [
-                    "id",
-                    "width",
-                    "height"
-                  ],
-                  "properties": {
-                    "id": {
-                      "format": "uuid",
-                      "description": "UUID du média.",
-                      "type": "string"
-                    },
-                    "width": {
-                      "nullable": true,
-                      "anyOf": [
-                        {
-                          "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                          "type": "number"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "height": {
-                      "nullable": true,
-                      "anyOf": [
-                        {
-                          "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                          "type": "number"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  }
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "id",
+                "width",
+                "height"
+              ],
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "description": "UUID du média.",
+                  "type": "string"
                 },
-                {
-                  "type": "null"
+                "width": {
+                  "nullable": true,
+                  "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "height": {
+                  "nullable": true,
+                  "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
                 }
-              ]
+              }
             },
             "defaultVariant": {
               "nullable": true,
-              "anyOf": [
-                {
-                  "type": "object",
-                  "required": [
-                    "id",
-                    "priceHt",
-                    "compareAtPriceHt",
-                    "quantity"
-                  ],
-                  "properties": {
-                    "id": {
-                      "format": "uuid",
-                      "description": "UUID de la variante par défaut.",
-                      "type": "string"
-                    },
-                    "priceHt": {
-                      "description": "Prix HT, décimal en chaîne (ex. « 12.90 »).",
-                      "type": "string"
-                    },
-                    "compareAtPriceHt": {
-                      "nullable": true,
-                      "anyOf": [
-                        {
-                          "description": "Prix barré HT (avant remise), décimal en chaîne.",
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "quantity": {
-                      "description": "Stock disponible.",
-                      "type": "number"
-                    }
-                  }
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "id",
+                "priceHt",
+                "compareAtPriceHt",
+                "quantity"
+              ],
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "description": "UUID de la variante par défaut.",
+                  "type": "string"
                 },
-                {
-                  "type": "null"
+                "priceHt": {
+                  "description": "Prix HT, décimal en chaîne (ex. « 12.90 »).",
+                  "type": "string"
+                },
+                "compareAtPriceHt": {
+                  "nullable": true,
+                  "description": "Prix barré HT (avant remise), décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "quantity": {
+                  "description": "Stock disponible.",
+                  "type": "number"
                 }
-              ]
+              }
             },
             "images": {
               "description": "Galerie ordonnée (image principale en tête) — survol, miniatures.",
@@ -11291,26 +9707,18 @@
                   },
                   "width": {
                     "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                        "type": "number"
-                      },
-                      {
-                        "type": "null"
-                      }
+                    "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                    "type": [
+                      "number",
+                      "null"
                     ]
                   },
                   "height": {
                     "nullable": true,
-                    "anyOf": [
-                      {
-                        "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                        "type": "number"
-                      },
-                      {
-                        "type": "null"
-                      }
+                    "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                    "type": [
+                      "number",
+                      "null"
                     ]
                   }
                 }
@@ -11343,50 +9751,38 @@
                   },
                   "image": {
                     "nullable": true,
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "required": [
-                          "id",
-                          "width",
-                          "height"
-                        ],
-                        "properties": {
-                          "id": {
-                            "format": "uuid",
-                            "description": "UUID du média.",
-                            "type": "string"
-                          },
-                          "width": {
-                            "nullable": true,
-                            "anyOf": [
-                              {
-                                "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                                "type": "number"
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          },
-                          "height": {
-                            "nullable": true,
-                            "anyOf": [
-                              {
-                                "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                                "type": "number"
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          }
-                        }
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "required": [
+                      "id",
+                      "width",
+                      "height"
+                    ],
+                    "properties": {
+                      "id": {
+                        "format": "uuid",
+                        "description": "UUID du média.",
+                        "type": "string"
                       },
-                      {
-                        "type": "null"
+                      "width": {
+                        "nullable": true,
+                        "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "height": {
+                        "nullable": true,
+                        "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                        "type": [
+                          "number",
+                          "null"
+                        ]
                       }
-                    ]
+                    }
                   }
                 }
               }
@@ -11465,14 +9861,10 @@
                 },
                 "sku": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Référence interne (SKU).",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Référence interne (SKU).",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "priceHt": {
@@ -11481,14 +9873,10 @@
                 },
                 "compareAtPriceHt": {
                   "nullable": true,
-                  "anyOf": [
-                    {
-                      "description": "Prix HT barré (avant remise), ou null. Décimal en chaîne.",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "description": "Prix HT barré (avant remise), ou null. Décimal en chaîne.",
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 },
                 "quantity": {
@@ -11523,61 +9911,45 @@
             "featuredImage": {
               "description": "Image mise en avant du produit + dimensions (ADR-0021), sinon null.",
               "nullable": true,
-              "anyOf": [
-                {
-                  "type": "object",
-                  "required": [
-                    "id",
-                    "width",
-                    "height"
-                  ],
-                  "properties": {
-                    "id": {
-                      "format": "uuid",
-                      "description": "UUID du média.",
-                      "type": "string"
-                    },
-                    "width": {
-                      "nullable": true,
-                      "anyOf": [
-                        {
-                          "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
-                          "type": "number"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "height": {
-                      "nullable": true,
-                      "anyOf": [
-                        {
-                          "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
-                          "type": "number"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  }
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "id",
+                "width",
+                "height"
+              ],
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "description": "UUID du média.",
+                  "type": "string"
                 },
-                {
-                  "type": "null"
+                "width": {
+                  "nullable": true,
+                  "description": "Largeur intrinsèque en pixels, ou null si inconnue.",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "height": {
+                  "nullable": true,
+                  "description": "Hauteur intrinsèque en pixels, ou null si inconnue.",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
                 }
-              ]
+              }
             },
             "dateAdded": {
               "description": "Date d'ajout à la wishlist.",
               "anyOf": [
                 {
-                  "description": "Date d'ajout à la wishlist.",
-                  "type": "Date"
-                },
-                {
-                  "format": "date-time",
-                  "type": "string"
+                  "type": "string",
+                  "format": "date-time"
                 },
                 {
                   "format": "date",
@@ -11636,41 +10008,33 @@
                   },
                   "entity": {
                     "nullable": true,
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "required": [
-                          "id",
-                          "slug",
-                          "name"
-                        ],
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "slug": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "url": {
-                            "nullable": true,
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          }
-                        }
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "required": [
+                      "id",
+                      "slug",
+                      "name"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
                       },
-                      {
-                        "type": "null"
+                      "slug": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "nullable": true,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
                       }
-                    ]
+                    }
                   },
                   "newTab": {
                     "type": "boolean"
