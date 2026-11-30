@@ -12,7 +12,7 @@ Mettre à jour le backend = récupérer les nouvelles images puis recréer les c
 
 ```bash
 docker compose pull      # télécharge les nouvelles images
-docker compose up -d      # recrée les conteneurs avec les nouvelles images
+docker compose up -d --wait   # recrée les conteneurs avec les nouvelles images
 ```
 
 ::: tip L'API migre toute seule
@@ -41,7 +41,7 @@ version cible), puis :
 
 ```bash
 docker compose pull
-docker compose up -d
+docker compose up -d --wait
 ```
 
 Vous maîtrisez ainsi quand et vers quelle version vous montez.
@@ -75,5 +75,5 @@ docker compose exec db pg_dump -U echoppe echoppe > backup-$(date +%F).sql
 
 | Type de mise à jour | Procédure |
 |---|---|
-| **Patch / mineur** | `docker compose pull && docker compose up -d` (l'API migre seule) |
+| **Patch / mineur** | `docker compose pull && docker compose up -d --wait` (l'API migre seule) |
 | **Majeur** | Backup DB → bump `ECHOPPE_VERSION` → `pull && up -d` → `pnpm update @axiome-apps/echoppe-client` → vérifier le front |

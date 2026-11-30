@@ -1,0 +1,5 @@
+# pnpm 11 et plus refusent par défaut un paquet publié depuis moins de 24 h : une boutique créée le
+# jour d'une version d'Échoppe ne s'installait pas, ou résolvait un SDK plus ancien que son API.
+# L'exception ne vise que les paquets d'Échoppe ; tout le reste garde le délai.
+minimumReleaseAgeExclude:
+  - '@axiome-apps/*'

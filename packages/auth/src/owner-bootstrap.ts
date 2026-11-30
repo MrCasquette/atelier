@@ -48,8 +48,9 @@ function ask(prompt: string, hidden = false): Promise<string> {
     fail('Cette commande demande un terminal — avec Docker, pensez à `exec -it`.');
   }
 
-  stdout.write(prompt);
+  // L'écho se coupe AVANT que l'invite paraisse : ce qui est tapé dès qu'on la lit ne s'affiche pas.
   stdin.setRawMode(true);
+  stdout.write(prompt);
   stdin.resume();
   stdin.setEncoding('utf8');
 
@@ -129,9 +130,53 @@ export type OwnerBootstrapProduct = {
   readonly adminPath: string;
 };
 
+/** Postgres rend `42P01` pour une table absente ; Drizzle le range dans la cause de son erreur. */
+function isMissingTable(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) return false;
+  if ('code' in error && error.code === '42P01') return true;
+  return 'cause' in error && isMissingTable(error.cause);
+}
+
+/** Le premier compte déjà présent, ou l'échec qui dit quoi faire quand le schéma n'existe pas. */
+async function findExistingUser() {
+  try {
+    const [existing] = await db.select({ email: user.email }).from(user).limit(1);
+    return existing;
+  } catch (error) {
+    if (!isMissingTable(error)) throw error;
+    fail(
+      "Le schéma n'est pas encore en place : les migrations n'ont pas fini de s'appliquer. " +
+        "Attendez que l'API soit saine (`docker compose up -d --wait`), puis relancez.",
+    );
+  }
+}
+
+/** Redemande jusqu'à obtenir une adresse recevable — une faute de frappe ne fait pas tout reprendre. */
+async function askEmail(): Promise<string> {
+  for (;;) {
+    const email = (await ask('  E-mail       : ')).trim().toLowerCase();
+    if (EMAIL_PATTERN.test(email)) return email;
+    console.error('  ✗ Adresse e-mail invalide.');
+  }
+}
+
+/** Annonce l'exigence avant la saisie, et redemande au lieu d'abandonner. `Ctrl-C` interrompt. */
+async function askPassword(): Promise<string> {
+  console.log(`  (mot de passe de ${MIN_PASSWORD_LENGTH} caractères au minimum)`);
+  for (;;) {
+    const password = await ask('  Mot de passe : ', true);
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      console.error(`  ✗ Trop court (${password.length} sur ${MIN_PASSWORD_LENGTH}).`);
+      continue;
+    }
+    if ((await ask('  Confirmation : ', true)) === password) return password;
+    console.error('  ✗ Les deux saisies diffèrent.');
+  }
+}
+
 /** Demande, vérifie, crée. Ne rend jamais la main : la commande sort par `process.exit`. */
 export async function bootstrapOwner(product: OwnerBootstrapProduct): Promise<never> {
-  const [existingUser] = await db.select({ email: user.email }).from(user).limit(1);
+  const existingUser = await findExistingUser();
   if (existingUser) {
     fail(
       `Un compte existe déjà (${existingUser.email}). Les suivants se créent par invitation, depuis l'administration.`,
@@ -140,20 +185,8 @@ export async function bootstrapOwner(product: OwnerBootstrapProduct): Promise<ne
 
   console.log("Amorçage du propriétaire de l'installation.\n");
 
-  const email = (await ask('  E-mail       : ')).trim().toLowerCase();
-  if (!EMAIL_PATTERN.test(email)) {
-    fail('Adresse e-mail invalide.');
-  }
-
-  const password = await ask('  Mot de passe : ', true);
-  if (password.length < MIN_PASSWORD_LENGTH) {
-    fail(`Mot de passe trop court (${MIN_PASSWORD_LENGTH} caractères au minimum).`);
-  }
-
-  const confirmation = await ask('  Confirmation : ', true);
-  if (confirmation !== password) {
-    fail('Les deux saisies diffèrent.');
-  }
+  const email = await askEmail();
+  const password = await askPassword();
 
   // Le premier compte porte le rôle `admin` et le drapeau : il n'y a pas de rôle « propriétaire »
   // (ADR-0047). Ce qui fait le propriétaire est `isOwner`, et rien d'autre.

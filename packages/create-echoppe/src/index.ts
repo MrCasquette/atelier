@@ -28,7 +28,7 @@ COMPOSE_PROJECT_NAME=${projectName}
 # URL de l'API interrogée par la boutique (SSR + images).
 PUBLIC_API_URL=${apiUrl}
 
-# ─── Contenu (\`pnpm content:push\`) ──────────────────────────────────────
+# ─── Contenu (script \`content:push\`) ──────────────────────────────────────
 # Clé d'API machine (scope write:schema) pour synchroniser vos définitions de
 # blocs vers l'API. Créez-la dans l'admin (« Clés d'API »), ou via :
 #   docker compose exec api ./api api-key:create --name front --scopes write:schema
@@ -65,6 +65,23 @@ function detectPushRunner(): string {
   if (userAgent.startsWith('bun') || process.versions.bun) return 'bun';
   if (Number(process.versions.node.split('.')[0]) >= 24) return 'node';
   return 'npx tsx';
+}
+
+type PackageManager = 'bun' | 'pnpm' | 'npm';
+
+// Les commandes affichées et écrites suivent le gestionnaire qui a lancé le scaffold : annoncer
+// `pnpm` à qui vient de taper `bunx` lui fait chercher un outil qu'il n'a pas.
+function detectPackageManager(): PackageManager {
+  const userAgent = process.env.npm_config_user_agent ?? '';
+  if (userAgent.startsWith('bun') || process.versions.bun) return 'bun';
+  if (userAgent.startsWith('pnpm')) return 'pnpm';
+  return 'npm';
+}
+
+/** Le template est écrit pour `pnpm` ; `install` et `run` se disent pareil chez les trois. */
+async function adoptPackageManager(file: string, pm: PackageManager): Promise<void> {
+  const content = await readFile(file, 'utf8');
+  await writeFile(file, content.replace(/\bpnpm (install|run)\b/g, `${pm} $1`));
 }
 
 interface TemplatePkg {
@@ -108,6 +125,7 @@ async function scaffold(projectName: string, apiUrl: string, targetDir: string):
 
   const encryptionKey = randomBytes(32).toString('base64');
   await writeFile(join(targetDir, '.env'), buildEnv(projectName, apiUrl, encryptionKey));
+  await adoptPackageManager(join(targetDir, 'README.md'), detectPackageManager());
 }
 
 async function main(): Promise<void> {
@@ -172,24 +190,26 @@ async function main(): Promise<void> {
   await scaffold(projectName, apiUrl, targetDir);
   progress.stop('Projet généré');
 
+  const pm = detectPackageManager();
   note(
     [
       `cd ${projectName}`,
       '',
-      '# Backend (API + DB)',
-      'docker compose up -d',
+      "# Préversion : l'image du backend est à accès restreint (docker login ghcr.io)",
+      '# Backend (API + DB) — attend que l’API soit saine',
+      'docker compose up -d --wait',
       '',
       '# Créez le compte propriétaire (e-mail + mot de passe demandés)',
       'docker compose exec -it api ./api admin:create',
       `# Administration : ${apiUrl}/-/admin`,
       '',
       '# Front Astro',
-      'pnpm install',
-      'pnpm dev',
+      `${pm} install`,
+      `${pm} run dev`,
       '',
       "# Contenu : créez une clé (admin « Clés d'API »), collez-la dans .env,",
       "# puis synchronisez vos blocs vers l'API",
-      'pnpm content:push',
+      `${pm} run content:push`,
     ].join('\n'),
     'Prochaines étapes',
   );

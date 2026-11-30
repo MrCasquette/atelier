@@ -53,7 +53,7 @@ echo "$GHCR_TOKEN" | docker login ghcr.io -u mrcasquette --password-stdin
 
 npm create echoppe@latest
 cd ma-boutique
-docker compose up -d      # backend : API + Admin + PostgreSQL
+docker compose up -d --wait   # backend : API + Admin + PostgreSQL
 pnpm install && pnpm dev  # front
 ```
 
@@ -104,7 +104,7 @@ L'API **crée et migre le schéma au démarrage** (plus de conteneur d'init sép
 Renseignez `ENCRYPTION_KEY`, puis :
 
 ```bash
-docker compose up -d
+docker compose up -d --wait
 docker compose exec -it api ./api admin:create   # e-mail + mot de passe demandés
 ```
 

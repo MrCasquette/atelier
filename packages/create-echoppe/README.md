@@ -21,7 +21,8 @@ Puis il génère un repo préconfiguré (front Astro + orchestration Docker du b
 
 ```bash
 cd ma-boutique
-docker compose up -d   # backend : API + Admin + PostgreSQL
+docker login ghcr.io   # préversion : image à accès restreint (jeton classic, read:packages)
+docker compose up -d --wait   # backend : API + Admin + PostgreSQL
 pnpm install
 pnpm dev               # front Astro
 ```

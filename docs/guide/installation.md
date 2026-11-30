@@ -1,5 +1,10 @@
 # Installation
 
+::: warning Préversion
+L'image du backend est à **accès restreint** : `docker login ghcr.io`, avec un jeton GitHub
+**classic** limité à `read:packages`, précède le premier démarrage.
+:::
+
 ## Le plus simple : `create-echoppe`
 
 Pour démarrer une boutique complète (front **Astro** + orchestration Docker du backend) :
@@ -7,7 +12,7 @@ Pour démarrer une boutique complète (front **Astro** + orchestration Docker du
 ```bash
 npm create echoppe@latest
 cd ma-boutique
-docker compose up -d      # backend : API + Admin + PostgreSQL
+docker compose up -d --wait   # backend : API + Admin + PostgreSQL
 pnpm install && pnpm dev  # front
 ```
 
@@ -83,12 +88,12 @@ Copiez le résultat et collez-le comme valeur de `ENCRYPTION_KEY`.
 ### 3. Lancez
 
 ```bash
-docker compose up -d
+docker compose up -d --wait
 ```
 
 ::: info Premier démarrage
 - L'API **crée et migre le schéma** au démarrage (plus de conteneur d'init séparé)
-- Les images sont téléchargées depuis Docker Hub
+- L'image est téléchargée depuis GitHub Container Registry (`ghcr.io`)
 - Aucun compte n'existe encore : les journaux vous le rappellent
 :::
 
@@ -144,7 +149,7 @@ dégrade sans erreur). Non requis pour un déploiement standard.
 
 ```bash
 docker compose pull   # dernière image
-docker compose up -d  # l'API applique les nouvelles migrations au démarrage
+docker compose up -d --wait  # l'API applique les nouvelles migrations au démarrage
 ```
 
 ---

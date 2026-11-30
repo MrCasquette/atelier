@@ -105,9 +105,16 @@ Détail : [ADR-0005](../decisions/ADR-0005-panier-stock.md).
 Avant tout bump : migration committée, SDK régénéré, gate d'image vert (base vierge et upgrade) et versions alignées.
 Voir [publication](../operations/release.md).
 
+- [ ] 🟡 **Un vrai wizard pour `create-echoppe`.** La CLI génère, puis livre la suite en un bloc à
+  recopier. Elle doit accompagner : démarrer le backend, créer le propriétaire, installer le front,
+  chaque étape refusable, avec les commandes restantes en cas de refus ou d'échec. `--yes` n'exécute
+  rien. À prévoir : Docker absent, accès au registre refusé, port occupé.
+
 - [ ] 🟠 **Rendre l'image publique.** Elle reste privée tant que la version n'est pas stable, alors que
   `create-echoppe` est public sur npm et génère une boutique qui la tire. Critère d'ouverture, sans
   attendre la `1.0.0` : une installation neuve sur `x86` sans contournement, en Bun **et** en pnpm ; une
   mise à niveau depuis la version précédente vérifiée ; la documentation d'installation, de mise à
   jour et de sauvegarde suivie telle quelle au moins une fois. D'ici là, `create-echoppe` doit annoncer
-  que l'accès à l'image est restreint.
+  que l'accès à l'image est restreint. Le registre d'ouverture reste à choisir : GHCR rendu public, ou un
+  retour à Docker Hub — qui déplacerait l'`IMAGE_PREFIX`, le `compose.yaml` du gabarit et la
+  documentation.
