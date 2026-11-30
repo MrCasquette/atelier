@@ -1,5 +1,16 @@
 # @echoppe/admin
 
+## 0.9.5
+
+### Patch Changes
+
+- 14f893f: L'installation se déroule sans piège : les étapes affichées attendent que l'API soit saine
+  (`up -d --wait`) et suivent le gestionnaire de paquets utilisé ; le gabarit s'installe sous pnpm le
+  jour d'une publication. `admin:create` annonce la longueur minimale, redemande au lieu d'abandonner,
+  et dit quand les migrations ne sont pas finies.
+- Updated dependencies [14f893f]
+  - @echoppe/api@0.9.5
+
 ## 0.9.4
 
 ### Patch Changes
