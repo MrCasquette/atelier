@@ -1,5 +1,12 @@
 # @echoppe/client
 
+## 0.9.0
+
+### Minor Changes
+
+- 1866156: Le contrat est généré en OpenAPI 3.1.2 (3.0.3 auparavant). Les types gagnent en précision : les dates
+  ne portent plus de `Record<string, never>`, et des formats et énumérations apparaissent.
+
 ## 0.8.1
 
 ### Patch Changes
