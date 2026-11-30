@@ -24,8 +24,13 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
 
 ### Sécurité et durcissement
 
-- [ ] 🔴 **Rate-limit fail-open sans Redis et IP de confiance** : choisir fallback mémoire ou
-  démarrage refusé sans backend ; définir la politique de proxy de confiance.
+- [ ] 🔴 **Limitation de débit : sans Redis rien n'est limité**, et la boutique de `create-echoppe`
+  n'en installe pas. Orientation convenue le 2026-11-30, à acter en décision avant de coder :
+  compteur en mémoire par défaut, Redis s'il est configuré, mode annoncé au démarrage ; dans un paquet
+  partagé avec Prisme ; un nombre d'intermédiaires de confiance (zéro par défaut) pour lire l'adresse
+  du visiteur derrière Caddy, Traefik ou nginx, **en partant de la fin** de `x-forwarded-for` — le
+  code lit aujourd'hui la première, que le visiteur invente. Si l'API n'est jointe que par la boutique,
+  celle-ci doit transmettre l'adresse. `elysia-rate-limit` 5 attend Elysia 2.
 - Timing du login → consolidé dans le [backlog socle](./shared.md) § Sécurité, avec l'oracle
   explicite du même code : `authenticate` vit dans `@repo/auth`, et les deux se corrigent ensemble.
 - [ ] 🔴 **La garde anti-survente ne couvre qu'un chemin.** `order/admin.ts` décrémente sans

@@ -95,6 +95,7 @@ nom, qui tiendrait sans que rien ne la vérifie.
 | `image-manifests` | les motifs de workspace du manifeste racine, croisés aux `COPY` du `Dockerfile` |
 | `contract-targets` | `contract.source` / `contract.frozen`, déclarés par le client lui-même |
 | `release-coverage` | les workspaces publiables, plus les groupes `fixed` de la config changesets ; et le dépôt que leur `repository` doit nommer, par `GITHUB_REPOSITORY` en CI ou le remote `origin` |
+| `template-check` | les workspaces `create-*` qui portent un `template/`, et les paquets publiables qu'il leur substitue |
 | `registry-gap` | l'`IMAGE_PREFIX` et la matrice de cibles de `docker-build.yml` |
 | `docs-guard` | les workspaces du manifeste racine, les scripts de chacun, les fichiers Markdown du dépôt, et le vocabulaire `Statut` avec ses réciprocités dans la méthode de documentation |
 

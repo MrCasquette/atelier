@@ -100,9 +100,9 @@ Avant de committer : `bun run lint && bun run type-check`.
 
 ## Les gardes
 
-Huit scripts refusent une dérive plutôt que de la documenter — `drift-guard`,
+Neuf scripts refusent une dérive plutôt que de la documenter — `drift-guard`,
 `product-isolation`, `core-passthrough`, `reserved-space`, `image-manifests`, `release-coverage`,
-`registry-gap`, `docs-guard`, plus `contracts:check` pour le SDK. Chacun se lance par
+`registry-gap`, `docs-guard`, `template-check`, plus `contracts:check` pour le SDK. Chacun se lance par
 `bun run <nom>`.
 
 `docs-guard` a un périmètre **clos** — sept vérifications, énumérées par

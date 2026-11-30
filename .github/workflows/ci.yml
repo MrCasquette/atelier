@@ -106,6 +106,11 @@ jobs:
       - name: Release coverage
         run: bun run release-coverage
 
+      # Le template d'un scaffolder vit hors des workspaces : seul un projet réellement généré, nourri
+      # des paquets DU DÉPÔT, dit s'il se vérifie encore contre l'API qu'on s'apprête à publier.
+      - name: Template check
+        run: bun run template-check
+
       # Garde anti-dérive du CONTRAT SDK : régénère le client depuis l'app pure (offline) et échoue
       # si les types figés (openapi.ts/models.ts/facade.ts) divergent des routes. Miroir du drift-guard
       # Drizzle : attrape « route changée, SDK figé oublié » dès la PR (au lieu du seul gate release

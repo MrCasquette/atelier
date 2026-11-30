@@ -13,6 +13,7 @@
     "db": "bun run scripts/run.ts db",
     "infra": "bun run scripts/run.ts infra",
     "integration": "bun run scripts/run.ts integration",
+    "template-check": "bun run scripts/template-check.ts",
     "docs:dev": "bun run --cwd docs dev",
     "docs:build": "bun run --cwd docs build",
     "docs:preview": "bun run --cwd docs preview",
