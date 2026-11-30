@@ -1,6 +1,6 @@
 # ADR-0071 — Une décision peut en corriger une autre
 
-Statut : accepté · 2026-08-27 · corrige [ADR-0060](./ADR-0060-natures-de-la-documentation.md)
+Statut : accepté · 2026-08-27 · corrige [ADR-0060](./ADR-0060-natures-de-la-documentation.md) · précisé par [ADR-0074](./ADR-0074-une-relation-s-ecrit-des-deux-cotes.md)
 Portée : socle
 Type : Méthode
 

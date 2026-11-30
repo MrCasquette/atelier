@@ -1,6 +1,6 @@
 # ADR-0063 — Le scope dit qui publie, le nom dit à quoi le paquet appartient
 
-Statut : accepté · 2026-08-24 · corrige [ADR-0062](./ADR-0062-scope-et-critere-de-publication.md)
+Statut : accepté · 2026-08-24 · précise [ADR-0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md) · corrige [ADR-0062](./ADR-0062-scope-et-critere-de-publication.md)
 Portée : socle
 Type : Convention
 

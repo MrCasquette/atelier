@@ -18,7 +18,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0023](./ADR-0023-versioning-tags.md) | Versioning : épine `v*` produit, packages versionnés sur npm | Exploitation | accepté · précise [0002](./ADR-0002-distribution.md), [0004](./ADR-0004-migrations-release.md) |
 | [0024](./ADR-0024-portee-adr.md) | Portée des ADR : un compteur unique, un champ de portée | Méthode | accepté · précisé par [0060](./ADR-0060-natures-de-la-documentation.md) |
 | [0025](./ADR-0025-deux-produits-un-repo.md) | Deux produits, un repo : frontière core / packages | Architecture | accepté · précisé par [0058](./ADR-0058-fraternite-des-produits.md) |
-| [0033](./ADR-0033-organisation-monorepo.md) | Organisation du monorepo : disposition à plat, deux cores, packages partagés | Architecture | accepté · précisé par [0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md) |
+| [0033](./ADR-0033-organisation-monorepo.md) | Organisation du monorepo : disposition à plat, deux cores, packages partagés | Architecture | accepté · précise [0011](./ADR-0011-adapters-providers.md) · précisé par [0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md) |
 | [0041](./ADR-0041-hierarchie-autorites.md) | Hiérarchie des autorités : framework → décision produit → SSOT personnelle | Méthode | accepté |
 | [0044](./ADR-0044-surface-http-paquets-partages.md) | Un paquet partagé n'expose pas de routes : `service` + `model`, jamais Elysia | Architecture | accepté |
 | [0050](./ADR-0050-exception-jamais-reponse-http.md) | Une exception ne compose jamais une réponse HTTP | Architecture | accepté · précisé par [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md), [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) |
@@ -30,17 +30,18 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0056](./ADR-0056-racine-de-donnees.md) | Une racine de données, montée hors du répertoire applicatif | Architecture | accepté · précise [0018](./ADR-0018-stockage-media.md) |
 | [0058](./ADR-0058-fraternite-des-produits.md) | Deux produits frères, des recompositions inégales | Architecture | accepté · précise [0025](./ADR-0025-deux-produits-un-repo.md) · précisé par [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md), [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) |
 | [0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md) | Un paquet garde son nom, sa scission se qualifie | Convention | accepté · précise [0033](./ADR-0033-organisation-monorepo.md) · précisé par [0063](./ADR-0063-appartenance-des-paquets.md) |
-| [0060](./ADR-0060-natures-de-la-documentation.md) | La documentation a cinq natures, l'ADR n'en est qu'une | Méthode | accepté · précise [0024](./ADR-0024-portee-adr.md) · corrigé par [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) |
+| [0060](./ADR-0060-natures-de-la-documentation.md) | La documentation a cinq natures, l'ADR n'en est qu'une | Méthode | accepté · précise [0024](./ADR-0024-portee-adr.md) · précisé par [0068](./ADR-0068-une-nature-se-declare-un-dossier-se-merite.md) · corrigé par [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) |
 | [0062](./ADR-0062-scope-et-critere-de-publication.md) | Un paquet sort s'il tourne chez le dev, et son scope nomme l'organisation | Exploitation | accepté · précise [0002](./ADR-0002-distribution.md) · corrigé par [0063](./ADR-0063-appartenance-des-paquets.md) |
-| [0063](./ADR-0063-appartenance-des-paquets.md) | Le scope dit qui publie, le nom dit à quoi le paquet appartient | Convention | accepté · corrige [0062](./ADR-0062-scope-et-critere-de-publication.md) |
-| [0065](./ADR-0065-configuration-par-nature.md) | Un fichier de configuration porte une nature, pas un produit par défaut | Exploitation | accepté · précise [0055](./ADR-0055-publics-de-la-configuration.md) · précisé par [0067](./ADR-0067-un-prerequis-se-declare.md) |
+| [0063](./ADR-0063-appartenance-des-paquets.md) | Le scope dit qui publie, le nom dit à quoi le paquet appartient | Convention | accepté · précise [0059](./ADR-0059-nom-nu-et-prefixe-de-scission.md) · corrige [0062](./ADR-0062-scope-et-critere-de-publication.md) |
+| [0065](./ADR-0065-configuration-par-nature.md) | Un fichier de configuration porte une nature, pas un produit par défaut | Exploitation | accepté · précise [0055](./ADR-0055-publics-de-la-configuration.md) · précisé par [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md), [0067](./ADR-0067-un-prerequis-se-declare.md) |
 | [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) | Ce qui exécute nomme son produit, ce qui vérifie n'en nomme aucun | Exploitation | accepté · précise [0004](./ADR-0004-migrations-release.md), [0054](./ADR-0054-ports-rang-de-pile.md), [0065](./ADR-0065-configuration-par-nature.md) · précisé par [0067](./ADR-0067-un-prerequis-se-declare.md) |
 | [0067](./ADR-0067-un-prerequis-se-declare.md) | Un prérequis se déclare, et ce qui n'a pas de question se génère | Exploitation | accepté · précise [0065](./ADR-0065-configuration-par-nature.md), [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) |
 | [0068](./ADR-0068-une-nature-se-declare-un-dossier-se-merite.md) | Une nature se déclare, un dossier se mérite | Méthode | accepté · précise [0060](./ADR-0060-natures-de-la-documentation.md) |
 | [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md) | Une route partagée reçoit une décision, pas un plugin | Architecture | accepté · précise [0050](./ADR-0050-exception-jamais-reponse-http.md), [0058](./ADR-0058-fraternite-des-produits.md) · corrigé par [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) |
 | [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) | Un produit compose son vocabulaire de fautes | Convention | accepté · précise [0050](./ADR-0050-exception-jamais-reponse-http.md), [0058](./ADR-0058-fraternite-des-produits.md) · corrige [0069](./ADR-0069-une-route-partagee-recoit-une-decision.md) · précisé par [0072](./ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md) |
-| [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) | Une décision peut en corriger une autre | Méthode | accepté · corrige [0060](./ADR-0060-natures-de-la-documentation.md) |
+| [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) | Une décision peut en corriger une autre | Méthode | accepté · corrige [0060](./ADR-0060-natures-de-la-documentation.md) · précisé par [0074](./ADR-0074-une-relation-s-ecrit-des-deux-cotes.md) |
 | [0072](./ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md) | Un vocabulaire se ferme à la fabrique, pas à l'appel | Convention | accepté · précise [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) |
+| [0074](./ADR-0074-une-relation-s-ecrit-des-deux-cotes.md) | Une relation s'écrit des deux côtés | Méthode | accepté · précise [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) |
 
 ## Index — `client` · SDK et contrat d'API
 
@@ -55,9 +56,9 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0008](./ADR-0008-auth-sessions.md) | Auth : sessions Postgres (pas JWT), cookies HTTP-only, RBAC | Architecture | accepté · précisé par [0037](./ADR-0037-principaux-surfaces.md), [0038](./ADR-0038-ressources-ouvertes-delegation.md) |
 | [0013](./ADR-0013-modele-rbac.md) | Modèle RBAC (rôles / permissions) | Architecture | accepté · précisé par [0037](./ADR-0037-principaux-surfaces.md), [0038](./ADR-0038-ressources-ouvertes-delegation.md) |
 | [0014](./ADR-0014-cles-api-machine.md) | Authentification machine (clés d'API) | Architecture | accepté |
-| [0037](./ADR-0037-principaux-surfaces.md) | Principaux, surfaces et sessions : un registre plutôt qu'une union fermée | Architecture | accepté |
-| [0038](./ADR-0038-ressources-ouvertes-delegation.md) | Ressources ouvertes, délégation des droits, rôles système | Architecture | accepté · précisé par [0047](./ADR-0047-autorite-principal.md) |
-| [0047](./ADR-0047-autorite-principal.md) | Autorité d'un principal : un prédicat unique, l'administrateur par soustraction, la propriété comme drapeau | Architecture | accepté |
+| [0037](./ADR-0037-principaux-surfaces.md) | Principaux, surfaces et sessions : un registre plutôt qu'une union fermée | Architecture | accepté · précise [0008](./ADR-0008-auth-sessions.md), [0013](./ADR-0013-modele-rbac.md) |
+| [0038](./ADR-0038-ressources-ouvertes-delegation.md) | Ressources ouvertes, délégation des droits, rôles système | Architecture | accepté · précise [0008](./ADR-0008-auth-sessions.md), [0013](./ADR-0013-modele-rbac.md) · précisé par [0047](./ADR-0047-autorite-principal.md) |
+| [0047](./ADR-0047-autorite-principal.md) | Autorité d'un principal : un prédicat unique, l'administrateur par soustraction, la propriété comme drapeau | Architecture | accepté · précise [0038](./ADR-0038-ressources-ouvertes-delegation.md) |
 | [0048](./ADR-0048-invitation-utilisateur.md) | Inviter un utilisateur : le créateur ne connaît jamais le mot de passe | Produit | accepté · précisé par [0057](./ADR-0057-amorcage-du-proprietaire.md) |
 | [0049](./ADR-0049-schema-sequence-de-champs.md) | Le schema est une séquence de champs, pas un dictionnaire | Architecture | accepté |
 | [0051](./ADR-0051-garde-credentials.md) | Garde des credentials : choix reporté à l'implémentation commune | Architecture | proposé |
@@ -94,7 +95,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 
 | N° | Titre | Type | Statut |
 |----|-------|------|--------|
-| [0040](./ADR-0040-identite-site-entite-legale.md) | Identité du site et entité légale : structure commune, exigence par produit | Architecture | accepté |
+| [0040](./ADR-0040-identite-site-entite-legale.md) | Identité du site et entité légale : structure commune, exigence par produit | Architecture | accepté · corrige [0034](./ADR-0034-identite-referentiel-reglages.md) |
 
 ## Index — `adapters` · Providers externes
 

@@ -1,6 +1,6 @@
 # ADR-0065 — Un fichier de configuration porte une nature, pas un produit par défaut
 
-Statut : accepté · 2026-08-24 · amendé en place le 2026-08-25 · précise [ADR-0055](./ADR-0055-publics-de-la-configuration.md) · précisé par [ADR-0067](./ADR-0067-un-prerequis-se-declare.md)
+Statut : accepté · 2026-08-24 · amendé en place le 2026-08-25 · précise [ADR-0055](./ADR-0055-publics-de-la-configuration.md) · précisé par [ADR-0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md), [ADR-0067](./ADR-0067-un-prerequis-se-declare.md)
 Portée : socle
 Type : Exploitation
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
-// Garde de dérive documentaire (ADR-0060 §4, ADR-0071 §2).
+// Garde de dérive documentaire (ADR-0060 §4, ADR-0071 §2, ADR-0074 §3).
 //
 //   bun run docs-guard
 //
 // SON PÉRIMÈTRE EST CLOS, et c'est sa condition de survie. ADR-0060 §4 ne garde qu'une affirmation
 // à la fois DÉRIVABLE — sa négation se détecte sans jugement — et VOLATILE. Cinq vérifications y
-// sont nommées ; ADR-0071 en ajoute une sixième, la seule qu'il rende dérivable. Il n'y en a pas
-// d'autre à ajouter sans une décision qui rouvre la liste.
+// sont nommées ; ADR-0071 en ajoute une sixième, ADR-0074 une septième — chacune ayant rouvert la
+// liste par une décision, ce qui est le seul chemin pour en ajouter une huitième.
 //
 // Ce qu'on ne gardera jamais : pourquoi une frontière existe, ce qu'un paquet a le droit de faire,
 // le sens d'un mot. Quand une page affirme quelque chose de volatil et non dérivable, la réponse
@@ -272,10 +272,12 @@ for (const file of markdown.filter((p) => rel(p).startsWith('docs-internal/archi
 // prose — « cet ADR amende le précédent » dit quelque chose de vrai dans un texte qui ne se réécrit
 // pas.
 
-// Une ligne du tableau peut porter plusieurs formes — les variantes actives tiennent sur une seule.
+// Une ligne du tableau peut porter plusieurs formes — une réciprocité en tient deux, séparées par ⇄.
 const VOCABULARY_ROW = /^\|([^|]+)\|[^|]+\|$/gm;
 
-const statusForms = [...read(join(ROOT, 'docs-internal/README.md')).matchAll(VOCABULARY_ROW)]
+const METHOD = join(ROOT, 'docs-internal/README.md');
+
+const statusForms = [...read(METHOD).matchAll(VOCABULARY_ROW)]
   .flatMap((match) => {
     const cell = captured(match);
     if (cell === undefined) return [];
@@ -304,7 +306,7 @@ const accepted = statusForms.map(asPattern);
 
 if (accepted.length === 0) {
   console.error(
-    "✗ Le tableau du vocabulaire `Statut` est introuvable dans docs-internal/README.md — la garde n'a plus de source.",
+    `✗ Le tableau du vocabulaire \`Statut\` est introuvable dans ${rel(METHOD)} — la garde n'a plus de source.`,
   );
   process.exit(1);
 }
@@ -339,6 +341,140 @@ for (const file of markdown.filter((p) => rel(p).startsWith('docs-internal/decis
   if (statut) auditStatus(name, statut.slice('Statut :'.length));
 }
 
+// ── 7. Une relation s'écrit des deux côtés ──────────────────────────────────
+//
+// ADR-0074. Fermer une union rend correct ce qui est ÉCRIT ; elle ne dit rien de ce qui manque —
+// `accepté · 2026-08-04` est un statut valide auquel il manque pourtant `corrige <cible>`. Une
+// relation est UN fait recopié à quatre endroits : les deux `Statut` et les deux cellules d'index.
+//
+// La garde ne connaît aucun couple de verbes : le tableau du vocabulaire les DÉCLARE par `⇄`, à
+// gauche la forme de la décision visée, à droite celle de la décision qui agit. Ajouter une relation
+// reste une ligne de tableau, comme pour l'union elle-même. `déprécié` n'a pas de `⇄`, donc pas de
+// réciproque, et la garde n'a pas à l'apprendre.
+
+const RECIPROCAL_ROW = /^\|([^|]*⇄[^|]*)\|[^|]+\|$/gm;
+
+// La part littérale d'une forme, avant sa cible : `précisé par <cible>` → `précisé par `.
+const lead = (form: string): string => form.split('<cible>')[0] ?? form;
+
+type Relation = { readonly passive: string; readonly active: string; readonly verb: string };
+
+const relations: Relation[] = [...read(METHOD).matchAll(RECIPROCAL_ROW)].flatMap((match) => {
+  const cell = captured(match);
+  if (cell === undefined) return [];
+  const forms = [...cell.matchAll(/`([^`]+)`/g)].flatMap((token) => {
+    const form = captured(token);
+    return form === undefined ? [] : [form];
+  });
+  const [passive, active] = forms;
+  if (passive === undefined || active === undefined || forms.length !== 2) return [];
+  return [{ passive: lead(passive), active: lead(active), verb: active.split(' ')[0] ?? active }];
+});
+
+if (relations.length === 0) {
+  console.error(
+    `✗ Aucune réciprocité déclarée dans ${rel(METHOD)} — la garde n'a plus de source (ADR-0074 §3).`,
+  );
+  process.exit(1);
+}
+
+// Une décision se désigne par son numéro, sous les deux écritures du dépôt : `[ADR-0059](…)` dans un
+// fichier, `[0059](…)` dans l'index.
+const TARGET = /\[(?:ADR-)?(\d{4})\]/g;
+
+// Une arête orientée, écrite telle que la porte la décision qui agit.
+const edgeKey = (from: string, verb: string, to: string) => `${from} ${verb} ${to}`;
+
+// Les arêtes qu'une cellule `Statut` déclare, vues depuis la décision `self`. Une forme passive
+// nomme celle qui agit, une forme active nomme celle qui est visée : les deux produisent la MÊME
+// clé, et c'est ce qui rend l'asymétrie visible.
+const edgesOf = (self: string, cell: string): ReadonlySet<string> => {
+  const found = new Set<string>();
+  for (const segment of cell.split('·').map((s) => s.trim()).filter(Boolean)) {
+    for (const { passive, active, verb } of relations) {
+      const backwards = segment.startsWith(passive);
+      if (!backwards && !segment.startsWith(active)) continue;
+      for (const target of segment.matchAll(TARGET)) {
+        const other = captured(target);
+        if (other === undefined) continue;
+        found.add(backwards ? edgeKey(other, verb, self) : edgeKey(self, verb, other));
+      }
+    }
+  }
+  return found;
+};
+
+const numberOf = (path: string): string | undefined =>
+  /ADR-(\d{4})/.exec(path)?.[1];
+
+const decisions = markdown.filter(
+  (p) => rel(p).startsWith('docs-internal/decisions/') && numberOf(p) !== undefined,
+);
+
+// Qui déclare quoi. Une arête complète est déclarée par ses deux extrémités.
+const declaredBy = new Map<string, Set<string>>();
+const fileEdges = new Map<string, ReadonlySet<string>>();
+
+for (const file of decisions) {
+  const number = numberOf(file);
+  if (number === undefined) continue;
+  const statut = read(file)
+    .split('\n')
+    .find((l) => l.startsWith('Statut :'));
+  const edges = edgesOf(number, statut === undefined ? '' : statut.slice('Statut :'.length));
+  fileEdges.set(number, edges);
+  for (const edge of edges) {
+    declaredBy.set(edge, (declaredBy.get(edge) ?? new Set()).add(number));
+  }
+}
+
+const decisionsIndex = join(ROOT, 'docs-internal/decisions/README.md');
+
+for (const [edge, sides] of [...declaredBy].sort()) {
+  if (sides.size === 2) continue;
+  const [from, verb, to] = edge.split(' ');
+  if (from === undefined || verb === undefined || to === undefined) continue;
+  const silent = sides.has(from) ? to : from;
+  // La forme qui manque se relit dans le tableau, jamais en conjuguant le verbe ici.
+  const pair = relations.find((r) => r.verb === verb);
+  const missing = (sides.has(from) ? pair?.passive : pair?.active)?.trim() ?? verb;
+  fail(
+    '7. réciprocité',
+    `docs-internal/decisions (ADR-${silent})`,
+    `relation écrite d'un seul côté → \`ADR-${from} ${verb} ADR-${to}\`, ` +
+      `absente d'ADR-${silent} qui doit porter \`${missing}\``,
+  );
+}
+
+// L'index se déclare comme une VUE — « chaque champ vit dans le fichier de la décision ». Il doit
+// donc porter les mêmes relations, sans quoi la vue ment sur ce dont elle est la vue.
+for (const line of read(decisionsIndex).split('\n')) {
+  if (!line.startsWith('| [00')) continue;
+  const [, id, , , cell] = line.split('|');
+  if (id === undefined || cell === undefined) continue;
+  const number = numberOf(id);
+  if (number === undefined) continue;
+
+  const seen = edgesOf(number, cell);
+  const declared = fileEdges.get(number);
+  if (declared === undefined) {
+    fail('7. réciprocité', rel(decisionsIndex), `ligne d'index sans décision → ADR-${number}`);
+    continue;
+  }
+
+  for (const edge of seen) {
+    if (!declared.has(edge)) {
+      fail('7. réciprocité', `${rel(decisionsIndex)} (ADR-${number})`, `l'index annonce une relation que le fichier tait → \`${edge}\``);
+    }
+  }
+  for (const edge of declared) {
+    if (!seen.has(edge)) {
+      fail('7. réciprocité', `${rel(decisionsIndex)} (ADR-${number})`, `relation absente de l'index → \`${edge}\``);
+    }
+  }
+}
+
+
 // ── Verdict ────────────────────────────────────────────────────────────────
 
 if (problems.length > 0) {
@@ -355,9 +491,10 @@ if (problems.length > 0) {
   }
   console.error('Cf. docs-internal/decisions/ADR-0060-natures-de-la-documentation.md §4');
   console.error('    docs-internal/decisions/ADR-0071-une-decision-peut-en-corriger-une-autre.md §2');
+  console.error('    docs-internal/decisions/ADR-0074-une-relation-s-ecrit-des-deux-cotes.md §3');
   process.exit(1);
 }
 
 console.log(
-  `✓ Documentation vérifiable : ${markdown.length} fichiers, ${packages.length} paquets découverts, six vérifications passées.`,
+  `✓ Documentation vérifiable : ${markdown.length} fichiers, ${packages.length} paquets découverts, sept vérifications passées.`,
 );

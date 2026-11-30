@@ -1,6 +1,6 @@
 # ADR-0040 — Identité du site et entité légale : structure commune, exigence par produit
 
-Statut : accepté · 2026-08-04
+Statut : accepté · 2026-08-04 · corrige [ADR-0034](./ADR-0034-identite-referentiel-reglages.md)
 Portée : identity
 Type : Architecture
 

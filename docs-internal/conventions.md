@@ -96,7 +96,7 @@ nom, qui tiendrait sans que rien ne la vérifie.
 | `contract-targets` | `contract.source` / `contract.frozen`, déclarés par le client lui-même |
 | `release-coverage` | les workspaces publiables, plus les groupes `fixed` de la config changesets |
 | `registry-gap` | l'`IMAGE_PREFIX` et la matrice de cibles de `docker-build.yml` |
-| `docs-guard` | les workspaces du manifeste racine, les scripts de chacun, et les fichiers Markdown du dépôt |
+| `docs-guard` | les workspaces du manifeste racine, les scripts de chacun, les fichiers Markdown du dépôt, et le vocabulaire `Statut` avec ses réciprocités dans la méthode de documentation |
 
 Corollaire éprouvé sur les scripts racine : `--filter '*'` plutôt qu'une énumération. L'ancien
 `test` listait 14 workspaces, et un test délibérément cassé dans le quinzième sortait en **0**.

@@ -1,6 +1,6 @@
 # ADR-0047 — L'autorité d'un principal : le propriétaire, l'administrateur par soustraction
 
-Statut : accepté · 2026-08-11 · amendé en place le 2026-08-11
+Statut : accepté · 2026-08-11 · amendé en place le 2026-08-11 · précise [ADR-0038](./ADR-0038-ressources-ouvertes-delegation.md)
 Portée : auth
 Type : Architecture
 

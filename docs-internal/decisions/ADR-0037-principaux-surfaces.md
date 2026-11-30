@@ -1,6 +1,6 @@
 # ADR-0037 — Principaux, surfaces et sessions : un registre plutôt qu'une union fermée
 
-Statut : accepté · 2026-08-02 · amendé en place le 2026-08-04
+Statut : accepté · 2026-08-02 · amendé en place le 2026-08-04 · précise [ADR-0008](./ADR-0008-auth-sessions.md), [ADR-0013](./ADR-0013-modele-rbac.md)
 Portée : auth
 Type : Architecture
 

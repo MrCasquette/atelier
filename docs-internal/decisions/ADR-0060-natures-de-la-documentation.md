@@ -1,6 +1,6 @@
 # ADR-0060 — La documentation a cinq natures, l'ADR n'en est qu'une
 
-Statut : accepté · 2026-08-20 · précise [ADR-0024](./ADR-0024-portee-adr.md) · corrigé par [ADR-0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md)
+Statut : accepté · 2026-08-20 · précise [ADR-0024](./ADR-0024-portee-adr.md) · précisé par [ADR-0068](./ADR-0068-une-nature-se-declare-un-dossier-se-merite.md) · corrigé par [ADR-0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md)
 Portée : socle
 Type : Méthode
 

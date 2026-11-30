@@ -105,9 +105,10 @@ Huit scripts refusent une dérive plutôt que de la documenter — `drift-guard`
 `registry-gap`, `docs-guard`, plus `contracts:check` pour le SDK. Chacun se lance par
 `bun run <nom>`.
 
-`docs-guard` a un périmètre **clos**, énuméré par
-[ADR-0060 §4](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md) et augmenté par
-[ADR-0071](docs-internal/decisions/ADR-0071-une-decision-peut-en-corriger-une-autre.md). L'élargir
+`docs-guard` a un périmètre **clos** — sept vérifications, énumérées par
+[ADR-0060 §4](docs-internal/decisions/ADR-0060-natures-de-la-documentation.md) et augmentées par
+[ADR-0071 §2](docs-internal/decisions/ADR-0071-une-decision-peut-en-corriger-une-autre.md) puis
+[ADR-0074 §3](docs-internal/decisions/ADR-0074-une-relation-s-ecrit-des-deux-cotes.md). L'élargir
 demande une décision : gardée sans frontière, une affirmation non dérivable produit du faux positif
 jusqu'à ce qu'on coupe la garde.
 

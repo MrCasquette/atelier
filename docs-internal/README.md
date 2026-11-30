@@ -158,6 +158,12 @@ le lit ici, elle n'en tient aucune copie. Ajouter une forme, c'est ajouter une l
 d'autre. Les segments se séparent par `·` ; `<cible>` est une référence à une autre décision,
 `<date>` une date ISO, et une parenthèse peut préciser la portée d'une relation.
 
+Le `⇄` déclare une **réciprocité** : à gauche la forme que porte la décision visée, à droite celle
+que porte la décision qui agit. Une relation s'écrit des deux côtés, et dans les deux cellules
+d'index correspondantes — c'est un seul fait, recopié là où on peut le lire
+([ADR-0074](./decisions/ADR-0074-une-relation-s-ecrit-des-deux-cotes.md)). `déprécié` n'a pas de
+réciproque : il ne nomme aucune décision d'en face.
+
 | Segment | Ce qu'il dit |
 |---|---|
 | `accepté` | la décision vaut |
@@ -165,11 +171,10 @@ d'autre. Les segments se séparent par `·` ; `<cible>` est une référence à u
 | `<date>` | quand elle l'a été ; `<date> → <date>` si l'instruction a duré |
 | `**V2**` | l'horizon visé, quand ce n'est pas la V1 |
 | `amendé en place le <date>` | le fichier s'est corrigé lui-même, avant qu'ADR-0060 ne l'interdise. Aucun nouveau ne s'écrit |
-| `précisé par <cible>` | la décision tient, sa portée s'étend |
-| `corrigé par <cible>` | elle tient, **sauf** sur le point que la suivante rectifie |
-| `remplacé par <cible>` | elle est morte |
+| `précisé par <cible>` ⇄ `précise <cible>` | la décision tient, sa portée s'étend |
+| `corrigé par <cible>` ⇄ `corrige <cible>` | elle tient, **sauf** sur le point que la suivante rectifie |
+| `remplacé par <cible>` ⇄ `remplace <cible>` | elle est morte |
 | `déprécié` | elle n'a plus d'objet, et rien ne la remplace |
-| `précise <cible>` · `corrige <cible>` · `remplace <cible>` | les mêmes relations, vues depuis la décision qui agit |
 
 Le partage entre `précisé` et `corrigé` tient à une question : **une affirmation antérieure
 devient-elle fausse ?** Non → `précisé`. Oui, mais la décision survit → `corrigé`. Oui, et elle ne
