@@ -1,5 +1,12 @@
 # @echoppe/store
 
+## 0.0.6
+
+### Patch Changes
+
+- Updated dependencies [1866156]
+  - @axiome-apps/echoppe-client@0.9.0
+
 ## 0.0.5
 
 ### Patch Changes

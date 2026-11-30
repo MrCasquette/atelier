@@ -1,5 +1,26 @@
 # @echoppe/admin
 
+## 0.9.3
+
+### Patch Changes
+
+- 1866156: Dépendances mises à jour, avec des correctifs de sécurité. L'image tourne sur Bun 1.4.5.
+- 5b48a43: Envoi SMTP : `nodemailer` passe en 10, ce qui corrige des vulnérabilités de déni de service et de
+  détournement de destinataire. Un nom d'expéditeur contenant des guillemets ou des chevrons ne casse
+  plus l'en-tête `From`.
+- ecf1141: Le socle commun aux deux produits rejoint les paquets partagés : administration des pages,
+  frontière HTTP, contrat de faute, amorçage du propriétaire, journal d'audit et clés d'API.
+  Le comportement et le contrat d'API d'une boutique ne changent pas.
+
+  L'image est construite sur une base Debian épinglée sur son digest.
+
+- Updated dependencies [1866156]
+- Updated dependencies [1866156]
+- Updated dependencies [5b48a43]
+- Updated dependencies [ecf1141]
+  - @axiome-apps/atelier-prose@0.1.2
+  - @echoppe/api@0.9.3
+
 ## 0.9.2
 
 ### Patch Changes
