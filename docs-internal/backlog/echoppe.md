@@ -63,7 +63,6 @@ Détail : [ADR-0005](../decisions/ADR-0005-panier-stock.md).
   mode test. Vérifier qu'une autorisation ne reste jamais indéfiniment non capturée.
 - [ ] 🟠 **Page de retour checkout pilotée par le statut réel** de la commande.
 - [ ] 🟡 **SEPA/BNPL** : n'activer que les moyens compatibles avec la stratégie de capture.
-- [ ] ⚪ Retirer éventuellement l'enum inutilisé `stockMove: 'reservation'`.
 
 ### Qualité et exploitation
 

@@ -48,15 +48,10 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
 **il découvre, il n'énumère pas** — est acquis et consigné dans les
 [conventions](../conventions.md#loutillage-découvre-il-nénumère-pas).
 
-- [ ] 🟠 **`dev`, `db:*`, `test:api` et `test:image` restent câblés sur Échoppe** (`--cwd apps/echoppe-*`,
-  `packages/echoppe-core`), et Prisme a dû se ranger à côté sous un préfixe — `dev:prisme`,
-  `prisme:db:*`. Deux conventions cohabitent donc à la racine : le produit implicite et le produit
-  nommé. C'est tenable à deux produits, et ça ne l'est déjà plus si on relit `bun run db:push` sans
-  savoir laquelle des deux bases il vise.
-- [ ] 🟠 **Distribution mono-produit** : `Dockerfile` (les `COPY packages/*/package.json` énumérés,
+- [ ] 🟠 **Distribution mono-produit** : `Dockerfile` (les `node_modules` énumérés au stage `source`,
   cible `api` nue, user système `echoppe`), `docker-build.yml` (`IMAGE_PREFIX`), `release.yml`
   (version runtime = `apps/echoppe-api/package.json`), `ship.ts` (4 canaux Échoppe) et
-  `compose.yaml`. **Ce n'est pas de l'abstraction par anticipation** : `apps/prisme-api` existe et
+  le `compose.yaml` du gabarit. **Ce n'est pas de l'abstraction par anticipation** : `apps/prisme-api` existe et
   tourne — auth, RBAC, clés d'API, audit, un `build` et un `start` —, il ne lui manque que le moyen
   d'être empaqueté. Invoquer « pas de second artefact » ici est circulaire : Prisme n'aura jamais de
   cycle de publication tant que rien ne sait le construire. Le périmètre est acquis — un produit se
@@ -71,9 +66,6 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
   base vide.
 - [ ] 🟡 **`docs/` est le site d'Échoppe** (`@echoppe/docs`, 22 fichiers), pas la doc du workspace.
   À trancher avec `prisme-admin`.
-- [ ] 🟡 **La garde d'isolation s'endort sous deux produits.** Elle sort en succès silencieux tant
-  qu'un seul scope possède une application — donc dès que le squelette `prisme-*` disparaîtra, et
-  jusqu'au vrai `prisme-api`.
 - [ ] 🟠 **Passer le serveur PostgreSQL de 17 à 19.** Tant qu'aucune boutique n'est publique, c'est
   le moment le moins cher : seules les bases locales et l'instance `dpc` portent des données. Touche
   les deux piles, le gabarit de `create-echoppe`, la CI et les suites jetables. À vérifier avant : les
@@ -87,67 +79,16 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
   servent la vérification de Vue, d'Astro et le lint. À réexaminer à la sortie de la 7.1.
 - [ ] ⚪ **9 alertes `bun audit` dans `vite` et `esbuild`**, vraisemblablement tirés par VitePress 1.
 - [ ] 🟡 **Dette Biome** : `$schema` toujours figé en 2.3.9 (`biome.json:2`) alors que la dépendance
-  est en `^2.5.2` — `biome migrate` reste à passer. Le volet `linter.rules.recommended` est en
+  est en `^2.6.9` — `biome migrate` reste à passer. Le volet `linter.rules.recommended` est en
   revanche **caduc** : le bloc est désormais réduit à `"linter": { "enabled": false }`, il n'y a plus
   de règle à migrer. Ce qui subsiste de ce choix, c'est que l'organisation automatique des imports
   venait de `biome check` et disparaît avec le linter — `biome format` ne la fait pas.
 - [ ] 🟡 **18 warnings ESLint** : 17 `no-non-null-assertion` (statut inchangé, la règle était déjà
   en `warn` sous Biome) et 1 `vue/no-v-html` dans la doc — celui-ci est un signal de sécurité.
 
-## Deux produits sur un poste — chantier en cours
+## Deux produits sur un poste
 
-Instruit avec l'auteur les 2026-08-24 et 25, en marge du vertical slice Prisme. **Décidé** : chaque
-produit possède **sa pile Compose** — sa base dédiée, son Redis éventuel, son API (cœur + spécifique).
-Et `dev:<produit>` lance tout ce qu'il faut pour que le produit tourne, base et migrations comprises,
-faute de quoi le développeur code à l'aveugle. Ce qui **vérifie** ne nomme aucun produit ; ce qui
-**exécute** nomme le sien.
-
-**Profil `release` retiré le 2026-08-25.** Il annonçait, dans `compose.yaml` comme dans
-[ADR-0004](../decisions/ADR-0004-migrations-release.md) §2, prouver qu'une image publiée « boote en base
-vierge ». Vérifié : son service pointait le postgres **du poste**, la base `echoppe` et son volume —
-donc une base déjà migrée par les `db:push` locaux, sans qu'aucun runbook ne demande de la vider. La
-preuve est faite, et plus complètement, par `apps/echoppe-api/scripts/test-image.ts` (Postgres
-éphémère, T2 base vierge, T3 montée depuis `:latest`, T4 parité du contrat, T5 idempotence), qui
-tourne en CI comme gate de publication. C'est l'achèvement d'un déplacement commencé par
-[ADR-0054](../decisions/ADR-0054-ports-rang-de-pile.md), non son inversion.
-
-Acté par [ADR-0066](../decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md), qui porte l'ensemble du
-chantier. ADR-0004 §2 a reçu son pointeur daté.
-
-**Bascule des volumes : on repart à vide, décidé le 2026-08-25.** Une pile par produit veut un nom de
-projet Compose par produit, et le projet actuel (`atelier`, dérivé du nom du dossier) porte
-`atelier_echoppe-data` / `atelier_echoppe-redis`. Ces volumes seront détachés — assumé : c'est une
-base de **développement**, que `db:push` + `db:seed` reconstruisent en quelques secondes. Payer une
-migration pour elle installerait l'idée inverse, qu'elle compte. `dpc_*` n'est jamais touché.
-
-- [ ] 🟢 **Trancher l'ordre des mappages d'infrastructure entre produits.** Aujourd'hui Échoppe a le
-  rang bas — `5432:5432`, `6379:6379` — et Prisme le suivant, `5433:5432`. C'est l'ordre d'écriture
-  du dépôt, pas une décision : l'ordre **logique** est l'inverse, le CMS avant le e-commerce
-  ([ADR-0058](../decisions/ADR-0058-fraternite-des-produits.md)).
-
-  **Sans enjeu technique** : seul le port publié sur l'hôte peut entrer en collision, le port
-  interne du conteneur ne bouge jamais ([ports](../architecture/ports.md)). C'est une question de
-  cohérence de lecture, à trancher vite et à ne pas laisser traîner — chaque service d'infra ajouté
-  d'ici là fige un peu plus l'ordre actuel.
-
-- [ ] 🟠 **Aucun parcours de migration de données pour un exploitant.** Corollaire relevé en actant
-  la bascule ci-dessus : le jour où une version renomme un volume, un projet Compose ou une base, une
-  boutique installée n'a **aucune procédure** à suivre — le dépôt sait seulement dire « ne jamais
-  renommer ». C'est le lot de tout produit qui dure, et ça ne se règle pas au moment où ça arrive.
-  À instruire avant la `1.0`, avec la sauvegarde ([runbook](../operations/sauvegarde.md)).
-
-### L'ordre d'exécution
-
-Décidé avec l'ADR. Chaque lot se vérifie avant le suivant ; aucun ne touche de donnée sauf le
-premier, qui la détache volontairement (bascule assumée ci-dessus).
-
-Les quatre lots sont faits — les piles, le lanceur, la documentation, `COPY --parents`. Le contenu
-et la taille de l'image sont identiques à l'octet près (650 entrées, 170 950 445 octets), et le gate
-a rejoué T2, T4 et T5 en vert ; T3 n'a pas pu tourner sur le poste, qui n'est pas authentifié sur
-GHCR — la CI l'est.
-
-Hors lots, et à ne pas anticiper : l'image de Prisme. `apps/prisme-admin` est une sonde — il n'y a
-pas de second artefact dont extraire ce qui serait commun.
+Ce qui reste ouvert après [ADR-0066](../decisions/ADR-0066-ce-qui-execute-nomme-son-produit.md).
 
 - [ ] 🔴 **Huitième garde : une table partagée a la même forme dans tous les cœurs.** `drift-guard`
   compare chaque cœur à SES migrations, jamais les cœurs entre eux — vérifié le 2026-08-25 sur son
@@ -159,6 +100,22 @@ pas de second artefact dont extraire ce qui serait commun.
   besoins des deux produits ont divergé et que la table doit se scinder — une capacité qui n'était
   commune que par coïncidence. La garde doit donc *nommer la divergence*, pas la qualifier : c'est à
   la lecture qu'on tranche entre la correction et la scission. Point d'attention pour la suite.
+
+- [ ] 🟢 **Trancher l'ordre des mappages d'infrastructure entre produits.** Aujourd'hui Échoppe a le
+  rang bas — `5432:5432`, `6379:6379` — et Prisme le suivant, `5433:5432`. C'est l'ordre d'écriture
+  du dépôt, pas une décision : l'ordre **logique** est l'inverse, le CMS avant le e-commerce
+  ([ADR-0058](../decisions/ADR-0058-fraternite-des-produits.md)).
+
+  **Sans enjeu technique** : seul le port publié sur l'hôte peut entrer en collision, le port
+  interne du conteneur ne bouge jamais ([ports](../architecture/ports.md)). C'est une question de
+  cohérence de lecture, à trancher vite et à ne pas laisser traîner — chaque service d'infra ajouté
+  d'ici là fige un peu plus l'ordre actuel.
+
+- [ ] 🟠 **Aucun parcours de migration de données pour un exploitant.** Relevé le 2026-08-25, quand les
+  volumes de développement ont été détachés : le jour où une version renomme un volume, un projet Compose ou une base, une
+  boutique installée n'a **aucune procédure** à suivre — le dépôt sait seulement dire « ne jamais
+  renommer ». C'est le lot de tout produit qui dure, et ça ne se règle pas au moment où ça arrive.
+  À instruire avant la `1.0`, avec la sauvegarde ([runbook](../operations/sauvegarde.md)).
 
 
 ## Distribution npm
@@ -175,10 +132,7 @@ libre-service passé 72 heures.
   dépôt s'interdisent par ailleurs. Elle a déjà coûté une ligne à la publication de la prose. Les
   unités se découvrent (`scripts/lib/release-units.ts` le fait déjà pour deux gardes) ; reste à leur
   donner un nom court, qui est la seule chose que la table apporte.
-- [ ] 🟠 **Les quatre paquets publiés n'ont ni `repository`, ni `homepage`, ni `bugs`** — leur page npm
-  ne renvoie nulle part. À corriger, mais `repository` pointerait aujourd'hui vers un dépôt **privé**,
-  donc vers un 404 : lié à la question du transfert vers `Axiome-Apps` et de la visibilité du dépôt,
-  qui conditionne aussi le redéploiement de la doc sur Pages.
+- [ ] 🟡 **Les quatre paquets publiés n'ont ni `homepage` ni `bugs`** — `repository` est renseigné.
 - [ ] 🟡 **Garder les règles d'ADR-0062** : qu'un paquet publié porte ses métadonnées, et qu'un
   `@repo/*` ne devienne pas publiable par distraction. Aucune ne l'est aujourd'hui.
 

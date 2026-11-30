@@ -8,7 +8,7 @@ roadmap, § V2. Les packages réutilisables vivent dans le
 ## V1 — prouver le produit headless
 
 **Le vertical slice vient tôt**, juste après les quatre chantiers de forme du
-[backlog socle](./shared.md#lordre-du-moment). Trois raisons, dans l'ordre de force :
+[backlog socle](./shared.md#lordre-du-moment). Deux raisons, dans l'ordre de force :
 
 1. **Il débloque l'identité.** [ADR-0051](../decisions/ADR-0051-garde-credentials.md) conditionne
    explicitement le choix du mode — garde locale, OIDC, service géré — à l'existence de **deux
@@ -16,8 +16,6 @@ roadmap, § V2. Les packages réutilisables vivent dans le
    soit le temps qu'on y passe.
 2. **Les décisions suspendues au second consommateur attendent avec elle** : l'injection DB, la
    fusion des petits paquets, la réorganisation des domaines internes.
-3. **La garde d'isolation dort.** `product-isolation` sort en succès silencieux tant qu'un seul
-   scope possède une application — la frontière entre produits n'est donc pas vérifiée aujourd'hui.
 
 Il ne conditionne en revanche **pas** la V1 stable d'Échoppe, qui ne promet que ses surfaces
 publiées ([ADR-0023](../decisions/ADR-0023-versioning-tags.md), amendement). Prisme prouve l'architecture,
@@ -66,10 +64,6 @@ pas le contrat.
 
   Restent, dans cet ordre : le **gestionnaire d'erreurs** qui convertit une exception vers le contrat
   de faute, puis **une page, une entité, un média**.
-- [x] 🟠 ~~**Décider si les en-têtes de sécurité deviennent un paquet partagé.**~~ Fait le
-  2026-08-28 : le plugin rejoint `@repo/http`, dont la charte se précise — elle exclut les routes,
-  et un plugin concret qui ne connaît aucun vocabulaire y a sa place. Ce qu'ADR-0069 §2 interdit est
-  l'inverse, un produit qui INJECTE un plugin dans un paquet de routes.
 - [ ] 🟠 **Sortir `elysia` des paquets partagés** — cinq paquets le déclarent
   (`fields`, `entities`, `menus`, `pages`, `pages-registry`) et sept fichiers l'importent. Un paquet
   partagé qui exige Elysia ne peut pas servir un produit qui n'est pas une API Elysia : c'est une
@@ -94,11 +88,6 @@ pas le contrat.
   lecture depuis un front personnalisé.
 
 ## Décisions encore nécessaires
-
-- [ ] 🔴 **Limiter le débit de `/auth/login`.** Ouvert par l'auth admin du 2026-08-28 : la route
-  existe sans garde, parce que celle d'Échoppe suppose Redis et que la décision Redis pour Prisme est
-  suspendue. Trois voies — monter Redis pour Prisme, se doter d'un compteur en base, ou n'accepter
-  aucune connexion tant qu'un compteur n'existe pas. À trancher avant toute exposition réseau.
 
 - **Le mode d'identité reste ouvert, et c'est délibéré.**
   [ADR-0051](../decisions/ADR-0051-garde-credentials.md) — *proposé*, jamais accepté — dit que le

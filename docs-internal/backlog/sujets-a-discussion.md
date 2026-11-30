@@ -118,26 +118,13 @@ ouverte, ou on la traite comme un chantier de réécriture, avec son coût.
 
 ## Identité et noms
 
-### La visibilité du dépôt bloque trois choses à la fois
+### Ce que l'ouverture du dépôt n'a pas réglé
 
-*Ouvert : 2026-08-24, en héritage du sujet du nom — tranché par
-[ADR-0063](../decisions/ADR-0063-appartenance-des-paquets.md) le même jour.*
+*Ouvert : 2026-08-24, quand le dépôt était privé. Il est public, constaté le 2026-11-30.*
 
-Le dépôt est privé, et quatre chantiers butent dessus sans qu'aucun ne le possède :
-
-- **les métadonnées npm** — ADR-0062 §6 rend `repository` obligatoire sur tout paquet publié, mais il
-  pointerait aujourd'hui vers un 404. Quatre paquets publics sous licence CeCILL dont le code n'est pas
-  consultable : c'est légal, les sources voyageant dans le tarball, mais contradictoire avec ce que la
-  licence annonce ;
-- **les images runtime** — publiées sur GHCR privé parce que le dépôt l'est, ce qui oblige tout
-  hébergeur à un PAT `read:packages` avant de tirer quoi que ce soit. Les ouvrir est envisagé, et
-  c'est le même geste ;
-- **le redéploiement de la documentation sur Pages** ;
-- **la langue du système documentaire**, plus bas dans cette liste, qui est une décision de
-  positionnement — publication ouverte ou non.
-
-À trancher : le dépôt s'ouvre, il reste privé, ou il se scinde en une partie publiée et une partie
-privée. Les quatre chantiers se débloquent d'un seul geste, et aucun ne se débloque seul.
+Restent les images runtime, encore privées
+([backlog Échoppe](./echoppe.md#publication)), le redéploiement de la documentation sur Pages, et la
+langue du système documentaire, plus bas dans cette liste.
 
 ## Socle et contrats
 
@@ -156,19 +143,6 @@ traversé par `Static<>`.
 
 À trancher : une garde qui exige une revue à l'ajout d'une primitive récursive, ou rien et on
 accepte de le redécouvrir. Le sujet appartient à `@repo/fields`, pas à Elysia.
-
-### Le verdict « rester sur Elysia » n'est jamais devenu un ADR
-
-*Constat : 2026-08-16 (audit Elysia) · conservé tel quel.*
-
-L'arbitrage a été instruit sérieusement — dix-huit contraintes, requalifiées en six réellement
-imputables à Elysia, chiffrées contre Hono et Fastify — et la conclusion était **rester**, les deux
-migrations supprimant deux contraintes récurrentes au prix d'une réécriture complète et de coûts
-d'outillage neufs.
-
-Ce verdict n'est figé nulle part. Il est **daté**, et il se rouvrira de lui-même si le sujet revient
-— l'enquête complète reste dans l'historique git, au commit qui a supprimé l'audit
-correspondant. On le note ici pour ne pas la refaire de zéro.
 
 ## Sécurité
 
@@ -211,20 +185,6 @@ précision de la date. Pas avant — ce serait optimiser sans mesure.
 
 ## Prisme
 
-### `RESOURCES` mêle le commerce au RBAC générique
-
-*Constat : 2026-08-01 (périmètre Prisme) · redécouvert : 2026-08-22.*
-
-L'audit comptait quatorze entrées de commerce sur vingt-quatre. **Aujourd'hui : onze sur
-vingt-six** — `PRODUCT`, `CATEGORY`, `COLLECTION`, `VARIANT`, `ORDER`, `CART`, `WISHLIST`,
-`INVOICE`, `STOCK`, `SHIPPING_*`, `PAYMENT_*` — dans ce qui devrait être un vocabulaire d'autorisation
-agnostique. La proportion a baissé, la nature du problème non.
-
-Le sujet est **coincé derrière l'auth** : [ADR-0008](../decisions/ADR-0008-auth-sessions.md) et
-[ADR-0013](../decisions/ADR-0013-modele-rbac.md) portent tous deux la mention « à relire pour Prisme », et
-la garde des credentials ([ADR-0051](../decisions/ADR-0051-garde-credentials.md)) conditionne son choix à
-deux usages réels. Il ne s'instruit donc pas avant le vertical slice — il s'instruit **pendant**.
-
 ### Le média n'a pas de port de stockage
 
 *Constat : 2026-08-01 (périmètre Prisme) · redécouvert : 2026-08-22.*
@@ -253,7 +213,3 @@ question n'est pas « les commentaires en anglais », c'est **« le système doc
 anglais »**. C'est une décision de positionnement — publication ouverte ou non — pas de style.
 
 Le point dur : **un parc à moitié traduit serait pire que l'un ou l'autre des deux états.**
-
-Le sujet est lié à la visibilité du dépôt, déjà ouverte dans le [backlog socle](./shared.md)
-§ Distribution npm : les paquets publiés n'ont pas de `repository` parce qu'il pointerait vers un
-dépôt privé. Les deux se tranchent probablement ensemble.
