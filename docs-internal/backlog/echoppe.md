@@ -105,12 +105,9 @@ Détail : [ADR-0005](../decisions/ADR-0005-panier-stock.md).
 Avant tout bump : migration committée, SDK régénéré, gate d'image vert (base vierge et upgrade) et versions alignées.
 Voir [publication](../operations/release.md).
 
-- [ ] 🟠 **Faire tourner T3, le chemin d'upgrade.** La suite `bun run integration echoppe image`
-  passe T2, T4 et T5, mais T3 tire l'image n-1 depuis GHCR privé : sans `docker login ghcr.io`, il
-  échoue avant d'avoir rien testé. C'est le seul test qui vérifie qu'une base migre d'une image
-  publiée vers la suivante, et il n'a jamais tourné depuis le passage à `oven/bun:1`.
-
-- [ ] ⚪ **Installer une boutique réelle depuis `create-echoppe`, sur une machine x86.** Le flux
-  complet — scaffold, `docker compose up`, front qui parle à l'API — n'a jamais tourné ailleurs que
-  sur l'arm64 de la machine de développement. Tant que ce test n'a pas eu lieu, rien ne dit que
-  l'artefact publié s'installe chez quelqu'un d'autre.
+- [ ] 🟠 **Rendre l'image publique.** Elle reste privée tant que la version n'est pas stable, alors que
+  `create-echoppe` est public sur npm et génère une boutique qui la tire. Critère d'ouverture, sans
+  attendre la `1.0.0` : une installation neuve sur `x86` sans contournement, en Bun **et** en pnpm ; une
+  mise à niveau depuis la version précédente vérifiée ; la documentation d'installation, de mise à
+  jour et de sauvegarde suivie telle quelle au moins une fois. D'ici là, `create-echoppe` doit annoncer
+  que l'accès à l'image est restreint.
