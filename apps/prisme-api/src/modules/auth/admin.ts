@@ -5,19 +5,23 @@ import {
   readAdminSession,
   SESSION_DURATION_DAYS,
 } from '@repo/auth';
-import { faultBody, successSchema } from '@repo/http';
+import {
+  clientAddress,
+  faultBody,
+  limitRequests,
+  rateLimitResponse,
+  successSchema,
+} from '@repo/http';
 import { Elysia, t } from 'elysia';
+import { rateLimits } from '../../lib/rate-limit';
 import { models } from '../../model';
-import { getClientIp, logAudit } from '../audit/service';
+import { logAudit } from '../audit/service';
 import { COOKIE_NAME, cookieSchema } from './session';
 
 // Les trois routes d'une session d'administration : ouvrir, lire, fermer.
 //
-// Ce qu'elles n'ont PAS, et qui n'est pas un oubli :
+// La connexion est limitée (ADR-0077). Ce qu'elles n'ont PAS, et qui n'est pas un oubli :
 //
-// - **pas de limitation de débit.** Celle d'Échoppe s'adosse à Redis et retombe en *fail-open* sans
-//   lui ; Prisme n'a pas de Redis, et la décision le concernant est suspendue. La brancher ici
-//   donnerait l'apparence d'une garde sans la garde. C'est au backlog, nommément.
 // - **pas d'acceptation d'invitation** (ADR-0048) : il n'y a pas encore de parcours d'invitation.
 //
 // Le mode d'identité, lui, est délibérément celui d'aujourd'hui — la garde locale (ADR-0051, report
@@ -45,61 +49,13 @@ const loginResponseSchema = t.Object({
   }),
 });
 
-export const authAdminRoutes = new Elysia({ prefix: '/auth', detail: { tags: ['Auth'] } })
+const loginRoute = new Elysia()
   .use(models)
-
-  .get(
-    '/me',
-    async ({ cookie, status }) => {
-      const token = cookie[COOKIE_NAME].value;
-      if (!token) return status(401, faultBody(faults.unauthenticated()));
-
-      const result = await readAdminSession(token);
-
-      // Une session refusée ne doit pas laisser traîner son cookie : le client repart propre.
-      if (result.outcome === 'invalid') {
-        cookie[COOKIE_NAME].remove();
-        return status(401, faultBody(faults.invalidToken()));
-      }
-      if (result.outcome === 'account-disabled') {
-        cookie[COOKIE_NAME].remove();
-        return status(403, faultBody(faults.invalidState('user', 'disabled', 'active')));
-      }
-
-      return { user: result.user, role: result.role };
-    },
-    {
-      cookie: cookieSchema,
-      response: { 200: meResponseSchema, 401: 'ErrorResponse', 403: 'ErrorResponse' },
-    },
-  )
-
-  .post(
-    '/logout',
-    async ({ cookie, request }) => {
-      const userId = await destroyAdminSession(cookie[COOKIE_NAME].value);
-
-      if (userId) {
-        logAudit({
-          userId,
-          action: 'user.logout',
-          entityType: 'user',
-          entityId: userId,
-          ipAddress: getClientIp(request.headers),
-        });
-      }
-
-      cookie[COOKIE_NAME].remove();
-      return { success: true };
-    },
-    { cookie: cookieSchema, response: { 200: successSchema } },
-  )
-
+  .use(limitRequests(rateLimits.adminLogin))
   .post(
     '/login',
-    async ({ body, cookie, request, status }) => {
-      const ipAddress =
-        request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
+    async ({ body, cookie, request, status, server }) => {
+      const ipAddress = clientAddress(request, server) ?? 'unknown';
       const userAgent = request.headers.get('user-agent') || 'unknown';
 
       const result = await authenticateAdmin(body, { ipAddress, userAgent });
@@ -143,6 +99,59 @@ export const authAdminRoutes = new Elysia({ prefix: '/auth', detail: { tags: ['A
         200: loginResponseSchema,
         401: 'ErrorResponse',
         403: 'ErrorResponse',
+        429: rateLimitResponse,
       },
     },
   );
+
+export const authAdminRoutes = new Elysia({ prefix: '/auth', detail: { tags: ['Auth'] } })
+  .use(models)
+
+  .get(
+    '/me',
+    async ({ cookie, status }) => {
+      const token = cookie[COOKIE_NAME].value;
+      if (!token) return status(401, faultBody(faults.unauthenticated()));
+
+      const result = await readAdminSession(token);
+
+      // Une session refusée ne doit pas laisser traîner son cookie : le client repart propre.
+      if (result.outcome === 'invalid') {
+        cookie[COOKIE_NAME].remove();
+        return status(401, faultBody(faults.invalidToken()));
+      }
+      if (result.outcome === 'account-disabled') {
+        cookie[COOKIE_NAME].remove();
+        return status(403, faultBody(faults.invalidState('user', 'disabled', 'active')));
+      }
+
+      return { user: result.user, role: result.role };
+    },
+    {
+      cookie: cookieSchema,
+      response: { 200: meResponseSchema, 401: 'ErrorResponse', 403: 'ErrorResponse' },
+    },
+  )
+
+  .post(
+    '/logout',
+    async ({ cookie, request, server }) => {
+      const userId = await destroyAdminSession(cookie[COOKIE_NAME].value);
+
+      if (userId) {
+        logAudit({
+          userId,
+          action: 'user.logout',
+          entityType: 'user',
+          entityId: userId,
+          ipAddress: clientAddress(request, server),
+        });
+      }
+
+      cookie[COOKIE_NAME].remove();
+      return { success: true };
+    },
+    { cookie: cookieSchema, response: { 200: successSchema } },
+  )
+
+  .use(loginRoute);

@@ -10,10 +10,10 @@ import {
 } from '@repo/auth';
 import { entityResourceName, loadEntities } from '@repo/entities';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '@repo/http';
+import { clientAddress, faultBody } from '@repo/http';
 import { successSchema, withAuthErrors } from '../../lib/response';
 import { models } from '../../model';
-import { getClientIp, logAudit } from '../audit/service';
+import { logAudit } from '../audit/service';
 import { isFirstRank, permissionGuard } from '../auth/rbac';
 
 // Schemas
@@ -192,7 +192,7 @@ export const rolesRoutes = new Elysia({ prefix: '/roles', detail: { tags: ['Role
   .use(permissionGuard('role', 'create'))
   .post(
     '/',
-    async ({ body, currentUser, request }) => {
+    async ({ body, currentUser, request, server }) => {
       const [created] = await db
         .insert(role)
         .values({
@@ -209,7 +209,7 @@ export const rolesRoutes = new Elysia({ prefix: '/roles', detail: { tags: ['Role
         entityType: 'role',
         entityId: created.id,
         data: { name: created.name, scope: created.scope },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return created;
@@ -225,7 +225,7 @@ export const rolesRoutes = new Elysia({ prefix: '/roles', detail: { tags: ['Role
   .use(permissionGuard('role', 'update'))
   .put(
     '/:id',
-    async ({ params, body, status, currentUser, request }) => {
+    async ({ params, body, status, currentUser, request, server }) => {
       const [existing] = await db.select().from(role).where(eq(role.id, params.id));
       if (!existing) {
         return status(404, faultBody(faults.notFound('role')));
@@ -250,7 +250,7 @@ export const rolesRoutes = new Elysia({ prefix: '/roles', detail: { tags: ['Role
         entityType: 'role',
         entityId: params.id,
         data: { name: updated.name, scope: updated.scope },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return updated;
@@ -271,7 +271,7 @@ export const rolesRoutes = new Elysia({ prefix: '/roles', detail: { tags: ['Role
   .use(permissionGuard('role', 'delete'))
   .delete(
     '/:id',
-    async ({ params, status, currentUser, request }) => {
+    async ({ params, status, currentUser, request, server }) => {
       const [existing] = await db.select().from(role).where(eq(role.id, params.id));
       if (!existing) {
         return status(404, faultBody(faults.notFound('role')));
@@ -301,7 +301,7 @@ export const rolesRoutes = new Elysia({ prefix: '/roles', detail: { tags: ['Role
         entityType: 'role',
         entityId: params.id,
         data: { name: existing.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       invalidatePermissionCache(params.id);
@@ -323,7 +323,7 @@ export const rolesRoutes = new Elysia({ prefix: '/roles', detail: { tags: ['Role
   .use(permissionGuard('permission', 'update'))
   .put(
     '/:id/permissions',
-    async ({ params, body, status, currentUser, request, principal }) => {
+    async ({ params, body, status, currentUser, request, principal, server }) => {
       const [existing] = await db.select().from(role).where(eq(role.id, params.id));
       if (!existing) {
         return status(404, faultBody(faults.notFound('role')));
@@ -389,7 +389,7 @@ export const rolesRoutes = new Elysia({ prefix: '/roles', detail: { tags: ['Role
         entityType: 'role',
         entityId: params.id,
         data: { permissionsCount: body.permissions.length },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       invalidatePermissionCache(params.id);

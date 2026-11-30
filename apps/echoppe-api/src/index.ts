@@ -1,5 +1,6 @@
 import './env'; // garde-fou config — DOIT précéder tout import de @echoppe/core / ./app (cf. env.ts)
 import { fileURLToPath } from 'node:url';
+import { describeRateLimit } from '@repo/http';
 import { db, runMigrations } from '@repo/db';
 import { user } from '@repo/auth';
 import { app } from './app';
@@ -49,6 +50,9 @@ if (process.env.RUN_MIGRATIONS) {
 // avant le dernier redémarrage doit rester citable dès la première requête, et non à partir du
 // prochain push.
 await syncEntityReferences();
+
+// Avant le `listen` : un réglage illisible doit empêcher de servir.
+console.log(describeRateLimit());
 
 app.listen({ port: Number(port), hostname: '0.0.0.0' });
 

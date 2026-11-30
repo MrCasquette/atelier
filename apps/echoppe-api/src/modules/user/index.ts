@@ -2,11 +2,17 @@ import { faults } from '@echoppe/core';
 import { role, session, user } from '@repo/auth';
 import { and, count, db, desc, eq, ilike, or, sql } from '@repo/db';
 import { Elysia, t } from 'elysia';
-import { buildListResponse, faultBody, listResponse, parseListQuery } from '@repo/http';
+import {
+  buildListResponse,
+  clientAddress,
+  faultBody,
+  listResponse,
+  parseListQuery,
+} from '@repo/http';
 import { mailPlugin } from '../../lib/mail';
 import { successSchema, withCrudErrors } from '../../lib/response';
 import { models } from '../../model';
-import { getClientIp, logAudit } from '../audit/service';
+import { logAudit } from '../audit/service';
 import { type EchoppePrincipal, isFirstRankRoleKey, permissionGuard } from '../auth/rbac';
 import { inviteUser, unusablePasswordHash } from './invitation';
 
@@ -266,7 +272,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
   // POST /users - Créer utilisateur
   .post(
     '/',
-    async ({ body, mail, status, currentUser, request }) => {
+    async ({ body, mail, status, currentUser, request, server }) => {
       // Check if email already exists
       const [existing] = await db
         .select({ id: user.id })
@@ -316,7 +322,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
         entityType: 'user',
         entityId: newUser.id,
         data: { email: newUser.email },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       // Le lien ne sort QUE faute de fournisseur — jamais en doublon d'un envoi réussi.
@@ -335,7 +341,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
   // PATCH /users/:id - Modifier utilisateur
   .patch(
     '/:id',
-    async ({ params, body, status, currentUser, request, principal }) => {
+    async ({ params, body, status, currentUser, request, principal, server }) => {
       const [existing] = await db
         .select({ id: user.id, isOwner: user.isOwner })
         .from(user)
@@ -406,7 +412,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
           entityType: 'user',
           entityId: params.id,
           data: { fieldsUpdated: Object.keys(updates).filter((k) => k !== 'passwordHash') },
-          ipAddress: getClientIp(request.headers),
+          ipAddress: clientAddress(request, server),
         });
       }
 
@@ -472,7 +478,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
   // DELETE /users/:id - Supprimer utilisateur
   .delete(
     '/:id',
-    async ({ params, status, currentUser, request, principal }) => {
+    async ({ params, status, currentUser, request, principal, server }) => {
       const [existing] = await db
         .select({ id: user.id, isOwner: user.isOwner })
         .from(user)
@@ -507,7 +513,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
         action: 'user.delete',
         entityType: 'user',
         entityId: params.id,
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return { success: true };
@@ -525,7 +531,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
   // secret (ADR-0048). Même jeton que l'invitation — inviter et débloquer sont le même acte.
   .post(
     '/:id/reset',
-    async ({ params, mail, status, currentUser, request, principal }) => {
+    async ({ params, mail, status, currentUser, request, principal, server }) => {
       const [target] = await db
         .select({ id: user.id, email: user.email, firstName: user.firstName })
         .from(user)
@@ -555,7 +561,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
         entityType: 'user',
         entityId: target.id,
         data: { email: target.email },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return delivery.by === 'link'
@@ -576,7 +582,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
   // sera refusé quand même — la propriété ne se prend pas, elle se donne.
   .post(
     '/:id/ownership',
-    async ({ params, status, currentUser, request, principal }) => {
+    async ({ params, status, currentUser, request, principal, server }) => {
       if (!isTheOwner(principal)) {
         return status(403, rankRefusal('transfer_ownership'));
       }
@@ -614,7 +620,7 @@ export const usersRoutes = new Elysia({ prefix: '/users', detail: { tags: ['User
         entityType: 'user',
         entityId: params.id,
         data: { to: target.email },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return { success: true };

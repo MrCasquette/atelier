@@ -1,9 +1,15 @@
 import { faults } from '@echoppe/core';
 import { Elysia, t } from 'elysia';
-import { buildListResponse, faultBody, getPaginationParams, listResponse } from '@repo/http';
+import {
+  buildListResponse,
+  clientAddress,
+  faultBody,
+  getPaginationParams,
+  listResponse,
+} from '@repo/http';
 import { successSchema, withAuthErrors } from '../../lib/response';
 import { models } from '../../model';
-import { getClientIp, logAudit } from '../audit/service';
+import { logAudit } from '../audit/service';
 import { permissionGuard } from '../auth/rbac';
 import {
   batchDeleteBody,
@@ -69,7 +75,7 @@ export const mediaItemRoutes = new Elysia({ prefix: '/media', detail: { tags: ['
   // POST /media/upload - Téléversement d'un ou plusieurs fichiers
   .post(
     '/upload',
-    async ({ body, currentUser, request }) => {
+    async ({ body, currentUser, request, server }) => {
       const files = Array.isArray(body.file) ? body.file : [body.file];
       const created = await uploadMedia(files, {
         folder: body.folder,
@@ -83,7 +89,7 @@ export const mediaItemRoutes = new Elysia({ prefix: '/media', detail: { tags: ['
           entityType: 'media',
           entityId: item.id,
           data: { filename: item.filenameOriginal, mimeType: item.mimeType },
-          ipAddress: getClientIp(request.headers),
+          ipAddress: clientAddress(request, server),
         });
       }
 
@@ -132,7 +138,7 @@ export const mediaItemRoutes = new Elysia({ prefix: '/media', detail: { tags: ['
   // DELETE /media/:id
   .delete(
     '/:id',
-    async ({ params, status, currentUser, request }) => {
+    async ({ params, status, currentUser, request, server }) => {
       const deleted = await deleteMedia(params.id);
 
       if (!deleted) return status(404, faultBody(faults.notFound('media')));
@@ -143,7 +149,7 @@ export const mediaItemRoutes = new Elysia({ prefix: '/media', detail: { tags: ['
         entityType: 'media',
         entityId: params.id,
         data: { filename: deleted.filenameOriginal },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return { success: true };

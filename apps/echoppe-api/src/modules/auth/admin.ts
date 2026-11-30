@@ -6,12 +6,11 @@ import {
   SESSION_DURATION_DAYS,
 } from '@repo/auth';
 import { Elysia, t } from 'elysia';
-import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '@repo/http';
-import { authRateLimitOptions, invitationRateLimitOptions } from '../../lib/rate-limit';
+import { clientAddress, faultBody, limitRequests } from '@repo/http';
+import { rateLimits } from '../../lib/rate-limit';
 import { rateLimitResponse, successSchema } from '../../lib/response';
 import { models } from '../../model';
-import { getClientIp, logAudit } from '../audit/service';
+import { logAudit } from '../audit/service';
 import { consumePasswordToken } from '../user/invitation';
 import { COOKIE_NAME, cookieSchema } from './session';
 
@@ -58,7 +57,7 @@ const loginResponseSchema = t.Object({
 // solidaires, et dix échecs de connexion empêcheraient un invité d'ouvrir son compte.
 const acceptInvitationRoute = new Elysia()
   .use(models)
-  .use(rateLimit(invitationRateLimitOptions))
+  .use(limitRequests(rateLimits.invitation))
   .post(
     '/accept-invitation',
     async ({ body, status }) => {
@@ -95,12 +94,11 @@ const acceptInvitationRoute = new Elysia()
 // Rate-limited login route (separate instance for scoped rate limiting)
 const loginRoute = new Elysia()
   .use(models)
-  .use(rateLimit(authRateLimitOptions))
+  .use(limitRequests(rateLimits.adminLogin))
   .post(
     '/login',
-    async ({ body, cookie, request, status }) => {
-      const ipAddress =
-        request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
+    async ({ body, cookie, request, status, server }) => {
+      const ipAddress = clientAddress(request, server) ?? 'unknown';
       const userAgent = request.headers.get('user-agent') || 'unknown';
 
       const result = await authenticateAdmin(body, { ipAddress, userAgent });
@@ -186,7 +184,7 @@ export const authAdminRoutes = new Elysia({ prefix: '/auth', detail: { tags: ['A
   // POST /auth/logout - NO rate limit
   .post(
     '/logout',
-    async ({ cookie, request }) => {
+    async ({ cookie, request, server }) => {
       const userId = await destroyAdminSession(cookie[COOKIE_NAME].value);
 
       if (userId) {
@@ -195,7 +193,7 @@ export const authAdminRoutes = new Elysia({ prefix: '/auth', detail: { tags: ['A
           action: 'user.logout',
           entityType: 'user',
           entityId: userId,
-          ipAddress: getClientIp(request.headers),
+          ipAddress: clientAddress(request, server),
         });
       }
 

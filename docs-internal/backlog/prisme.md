@@ -57,10 +57,6 @@ pas le contrat.
   seul le résolveur écrit.
 
   **Ce qui lui manque, sciemment**, et qui n'est pas dans les routes par oubli :
-  - **la limitation de débit sur `/auth/login`.** Celle d'Échoppe s'adosse à Redis et retombe en
-    *fail-open* sans lui ; Prisme n'a pas de Redis et la décision est suspendue. La brancher telle
-    quelle donnerait l'apparence d'une garde sans la garde. **C'est la lacune la plus sérieuse du
-    lot** : la connexion est aujourd'hui exposée au bourrinage.
   - **inviter un second administrateur** (ADR-0048). Ce n'est pas « pas encore de parcours » : c'est
     une fonctionnalité que Prisme doit avoir et qui manque. Elle traîne les **routes utilisateur**,
     que Prisme n'a pas du tout — inviter se fait dans `POST /users`, au sein d'un module de six cent

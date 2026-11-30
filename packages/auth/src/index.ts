@@ -36,7 +36,6 @@ export {
 export {
   type AuditEntry,
   createAuditLogger,
-  getClientIp,
   type SharedAuditAction,
   type SharedAuditEntity,
 } from './audit';

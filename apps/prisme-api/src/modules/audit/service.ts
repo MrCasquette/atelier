@@ -5,8 +5,6 @@ import {
   type SharedAuditEntity,
 } from '@repo/auth';
 
-export { getClientIp } from '@repo/auth';
-
 // Le journal de Prisme : exactement ce que le socle connaît.
 //
 // Aucune action propre à joindre — Prisme n'a pas de domaine hors du contenu, comme pour son

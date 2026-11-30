@@ -28,7 +28,7 @@
     },
     "apps/echoppe-admin": {
       "name": "@echoppe/admin",
-      "version": "0.9.2",
+      "version": "0.9.5",
       "dependencies": {
         "@axiome-apps/atelier-prose": "workspace:*",
         "@echoppe/api": "workspace:*",
@@ -65,7 +65,7 @@
     },
     "apps/echoppe-api": {
       "name": "@echoppe/api",
-      "version": "0.9.2",
+      "version": "0.9.5",
       "dependencies": {
         "@echoppe/core": "workspace:*",
         "@elysiajs/cors": "^1.4.3",
@@ -84,8 +84,6 @@
         "@repo/references": "workspace:*",
         "@repo/shared": "workspace:*",
         "elysia": "^1.4.32",
-        "elysia-rate-limit": "^4.6.3",
-        "ioredis": "^5.11.1",
       },
       "devDependencies": {
         "bun-types": "^1.4.5",
@@ -94,7 +92,7 @@
     },
     "apps/echoppe-store": {
       "name": "@echoppe/store",
-      "version": "0.0.5",
+      "version": "0.0.6",
       "dependencies": {
         "@astrojs/node": "^11.1.14",
         "@axiome-apps/echoppe-client": "workspace:*",
@@ -189,9 +187,9 @@
     },
     "packages/content": {
       "name": "@axiome-apps/atelier-content",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "dependencies": {
-        "@axiome-apps/atelier-prose": "^0.1.1",
+        "@axiome-apps/atelier-prose": "^0.1.2",
       },
       "devDependencies": {
         "@types/node": "^26.6.11",
@@ -201,7 +199,7 @@
     },
     "packages/create-echoppe": {
       "name": "create-echoppe",
-      "version": "0.2.2",
+      "version": "0.2.5",
       "bin": {
         "create-echoppe": "dist/index.js",
       },
@@ -215,7 +213,7 @@
     },
     "packages/create-prisme": {
       "name": "create-prisme",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "bin": {
         "create-prisme": "dist/index.js",
       },
@@ -238,7 +236,7 @@
     },
     "packages/echoppe-client": {
       "name": "@axiome-apps/echoppe-client",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "dependencies": {
         "openapi-fetch": "^0.17.0",
       },
@@ -310,6 +308,8 @@
         "@repo/db": "workspace:*",
         "@repo/shared": "workspace:*",
         "elysia": "^1.4.32",
+        "elysia-rate-limit": "^4.6.3",
+        "ioredis": "^5.11.1",
       },
       "devDependencies": {
         "bun-types": "^1.4.5",
@@ -395,7 +395,7 @@
     },
     "packages/prose": {
       "name": "@axiome-apps/atelier-prose",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "dependencies": {
         "mdast-util-directive": "^3.2.1",
         "mdast-util-from-markdown": "^2.1.0",

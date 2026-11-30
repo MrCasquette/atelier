@@ -1,8 +1,17 @@
-import { faults, option, optionValue, personalizationField, product, productOption, variant, variantOptionValue } from '@echoppe/core';
+import {
+  faults,
+  option,
+  optionValue,
+  personalizationField,
+  product,
+  productOption,
+  variant,
+  variantOptionValue,
+} from '@echoppe/core';
 import { db, eq } from '@repo/db';
 import { slugify } from '@repo/shared';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '@repo/http';
+import { clientAddress, faultBody } from '@repo/http';
 import {
   successSchema,
   withAuthErrors,
@@ -11,7 +20,7 @@ import {
   withReadErrors,
 } from '../../../lib/response';
 import { models } from '../../../model';
-import { getClientIp, logAudit } from '../../audit/service';
+import { logAudit } from '../../audit/service';
 import { permissionGuard } from '../../auth/rbac';
 import { getRelatedProductIds, setRelatedProducts } from './related';
 import {
@@ -66,7 +75,7 @@ export const productCrudRoutes = new Elysia()
   .use(permissionGuard('product', 'create'))
   .post(
     '/',
-    async ({ body, currentUser, request }) => {
+    async ({ body, currentUser, request, server }) => {
       const [created] = await db
         .insert(product)
         .values({
@@ -91,7 +100,7 @@ export const productCrudRoutes = new Elysia()
         entityType: 'product',
         entityId: created.id,
         data: { name: created.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return created;
@@ -103,7 +112,7 @@ export const productCrudRoutes = new Elysia()
   .use(permissionGuard('product', 'update'))
   .put(
     '/:id',
-    async ({ params, body, status, currentUser, request }) => {
+    async ({ params, body, status, currentUser, request, server }) => {
       const [updated] = await db
         .update(product)
         .set({
@@ -130,7 +139,7 @@ export const productCrudRoutes = new Elysia()
         entityType: 'product',
         entityId: params.id,
         data: { name: updated.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return updated;
@@ -185,7 +194,7 @@ export const productCrudRoutes = new Elysia()
   .use(permissionGuard('product', 'delete'))
   .delete(
     '/:id',
-    async ({ params, status, currentUser, request }) => {
+    async ({ params, status, currentUser, request, server }) => {
       const [deleted] = await db.delete(product).where(eq(product.id, params.id)).returning();
       if (!deleted) return status(404, faultBody(faults.notFound('product')));
 
@@ -195,7 +204,7 @@ export const productCrudRoutes = new Elysia()
         entityType: 'product',
         entityId: params.id,
         data: { name: deleted.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return { success: true };

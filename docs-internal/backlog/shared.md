@@ -356,9 +356,8 @@ circonstancielle plutôt que sur une garde.
   factice lorsqu'un utilisateur est introuvable »). Il est consolidé ici parce que `authenticate`
   vit dans `@repo/auth`, un paquet partagé, et que les deux volets se corrigent d'un seul geste.
 
-  Dépendance, pas doublon : la **limitation de débit** sur les endpoints d'authentification est
-  suivie dans le [backlog Échoppe](./echoppe.md) (« Rate-limit fail-open sans Redis »). Sans elle,
-  l'énumération reste possible, seulement plus lente — aucun des correctifs ci-dessus ne la remplace.
+  La limitation de débit ([ADR-0077](../decisions/ADR-0077-la-limitation-de-debit-vaut-sans-redis.md))
+  ralentit l'énumération sans la supprimer : aucun des correctifs ci-dessus n'en est remplacé.
 
   Arbitrage séparé, à décider et non à corriger : l'inscription client rend `email-taken`
   (`customer-service.ts:104`), une énumération explicite sur un endpoint public. Le durcissement

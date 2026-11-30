@@ -101,9 +101,8 @@ if (hasPermission(currentRole, 'products.delete')) {
 ## Sécurité
 
 ### Rate Limiting
-Les endpoints sensibles sont protégés :
-- `/auth/login` : 5 req/min
-- `/auth/register` : 3 req/min
+La connexion, l'inscription et le mot de passe sont limités par adresse — seuils dans
+[l'API](./api.md#rate-limiting).
 
 ### Validation User-Agent
 Les sessions vérifient le User-Agent pour détecter les changements suspects.

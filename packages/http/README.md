@@ -19,7 +19,10 @@ d'un paquet. Elysia entre ici, où c'est la raison d'être.
 
 ## Frontière
 
-**Ni route, ni plugin.** Un paquet qui porte des routes les écrit chez lui et importe ces enveloppes.
+**Aucune route.** Un paquet qui porte des routes les écrit chez lui et importe ces enveloppes. Un
+plugin concret qui ne connaît aucun vocabulaire a sa place ici : les en-têtes de sécurité et la
+limitation de débit ([ADR-0077](../../docs-internal/decisions/ADR-0077-la-limitation-de-debit-vaut-sans-redis.md)).
+Les surfaces limitées, leurs seuils et leurs messages restent au produit.
 
 **Aucun registre de modèles.** Les helpers de réponse acceptent large et c'est l'appelant qui
 rétrécit : le registre d'un produit contient son commerce, donc aucun paquet ne peut en connaître

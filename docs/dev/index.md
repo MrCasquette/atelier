@@ -30,7 +30,7 @@ echoppe/
 | [Elysia](https://elysiajs.com/) | Framework web |
 | [Drizzle ORM](https://orm.drizzle.team/) | ORM type-safe |
 | [PostgreSQL](https://www.postgresql.org/) | Base de données |
-| [Redis](https://redis.io/) | Cache / rate-limit distribué (optionnel) |
+| [Redis](https://redis.io/) | Compteurs de limitation partagés entre instances (optionnel) |
 
 ### Admin (`apps/echoppe-admin`)
 

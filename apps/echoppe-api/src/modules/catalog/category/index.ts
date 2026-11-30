@@ -2,7 +2,7 @@ import { category, faults, product } from '@echoppe/core';
 import { and, db, eq } from '@repo/db';
 import { slugify } from '@repo/shared';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '@repo/http';
+import { clientAddress, faultBody } from '@repo/http';
 import {
   successSchema,
   withAuthErrors,
@@ -11,7 +11,7 @@ import {
   withReadErrors,
 } from '../../../lib/response';
 import { models } from '../../../model';
-import { getClientIp, logAudit } from '../../audit/service';
+import { logAudit } from '../../audit/service';
 import { isPrivilegedRequest, permissionGuard } from '../../auth/rbac';
 import { productSubListQuery, queryProductCards } from '../product/shared';
 import { visibilityFilter } from '../visibility';
@@ -66,10 +66,7 @@ export const categoriesRoutes = new Elysia({
   .get(
     '/',
     async ({ cookie, headers }) => {
-      const all = await isPrivilegedRequest(
-        cookie,
-        headers.authorization,
-      );
+      const all = await isPrivilegedRequest(cookie, headers.authorization);
       return db
         .select()
         .from(category)
@@ -83,10 +80,7 @@ export const categoriesRoutes = new Elysia({
   .get(
     '/:id',
     async ({ params, status, cookie, headers }) => {
-      const all = await isPrivilegedRequest(
-        cookie,
-        headers.authorization,
-      );
+      const all = await isPrivilegedRequest(cookie, headers.authorization);
       const [found] = await db
         .select()
         .from(category)
@@ -104,10 +98,7 @@ export const categoriesRoutes = new Elysia({
   .get(
     '/by-slug/:slug',
     async ({ params, status, cookie, headers }) => {
-      const all = await isPrivilegedRequest(
-        cookie,
-        headers.authorization,
-      );
+      const all = await isPrivilegedRequest(cookie, headers.authorization);
       const [found] = await db
         .select()
         .from(category)
@@ -125,10 +116,7 @@ export const categoriesRoutes = new Elysia({
   .get(
     '/:id/products',
     async ({ params, query, status, cookie, headers }) => {
-      const all = await isPrivilegedRequest(
-        cookie,
-        headers.authorization,
-      );
+      const all = await isPrivilegedRequest(cookie, headers.authorization);
       const [categoryExists] = await db
         .select({ id: category.id })
         .from(category)
@@ -157,7 +145,7 @@ export const categoriesRoutes = new Elysia({
   .use(permissionGuard('category', 'create'))
   .post(
     '/',
-    async ({ body, currentUser, request }) => {
+    async ({ body, currentUser, request, server }) => {
       const [created] = await db
         .insert(category)
         .values({
@@ -177,7 +165,7 @@ export const categoriesRoutes = new Elysia({
         entityType: 'category',
         entityId: created.id,
         data: { name: created.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return created;
@@ -193,7 +181,7 @@ export const categoriesRoutes = new Elysia({
   .use(permissionGuard('category', 'update'))
   .put(
     '/:id',
-    async ({ params, body, status, currentUser, request }) => {
+    async ({ params, body, status, currentUser, request, server }) => {
       const [updated] = await db
         .update(category)
         .set({
@@ -214,7 +202,7 @@ export const categoriesRoutes = new Elysia({
         entityType: 'category',
         entityId: params.id,
         data: { name: updated.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return updated;
@@ -255,7 +243,7 @@ export const categoriesRoutes = new Elysia({
   .use(permissionGuard('category', 'delete'))
   .delete(
     '/:id',
-    async ({ params, status, currentUser, request }) => {
+    async ({ params, status, currentUser, request, server }) => {
       const [deleted] = await db.delete(category).where(eq(category.id, params.id)).returning();
       if (!deleted) return status(404, faultBody(faults.notFound('category')));
 
@@ -265,7 +253,7 @@ export const categoriesRoutes = new Elysia({
         entityType: 'category',
         entityId: params.id,
         data: { name: deleted.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return { success: true };

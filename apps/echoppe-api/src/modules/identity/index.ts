@@ -1,7 +1,8 @@
+import { clientAddress } from '@repo/http';
 import { Elysia } from 'elysia';
 import { withAuthErrors, withReadErrors } from '../../lib/response';
 import { models } from '../../model';
-import { getClientIp, logAudit } from '../audit/service';
+import { logAudit } from '../audit/service';
 import { permissionGuard } from '../auth/rbac';
 import { identityBody } from './model';
 import { listCountries, readIdentity, saveIdentity } from './service';
@@ -35,7 +36,7 @@ export const identityRoutes = new Elysia({ prefix: '/identity', detail: { tags: 
   // PUT /identity - Crée ou met à jour (upsert)
   .put(
     '/',
-    async ({ body, currentUser, request }) => {
+    async ({ body, currentUser, request, server }) => {
       const result = await saveIdentity(body);
 
       logAudit({
@@ -44,7 +45,7 @@ export const identityRoutes = new Elysia({ prefix: '/identity', detail: { tags: 
         entityType: 'identity',
         entityId: result.site?.id,
         data: { name: result.site?.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return result;

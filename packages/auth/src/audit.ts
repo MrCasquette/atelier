@@ -61,13 +61,7 @@ export type SharedAuditAction =
   | 'identity.update';
 
 /** Les types d'entité que ces actions désignent. */
-export type SharedAuditEntity =
-  | 'user'
-  | 'role'
-  | 'permission'
-  | 'media'
-  | 'folder'
-  | 'identity';
+export type SharedAuditEntity = 'user' | 'role' | 'permission' | 'media' | 'folder' | 'identity';
 
 /** Ce qu'une entrée de journal porte, fermé sur le vocabulaire d'un produit. */
 export type AuditEntry<A extends string, E extends string> = {
@@ -104,29 +98,4 @@ export function createAuditLogger<A extends string, E extends string>() {
       console.error('[Audit] Failed to log action:', entry.action, error);
     }
   };
-}
-
-/**
- * L'IP de l'appelant : en-têtes de proxy d'abord, socket ensuite.
- *
- * Aucun vocabulaire de produit ici — c'est du transport, et les deux produits sont derrière le
- * même genre de proxy.
- */
-export function getClientIp(
-  headers: Headers,
-  server?: { requestIP?: (req: Request) => { address: string } | null },
-  request?: Request,
-): string | undefined {
-  const forwarded = headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0]?.trim();
-
-  const realIp = headers.get('x-real-ip');
-  if (realIp) return realIp;
-
-  if (server?.requestIP && request) {
-    const ip = server.requestIP(request)?.address;
-    if (ip) return ip;
-  }
-
-  return undefined;
 }

@@ -51,6 +51,11 @@ services:
     environment:
       DATABASE_URL: postgresql://echoppe:echoppe@db:5432/echoppe
       ADMIN_URL: http://localhost:8100/-/admin
+      # Proxys devant l'API : 0 en accès direct, 1 derrière Caddy, Traefik ou nginx.
+      # Mal réglé derrière un proxy, tous les visiteurs partagent les mêmes limites d'essais.
+      TRUSTED_PROXY_HOPS: 0
+      # Facultatif, pour partager ces limites entre plusieurs instances.
+      # REDIS_URL: redis://redis:6379
       # === À MODIFIER ===
       ENCRYPTION_KEY: votre-cle-ici         # Générer avec: openssl rand -base64 32
     ports:
@@ -136,13 +141,19 @@ Pour changer les ports ou les URLs :
 environment:
   ADMIN_URL: https://admin.maboutique.fr   # URL publique de l'admin
   STORE_URL: https://maboutique.fr         # URL publique du front (CORS)
+  TRUSTED_PROXY_HOPS: 1                    # Un proxy devant l'API
 ports:
   - '8080:8100'  # Changer le port exposé
 ```
 
+::: warning Derrière un proxy, déclarez-le
+Réglez `TRUSTED_PROXY_HOPS` (`1` pour un seul proxy), sans quoi tous les visiteurs partagent les
+mêmes limites d'essais : [derrière un proxy](./configuration.md#derriere-un-proxy).
+:::
+
 ::: tip Redis (optionnel)
-Le rate-limit distribué s'active en fournissant `REDIS_URL` à l'`api` (sinon il se
-dégrade sans erreur). Non requis pour un déploiement standard.
+La limitation de débit compte en mémoire. `REDIS_URL` partage ses compteurs entre plusieurs
+instances ; non requis pour un déploiement standard.
 :::
 
 ### Mise à jour

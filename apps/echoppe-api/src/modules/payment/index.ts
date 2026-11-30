@@ -5,14 +5,30 @@ import type {
   StripeCredentials,
 } from '@echoppe/core';
 import type { CommunicationService } from '@repo/communication';
-import { cart, customer, faults, PAYMENT_EVENT_BY_STATUS, getPaymentAdapter, getProviderStatus, isPaymentProvider, order, orderItem, payment, paymentEvent, resetPaymentAdapters, saveProviderCredentials, sendOrderConfirmation, stockMove, variant } from '@echoppe/core';
+import {
+  cart,
+  customer,
+  faults,
+  PAYMENT_EVENT_BY_STATUS,
+  getPaymentAdapter,
+  getProviderStatus,
+  isPaymentProvider,
+  order,
+  orderItem,
+  payment,
+  paymentEvent,
+  resetPaymentAdapters,
+  saveProviderCredentials,
+  sendOrderConfirmation,
+  stockMove,
+  variant,
+} from '@echoppe/core';
 import { and, db, eq, gte, sql } from '@repo/db';
 import { isEncryptionConfigured } from '@repo/shared';
 import { mailPlugin } from '../../lib/mail';
 import { Elysia, t } from 'elysia';
-import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '@repo/http';
-import { webhookRateLimitOptions } from '../../lib/rate-limit';
+import { faultBody, limitRequests } from '@repo/http';
+import { rateLimits } from '../../lib/rate-limit';
 import { errorSchema, successSchema } from '../../lib/response';
 import { models } from '../../model';
 import { customerAuthPlugin } from '../auth/customer-session';
@@ -326,7 +342,7 @@ export const paymentsRoutes = new Elysia({ prefix: '/payments', detail: { tags: 
     new Elysia()
       .use(mailPlugin)
       .use(models)
-      .use(rateLimit(webhookRateLimitOptions))
+      .use(limitRequests(rateLimits.webhook))
       .post(
         '/webhook/:provider',
         async ({ mail, params, request, status }) => {

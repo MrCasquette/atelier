@@ -1,9 +1,8 @@
 import { faults } from '@echoppe/core';
 import { Elysia, t } from 'elysia';
-import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '@repo/http';
+import { faultBody, limitRequests } from '@repo/http';
 import { mailPlugin } from '../../lib/mail';
-import { strictRateLimitOptions } from '../../lib/rate-limit';
+import { rateLimits } from '../../lib/rate-limit';
 import { messageSchema, withRateLimitErrors, withServiceErrors } from '../../lib/response';
 import { models } from '../../model';
 import { sendContactMessage } from './service';
@@ -18,7 +17,7 @@ const contactBody = t.Object({
 export const contactRoutes = new Elysia({ prefix: '/contact' })
   .use(mailPlugin)
   .use(models)
-  .use(rateLimit(strictRateLimitOptions))
+  .use(limitRequests(rateLimits.contact))
   .post(
     '/',
     async ({ body, mail, status }) => {

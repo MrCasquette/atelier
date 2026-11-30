@@ -50,6 +50,11 @@ API_PORT=8100
 # URL publique du front, transmise à l'API (CORS / liens absolus).
 STORE_URL=http://localhost:4321
 
+# ─── Limitation de débit ───────────────────────────────────────────────
+# Derrière un proxy (Caddy, Traefik, nginx), mettez 1 : sans cela, tous vos visiteurs partagent
+# les mêmes limites. Le port de l'API ne doit alors plus être joignable en direct.
+TRUSTED_PROXY_HOPS=0
+
 # Clé de chiffrement — générée automatiquement, gardez-la secrète.
 ENCRYPTION_KEY=${encryptionKey}
 `;

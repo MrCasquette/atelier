@@ -1,6 +1,6 @@
 import { faults } from '@prisme/core';
 import { getSessionFromToken } from '@repo/auth';
-import { cookieValue, faultBody } from '@repo/http';
+import { clientAddress, cookieValue, faultBody } from '@repo/http';
 import { Elysia, t } from 'elysia';
 
 // Ce qui reste du transport : le nom du cookie, son schéma, et la macro qui refuse en 401. La
@@ -27,7 +27,7 @@ export const cookieSchema = t.Cookie({
  */
 export const authPlugin = new Elysia({ name: 'auth' }).macro({
   auth: {
-    async resolve({ cookie, request, status }) {
+    async resolve({ cookie, request, server, status }) {
       const token = cookieValue(cookie, COOKIE_NAME);
       const sessionData = await getSessionFromToken(token);
 
@@ -46,10 +46,7 @@ export const authPlugin = new Elysia({ name: 'auth' }).macro({
       }
 
       // Un changement d'IP est signalé, jamais bloquant : les réseaux mobiles en changent seuls.
-      const currentIp =
-        request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-        request.headers.get('x-real-ip') ??
-        'unknown';
+      const currentIp = clientAddress(request, server) ?? 'unknown';
       if (sessionData.storedIpAddress && sessionData.storedIpAddress !== currentIp) {
         console.info('[Security] IP change detected for admin session', {
           userId: sessionData.currentUser?.id,

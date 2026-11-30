@@ -2,6 +2,7 @@ import './env'; // garde-fou config — DOIT précéder tout import de @repo/db 
 import { MIGRATIONS_DIR } from '@prisme/core';
 import { user } from '@repo/auth';
 import { db, runMigrations } from '@repo/db';
+import { describeRateLimit } from '@repo/http';
 import { app } from './app';
 
 // Le contrat de faute sort par la même porte que le type de l'application : une surface qui lit une
@@ -40,6 +41,9 @@ if (process.env.RUN_MIGRATIONS) {
   await runMigrations(process.env.MIGRATIONS_DIR ?? MIGRATIONS_DIR);
   console.log('[Migrate] Schéma à jour');
 }
+
+// Avant le `listen` : un réglage illisible doit empêcher de servir.
+console.log(describeRateLimit());
 
 app.listen({ port: Number(port), hostname: '0.0.0.0' });
 

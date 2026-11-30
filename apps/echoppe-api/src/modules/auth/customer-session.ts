@@ -1,7 +1,7 @@
 import { customer, customerSession, faults } from '@echoppe/core';
 import { and, db, eq, gt } from '@repo/db';
 import { Elysia, t } from 'elysia';
-import { cookieValue, faultBody } from '@repo/http';
+import { clientAddress, cookieValue, faultBody } from '@repo/http';
 
 export const CUSTOMER_COOKIE_NAME = 'echoppe_customer_session';
 
@@ -88,7 +88,7 @@ export async function getCustomerSessionFromToken(
 
 export const customerAuthPlugin = new Elysia({ name: 'customerAuth' }).macro({
   customerAuth: {
-    async resolve({ cookie, request, status }) {
+    async resolve({ cookie, request, server, status }) {
       const token = cookieValue(cookie, CUSTOMER_COOKIE_NAME);
       const session = await getCustomerSessionFromToken(token);
 
@@ -108,10 +108,7 @@ export const customerAuthPlugin = new Elysia({ name: 'customerAuth' }).macro({
       }
 
       // Log IP changes (warning only, don't block - IPs change on mobile)
-      const currentIp =
-        request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-        request.headers.get('x-real-ip') ??
-        'unknown';
+      const currentIp = clientAddress(request, server) ?? 'unknown';
       if (session.storedIpAddress && session.storedIpAddress !== currentIp) {
         console.info('[Security] IP change detected for customer session', {
           customerId: session.currentCustomer?.id,

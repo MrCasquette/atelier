@@ -1,9 +1,9 @@
 import { faults } from '@echoppe/core';
 import { Elysia, t } from 'elysia';
-import { faultBody } from '@repo/http';
+import { clientAddress, faultBody } from '@repo/http';
 import { successSchema, withAuthErrors } from '../../lib/response';
 import { models } from '../../model';
-import { getClientIp, logAudit } from '../audit/service';
+import { logAudit } from '../audit/service';
 import { permissionGuard } from '../auth/rbac';
 import { folderBody, folderSchema, uuidParam } from './model';
 import { createFolder, deleteFolder, listFolders, updateFolder } from './service';
@@ -29,7 +29,7 @@ export const mediaFolderRoutes = new Elysia({ prefix: '/media', detail: { tags: 
   // POST /media/folders
   .post(
     '/folders',
-    async ({ body, currentUser, request }) => {
+    async ({ body, currentUser, request, server }) => {
       const created = await createFolder(body);
 
       logAudit({
@@ -38,7 +38,7 @@ export const mediaFolderRoutes = new Elysia({ prefix: '/media', detail: { tags: 
         entityType: 'folder',
         entityId: created.id,
         data: { name: created.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return created;
@@ -70,7 +70,7 @@ export const mediaFolderRoutes = new Elysia({ prefix: '/media', detail: { tags: 
   // DELETE /media/folders/:id - Les enfants (dossiers et médias) remontent au parent.
   .delete(
     '/folders/:id',
-    async ({ params, status, currentUser, request }) => {
+    async ({ params, status, currentUser, request, server }) => {
       const deleted = await deleteFolder(params.id);
 
       if (!deleted) return status(404, faultBody(faults.notFound('folder')));
@@ -81,7 +81,7 @@ export const mediaFolderRoutes = new Elysia({ prefix: '/media', detail: { tags: 
         entityType: 'folder',
         entityId: params.id,
         data: { name: deleted.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return { success: true };

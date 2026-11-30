@@ -1,9 +1,8 @@
 import { faults } from '@echoppe/core';
 import { Elysia, t } from 'elysia';
-import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '@repo/http';
+import { clientAddress, faultBody, limitRequests } from '@repo/http';
 import { mailPlugin } from '../../lib/mail';
-import { authRateLimitOptions, strictRateLimitOptions } from '../../lib/rate-limit';
+import { rateLimits } from '../../lib/rate-limit';
 import { rateLimitResponse, successSchema } from '../../lib/response';
 import { models } from '../../model';
 import {
@@ -18,11 +17,7 @@ import {
   resetPassword,
   type SessionContext,
 } from './customer-service';
-import {
-  CUSTOMER_COOKIE_NAME,
-  customerAuthPlugin,
-  customerCookieSchema,
-} from './customer-session';
+import { CUSTOMER_COOKIE_NAME, customerAuthPlugin, customerCookieSchema } from './customer-session';
 
 // Les réponses sont des modèles nommés (src/models/customer.ts → module `customer`), référencés par nom :
 // register/`me` → `CustomerAuth` (profil complet), login → `LoginResult` (identité réduite).
@@ -37,10 +32,12 @@ const SESSION_COOKIE = {
 } as const;
 
 /** Ce que la requête dit du client, tel qu'on le garde sur la session. */
-function sessionContext(request: Request): SessionContext {
+function sessionContext(
+  request: Request,
+  server: Parameters<typeof clientAddress>[1],
+): SessionContext {
   return {
-    ipAddress:
-      request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown',
+    ipAddress: clientAddress(request, server) ?? 'unknown',
     userAgent: request.headers.get('user-agent') || 'unknown',
   };
 }
@@ -48,12 +45,12 @@ function sessionContext(request: Request): SessionContext {
 // Rate-limited register route (strict: 5 requests / 15 min)
 const registerRoute = new Elysia()
   .use(mailPlugin)
-  .use(rateLimit(strictRateLimitOptions))
+  .use(limitRequests(rateLimits.register))
   .use(models)
   .post(
     '/register',
-    async ({ body, cookie, mail, request, status }) => {
-      const result = await registerCustomer(mail, body, sessionContext(request));
+    async ({ body, cookie, mail, request, server, status }) => {
+      const result = await registerCustomer(mail, body, sessionContext(request, server));
 
       if (result.outcome === 'email-taken') {
         return status(409, faultBody(faults.alreadyExists('customer', 'email')));
@@ -83,12 +80,12 @@ const registerRoute = new Elysia()
 
 // Rate-limited login route (auth: 10 requests / 15 min)
 const loginRoute = new Elysia()
-  .use(rateLimit(authRateLimitOptions))
+  .use(limitRequests(rateLimits.customerLogin))
   .use(models)
   .post(
     '/login',
-    async ({ body, cookie, request, status }) => {
-      const result = await authenticateCustomer(body, sessionContext(request));
+    async ({ body, cookie, request, server, status }) => {
+      const result = await authenticateCustomer(body, sessionContext(request, server));
 
       if (result.outcome === 'invalid-credentials') {
         return status(401, faultBody(faults.invalidCredentials()));
@@ -117,10 +114,10 @@ const loginRoute = new Elysia()
 //   (anti-énumération : ne révèle pas si l'email existe).
 // - reset : consomme le jeton (usage unique, non expiré) → change le mdp, révoque toutes
 //   les sessions du client.
-const passwordResetRoutes = new Elysia()
+const passwordForgotRoute = new Elysia()
   .use(mailPlugin)
   .use(models)
-  .use(rateLimit(strictRateLimitOptions))
+  .use(limitRequests(rateLimits.passwordForgot))
   .post(
     '/password/forgot',
     async ({ body, mail }) => {
@@ -133,7 +130,11 @@ const passwordResetRoutes = new Elysia()
       body: t.Object({ email: t.String({ format: 'email' }) }),
       response: { 200: successSchema, 429: rateLimitResponse },
     },
-  )
+  );
+
+const passwordResetRoute = new Elysia()
+  .use(models)
+  .use(limitRequests(rateLimits.passwordReset))
   .post(
     '/password/reset',
     async ({ body, status }) => {
@@ -164,7 +165,8 @@ export const customerAuthRoutes = new Elysia({
   // Rate-limited routes
   .use(registerRoute)
   .use(loginRoute)
-  .use(passwordResetRoutes)
+  .use(passwordForgotRoute)
+  .use(passwordResetRoute)
 
   // POST /customer/auth/logout (no rate limit)
   .post(
@@ -209,11 +211,11 @@ export const customerAuthRoutes = new Elysia({
   // POST /customer/auth/refresh - Refresh session token
   .post(
     '/refresh',
-    async ({ cookie, request, status }) => {
+    async ({ cookie, request, server, status }) => {
       const token = cookie[CUSTOMER_COOKIE_NAME].value;
       if (!token) return status(401, faultBody(faults.unauthenticated()));
 
-      const newToken = await refreshCustomerSession(token, sessionContext(request));
+      const newToken = await refreshCustomerSession(token, sessionContext(request, server));
 
       if (!newToken) {
         cookie[CUSTOMER_COOKIE_NAME].remove();

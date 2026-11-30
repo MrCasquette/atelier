@@ -43,6 +43,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0072](./ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md) | Un vocabulaire se ferme à la fabrique, pas à l'appel | Convention | accepté · précise [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) |
 | [0074](./ADR-0074-une-relation-s-ecrit-des-deux-cotes.md) | Une relation s'écrit des deux côtés | Méthode | accepté · précise [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) |
 | [0076](./ADR-0076-elysia-reste-le-framework-http.md) | Elysia reste le framework HTTP, la version 2 s'adopte à sa sortie stable | Architecture | accepté |
+| [0077](./ADR-0077-la-limitation-de-debit-vaut-sans-redis.md) | La limitation de débit vaut sans Redis | Architecture | accepté · corrige [0008](./ADR-0008-auth-sessions.md), [0011](./ADR-0011-adapters-providers.md) |
 
 ## Index — `client` · SDK et contrat d'API
 
@@ -54,7 +55,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 
 | N° | Titre | Type | Statut |
 |----|-------|------|--------|
-| [0008](./ADR-0008-auth-sessions.md) | Auth : sessions Postgres (pas JWT), cookies HTTP-only, RBAC | Architecture | accepté · précisé par [0037](./ADR-0037-principaux-surfaces.md), [0038](./ADR-0038-ressources-ouvertes-delegation.md) |
+| [0008](./ADR-0008-auth-sessions.md) | Auth : sessions Postgres (pas JWT), cookies HTTP-only, RBAC | Architecture | accepté · précisé par [0037](./ADR-0037-principaux-surfaces.md), [0038](./ADR-0038-ressources-ouvertes-delegation.md) · corrigé par [0077](./ADR-0077-la-limitation-de-debit-vaut-sans-redis.md) |
 | [0013](./ADR-0013-modele-rbac.md) | Modèle RBAC (rôles / permissions) | Architecture | accepté · précisé par [0037](./ADR-0037-principaux-surfaces.md), [0038](./ADR-0038-ressources-ouvertes-delegation.md) |
 | [0014](./ADR-0014-cles-api-machine.md) | Authentification machine (clés d'API) | Architecture | accepté |
 | [0037](./ADR-0037-principaux-surfaces.md) | Principaux, surfaces et sessions : un registre plutôt qu'une union fermée | Architecture | accepté · précise [0008](./ADR-0008-auth-sessions.md), [0013](./ADR-0013-modele-rbac.md) |
@@ -102,7 +103,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 
 | N° | Titre | Type | Statut |
 |----|-------|------|--------|
-| [0011](./ADR-0011-adapters-providers.md) | Adapters de providers externes (paiement / livraison / communication) | Architecture | accepté · précisé par [0033](./ADR-0033-organisation-monorepo.md) |
+| [0011](./ADR-0011-adapters-providers.md) | Adapters de providers externes (paiement / livraison / communication) | Architecture | accepté · précisé par [0033](./ADR-0033-organisation-monorepo.md) · corrigé par [0077](./ADR-0077-la-limitation-de-debit-vaut-sans-redis.md) |
 
 ## Index — `échoppe` · Framework e-commerce
 

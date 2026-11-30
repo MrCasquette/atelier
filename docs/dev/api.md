@@ -116,8 +116,14 @@ const { data: product } = await api.products({ id: '123' }).get();
 
 Certains endpoints sont protégés par rate limiting :
 
-| Endpoint | Limite |
-|----------|--------|
-| `/auth/login` | 5 req/min |
-| `/auth/register` | 3 req/min |
-| `/payments/checkout` | 10 req/min |
+| Endpoint | Essais par adresse |
+|----------|--------------------|
+| `/auth/login`, `/auth/accept-invitation` | 10 par 15 min |
+| `/customer/auth/login` | 10 par 15 min |
+| `/customer/auth/register` | 5 par 15 min |
+| `/customer/auth/password/forgot`, `/customer/auth/password/reset` | 5 par 15 min |
+| `/contact` | 5 par 15 min |
+| `/checkout` | 5 par minute |
+| `/payments/webhook/:provider` | 60 par minute |
+
+Chaque ligne et chaque endpoint a son propre compteur.

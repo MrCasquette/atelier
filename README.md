@@ -84,6 +84,11 @@ services:
     environment:
       DATABASE_URL: postgresql://echoppe:echoppe@db:5432/echoppe
       ADMIN_URL: http://localhost:8100/-/admin
+      # Proxys devant l'API : 0 en accès direct, 1 derrière Caddy, Traefik ou nginx.
+      # Mal réglé derrière un proxy, tous les visiteurs partagent les mêmes limites d'essais.
+      TRUSTED_PROXY_HOPS: 0
+      # Facultatif, pour partager ces limites entre plusieurs instances.
+      # REDIS_URL: redis://redis:6379
       # === À MODIFIER ===
       ENCRYPTION_KEY: votre-cle-ici         # Générer avec: openssl rand -base64 32
     ports:
@@ -116,11 +121,8 @@ par aucun fichier.
 - API : http://localhost:8100
 - API Docs : http://localhost:8100/-/docs (OpenAPI/Scalar)
 
-> [!WARNING]
-> Redis n'est pas requis au démarrage, mais son absence n'est pas neutre : le rate-limit **n'a
-> aucun repli en mémoire** — sans `REDIS_URL`, il ne limite rien
-> ([`rate-limit.ts`](apps/echoppe-api/src/lib/rate-limit.ts)). Le repli est un chantier ouvert ;
-> d'ici là, une exposition publique veut Redis.
+Redis est facultatif : sans lui, la limitation de débit compte en mémoire. Derrière un proxy,
+réglez `TRUSTED_PROXY_HOPS` ([configuration](docs/guide/configuration.md)).
 
 ---
 

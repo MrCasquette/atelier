@@ -1,6 +1,6 @@
 # ADR-0008 — Auth : sessions Postgres (pas JWT), cookies HTTP-only, RBAC
 
-Statut : accepté · précisé par [ADR-0037](./ADR-0037-principaux-surfaces.md), [ADR-0038](./ADR-0038-ressources-ouvertes-delegation.md)
+Statut : accepté · précisé par [ADR-0037](./ADR-0037-principaux-surfaces.md), [ADR-0038](./ADR-0038-ressources-ouvertes-delegation.md) · corrigé par [ADR-0077](./ADR-0077-la-limitation-de-debit-vaut-sans-redis.md)
 Portée : auth
 Type : Architecture
 

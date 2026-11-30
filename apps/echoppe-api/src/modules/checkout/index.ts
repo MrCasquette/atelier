@@ -1,8 +1,7 @@
 import { faults, getAvailablePaymentProviders, getPaymentAdapter } from '@echoppe/core';
 import { Elysia, t } from 'elysia';
-import { rateLimit } from 'elysia-rate-limit';
-import { faultBody } from '@repo/http';
-import { checkoutRateLimitOptions } from '../../lib/rate-limit';
+import { faultBody, limitRequests } from '@repo/http';
+import { rateLimits } from '../../lib/rate-limit';
 import { errorSchema, withReadErrors } from '../../lib/response';
 import { models } from '../../model';
 import { customerAuthPlugin } from '../auth/customer-session';
@@ -72,7 +71,7 @@ export const checkoutRoutes = new Elysia({
   )
 
   .use(customerAuthPlugin)
-  .use(rateLimit(checkoutRateLimitOptions))
+  .use(limitRequests(rateLimits.checkout))
 
   .post(
     '/',

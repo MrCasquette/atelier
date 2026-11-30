@@ -5,8 +5,6 @@ import {
   type SharedAuditEntity,
 } from '@repo/auth';
 
-export { getClientIp } from '@repo/auth';
-
 // Le journal d'Échoppe : ce que le socle connaît, plus le commerce.
 //
 // La forme et l'écriture vivent dans `@repo/auth`, qui possède la table. Ne reste ici que le

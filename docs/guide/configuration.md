@@ -74,10 +74,28 @@ Cela vaut pour un **hébergement**. En développement, `bun run dev echoppe` la 
 
 | Variable | Description | Défaut |
 |----------|-------------|--------|
-| `REDIS_URL` | Active le rate-limit distribué. Sans elle, l'API fonctionne, en dégradation silencieuse | — |
+| `REDIS_URL` | Partage les compteurs de la limitation de débit entre instances. Sans elle, chaque instance compte en mémoire | — |
+| `TRUSTED_PROXY_HOPS` | Nombre de proxys de confiance devant l'API — voir ci-dessous | `0` |
 | `UPLOAD_DIR` | Où sont écrits les fichiers téléversés | `apps/echoppe-api/uploads` · `/data/uploads` en image |
 | `SHOP_NAME` | Nom de la boutique affiché par PayPal au paiement | `Shop` |
 | `NODE_ENV` | `production` durcit les cookies (`secure`) et les en-têtes de sécurité | — |
+
+### Derrière un proxy
+
+La limitation de débit compte les essais par adresse de visiteur. Derrière Caddy, Traefik ou nginx,
+l'API ne voit que l'adresse du proxy : **tous les visiteurs partagent alors les mêmes limites**, et
+quelques essais suffisent à bloquer tout le monde.
+
+Déclarez dans `TRUSTED_PROXY_HOPS` le nombre de proxys qui précèdent l'API : `1` pour un seul, `2`
+pour un CDN devant un proxy. L'adresse est alors lue dans `x-forwarded-for`, en partant de la fin.
+
+::: warning Le port de l'API ne doit plus être joignable en direct
+Avec une valeur supérieure à `0`, qui atteint l'API sans passer par le proxy choisit l'adresse
+qu'elle comptera.
+:::
+
+Si votre boutique appelle l'API depuis son serveur au nom d'un visiteur (connexion, paiement,
+contact), elle doit transmettre `x-forwarded-for`. Sans cela, tous ses visiteurs comptent pour un.
 
 ## Premier démarrage
 

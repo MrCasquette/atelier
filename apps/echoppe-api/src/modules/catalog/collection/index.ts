@@ -2,7 +2,13 @@ import { collection, faults, product, productCollection } from '@echoppe/core';
 import { and, count, db, eq, inArray } from '@repo/db';
 import { slugify } from '@repo/shared';
 import { Elysia, t } from 'elysia';
-import { buildListResponse, faultBody, getPaginationParams, paginationQuery } from '@repo/http';
+import {
+  buildListResponse,
+  clientAddress,
+  faultBody,
+  getPaginationParams,
+  paginationQuery,
+} from '@repo/http';
 import {
   successSchema,
   withAuthErrors,
@@ -11,7 +17,7 @@ import {
   withReadErrors,
 } from '../../../lib/response';
 import { models } from '../../../model';
-import { getClientIp, logAudit } from '../../audit/service';
+import { logAudit } from '../../audit/service';
 import { isPrivilegedRequest, permissionGuard } from '../../auth/rbac';
 import { productSubListQuery, queryProductCards } from '../product/shared';
 import { visibilityFilter } from '../visibility';
@@ -52,10 +58,7 @@ export const collectionsRoutes = new Elysia({
     '/',
     async ({ query, cookie, headers }) => {
       const { page, limit, offset } = getPaginationParams(query);
-      const all = await isPrivilegedRequest(
-        cookie,
-        headers.authorization,
-      );
+      const all = await isPrivilegedRequest(cookie, headers.authorization);
       const visible = visibilityFilter(collection.isVisible, all);
 
       const [collections, [{ total }]] = await Promise.all([
@@ -81,10 +84,7 @@ export const collectionsRoutes = new Elysia({
   .get(
     '/:id',
     async ({ params, status, cookie, headers }) => {
-      const all = await isPrivilegedRequest(
-        cookie,
-        headers.authorization,
-      );
+      const all = await isPrivilegedRequest(cookie, headers.authorization);
       const [found] = await db
         .select()
         .from(collection)
@@ -102,10 +102,7 @@ export const collectionsRoutes = new Elysia({
   .get(
     '/by-slug/:slug',
     async ({ params, status, cookie, headers }) => {
-      const all = await isPrivilegedRequest(
-        cookie,
-        headers.authorization,
-      );
+      const all = await isPrivilegedRequest(cookie, headers.authorization);
       const [found] = await db
         .select()
         .from(collection)
@@ -123,10 +120,7 @@ export const collectionsRoutes = new Elysia({
   .get(
     '/:id/products',
     async ({ params, query, status, cookie, headers }) => {
-      const all = await isPrivilegedRequest(
-        cookie,
-        headers.authorization,
-      );
+      const all = await isPrivilegedRequest(cookie, headers.authorization);
       const [collectionExists] = await db
         .select({ id: collection.id })
         .from(collection)
@@ -166,7 +160,7 @@ export const collectionsRoutes = new Elysia({
   .use(permissionGuard('collection', 'create'))
   .post(
     '/',
-    async ({ body, currentUser, request }) => {
+    async ({ body, currentUser, request, server }) => {
       const [created] = await db
         .insert(collection)
         .values({
@@ -184,7 +178,7 @@ export const collectionsRoutes = new Elysia({
         entityType: 'collection',
         entityId: created.id,
         data: { name: created.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return created;
@@ -200,7 +194,7 @@ export const collectionsRoutes = new Elysia({
   .use(permissionGuard('collection', 'update'))
   .put(
     '/:id',
-    async ({ params, body, status, currentUser, request }) => {
+    async ({ params, body, status, currentUser, request, server }) => {
       const [updated] = await db
         .update(collection)
         .set({
@@ -219,7 +213,7 @@ export const collectionsRoutes = new Elysia({
         entityType: 'collection',
         entityId: params.id,
         data: { name: updated.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return updated;
@@ -236,7 +230,7 @@ export const collectionsRoutes = new Elysia({
   .use(permissionGuard('collection', 'delete'))
   .delete(
     '/:id',
-    async ({ params, status, currentUser, request }) => {
+    async ({ params, status, currentUser, request, server }) => {
       const [deleted] = await db.delete(collection).where(eq(collection.id, params.id)).returning();
       if (!deleted) return status(404, faultBody(faults.notFound('collection')));
 
@@ -246,7 +240,7 @@ export const collectionsRoutes = new Elysia({
         entityType: 'collection',
         entityId: params.id,
         data: { name: deleted.name },
-        ipAddress: getClientIp(request.headers),
+        ipAddress: clientAddress(request, server),
       });
 
       return { success: true };

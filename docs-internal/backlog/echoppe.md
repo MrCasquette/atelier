@@ -24,13 +24,6 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
 
 ### Sécurité et durcissement
 
-- [ ] 🔴 **Limitation de débit : sans Redis rien n'est limité**, et la boutique de `create-echoppe`
-  n'en installe pas. Orientation convenue le 2026-11-30, à acter en décision avant de coder :
-  compteur en mémoire par défaut, Redis s'il est configuré, mode annoncé au démarrage ; dans un paquet
-  partagé avec Prisme ; un nombre d'intermédiaires de confiance (zéro par défaut) pour lire l'adresse
-  du visiteur derrière Caddy, Traefik ou nginx, **en partant de la fin** de `x-forwarded-for` — le
-  code lit aujourd'hui la première, que le visiteur invente. Si l'API n'est jointe que par la boutique,
-  celle-ci doit transmettre l'adresse. `elysia-rate-limit` 5 attend Elysia 2.
 - Timing du login → consolidé dans le [backlog socle](./shared.md) § Sécurité, avec l'oracle
   explicite du même code : `authenticate` vit dans `@repo/auth`, et les deux se corrigent ensemble.
 - [ ] 🔴 **La garde anti-survente ne couvre qu'un chemin.** `order/admin.ts` décrémente sans
@@ -50,7 +43,6 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
 - [ ] 🟠 **Upload média** : whitelist MIME/extension, taille maximale, nom serveur et
   `Content-Disposition` sûr.
 - [ ] 🟠 **Hasher les tokens de session** stockés en base.
-- [ ] 🟠 **Rate limiting des webhooks** Stripe et PayPal.
 - [ ] ⚪ **Vérifier ce qu'on tient pour acquis.** Un audit avait relevé, comme déjà tenu :
   décrément de stock atomique et idempotent — **vérifié le 2026-08-31 : vrai sur le paiement,
   faux sur l'administration**, cf. la tâche 🔴 ci-dessus —, anti-énumération sur `/password/forgot`, token de

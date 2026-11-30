@@ -35,6 +35,10 @@ services:
       ADMIN_URL: http://localhost:${API_PORT}/-/admin
       STORE_URL: ${STORE_URL}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      # Proxys de confiance devant l'API : sans eux, tous les visiteurs partagent les mêmes limites.
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-0}
+      # Facultatif : partage les compteurs entre plusieurs instances.
+      REDIS_URL: ${REDIS_URL:-}
     ports:
       - '${API_PORT}:8100'
     # Racine des données : tout le reste se reconstruit d'un `docker pull`. À sauvegarder avec la base.

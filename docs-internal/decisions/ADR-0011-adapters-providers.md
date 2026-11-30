@@ -1,6 +1,6 @@
 # ADR-0011 — Adapters de providers externes (paiement / livraison / communication)
 
-Statut : accepté · précisé par [ADR-0033](./ADR-0033-organisation-monorepo.md)
+Statut : accepté · précisé par [ADR-0033](./ADR-0033-organisation-monorepo.md) · corrigé par [ADR-0077](./ADR-0077-la-limitation-de-debit-vaut-sans-redis.md)
 Portée : adapters
 Type : Architecture
 
