@@ -116,6 +116,23 @@ async function waitHealth(): Promise<void> {
   fail(`API ${baseUrl} non disponible (${HEALTH_PATHS.join(', ')}).`);
 }
 
+// Ce que Docker conclut du conteneur, et pas seulement ce qu'une requête venue de l'hôte en voit : le
+// `HEALTHCHECK` s'exécute DANS l'image, avec ses seuls outils. Une base sans `wget` a publié une API
+// qui répondait et restait `unhealthy` pour toujours.
+async function waitContainerHealthy(): Promise<void> {
+  let status = '';
+  for (let i = 0; i < 90; i++) {
+    const { out } = await docker(['inspect', '--format', '{{.State.Health.Status}}', API_C]);
+    status = out.trim();
+    if (status === 'healthy') return;
+    if (status === 'unhealthy') break;
+    await Bun.sleep(1000);
+  }
+  const { out } = await docker(['inspect', '--format', '{{json .State.Health}}', API_C]);
+  console.error(out);
+  fail(`Le conteneur API n'est jamais devenu healthy (dernier état : ${status}).`);
+}
+
 async function getJson(path: string): Promise<{ status: number; body: unknown }> {
   const res = await fetch(`${baseUrl}${path}`);
   const body = res.status === 200 ? await res.json() : null;
@@ -199,6 +216,8 @@ async function startApi(image: string = IMAGE): Promise<void> {
     fail(`Démarrage API (${image}) échoué.`);
   }
   await waitHealth();
+  // L'image n-1 est déjà publiée : on ne juge que celle qu'on s'apprête à publier.
+  if (image === IMAGE) await waitContainerHealthy();
 }
 
 async function seedDemo(): Promise<void> {
@@ -297,6 +316,7 @@ async function assertIdempotence(): Promise<void> {
   const before = await countFrance();
   await docker(['restart', API_C]);
   await waitHealth();
+  await waitContainerHealthy();
   const after = await countFrance();
   if (before !== 1 || after !== 1) {
     fail(`[T5] doublon country après re-boot (avant=${before}, après=${after})`);

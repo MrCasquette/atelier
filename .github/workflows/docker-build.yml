@@ -104,6 +104,7 @@ jobs:
           else
             echo "VERSION=${REF#refs/tags/v}" >> "$GITHUB_OUTPUT"
           fi
+          echo "CREATED=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
       - name: Build and push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
@@ -112,6 +113,17 @@ jobs:
           target: ${{ matrix.target }}
           platforms: ${{ matrix.platforms }}
           push: true
+          # Sans eux l'image hérite des labels d'`oven/bun` et se présente comme une image Bun,
+          # source et version comprises.
+          labels: |
+            org.opencontainers.image.title=echoppe-${{ matrix.target }}
+            org.opencontainers.image.description=Échoppe — API et administration
+            org.opencontainers.image.version=${{ steps.version.outputs.VERSION }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.created=${{ steps.version.outputs.CREATED }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.url=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.licenses=CECILL-2.1
           tags: |
             ${{ env.IMAGE_PREFIX }}-${{ matrix.target }}:${{ steps.version.outputs.VERSION }}
             ${{ env.IMAGE_PREFIX }}-${{ matrix.target }}:latest

@@ -132,8 +132,12 @@ RUN mkdir -p /data/uploads && chown -R echoppe:echoppe /data
 USER echoppe
 EXPOSE 8100
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:8100/-/health || exit 1
+# La sonde s'écrit avec `bun`, que la base porte par construction : la base Debian n'a ni `wget` ni
+# `curl`, et une commande absente rend le conteneur `unhealthy` alors que l'API répond.
+# `--start-interval` : pendant le démarrage (migrations comprises) la santé se lit toutes les 2 s, et
+# un échec n'y compte pas — `docker compose up --wait` rend la main dès que l'API écoute.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --start-interval=2s --retries=3 \
+  CMD ["bun", "-e", "fetch('http://127.0.0.1:8100/-/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
 
 CMD ["./api"]
 
