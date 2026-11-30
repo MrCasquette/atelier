@@ -43,8 +43,15 @@ import {
   type Unit,
 } from './lib/release-units';
 
-/** Ne peuvent pas atteindre l'artefact publié : le journal que la release écrit, et les tests. */
-const IRRELEVANT = [/(^|\/)CHANGELOG\.md$/, /\.test\.[cm]?[jt]sx?$/];
+/**
+ * Ne peuvent pas atteindre l'artefact publié : le journal que la release écrit, et les tests — leurs
+ * fichiers, comme ce qui les outille sous `tests/`.
+ */
+const IRRELEVANT = [
+  /(^|\/)CHANGELOG\.md$/,
+  /\.test\.[cm]?[jt]sx?$/,
+  /^(apps|packages)\/[^/]+\/tests\//,
+];
 
 /** Un renommage sans la moindre modification. Le paquet a déménagé, il n'a pas changé. */
 const PURE_RENAME = 'R100';

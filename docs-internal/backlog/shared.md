@@ -53,6 +53,27 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
   `prisme:db:*`. Deux conventions cohabitent donc à la racine : le produit implicite et le produit
   nommé. C'est tenable à deux produits, et ça ne l'est déjà plus si on relit `bun run db:push` sans
   savoir laquelle des deux bases il vise.
+- [ ] 🟠 **Distribution mono-produit** : `Dockerfile` (les `COPY packages/*/package.json` énumérés,
+  cible `api` nue, user système `echoppe`), `docker-build.yml` (`IMAGE_PREFIX`), `release.yml`
+  (version runtime = `apps/echoppe-api/package.json`), `ship.ts` (4 canaux Échoppe) et
+  `compose.yaml`. **Ce n'est pas de l'abstraction par anticipation** : `apps/prisme-api` existe et
+  tourne — auth, RBAC, clés d'API, audit, un `build` et un `start` —, il ne lui manque que le moyen
+  d'être empaqueté. Invoquer « pas de second artefact » ici est circulaire : Prisme n'aura jamais de
+  cycle de publication tant que rien ne sait le construire. Le périmètre est acquis — un produit se
+  déploie, et [ADR-0052](../decisions/ADR-0052-surfaces-exploitation-image-unique.md) pose une image
+  runtime **par produit**. Ce qui reste ouvert est la seule forme : un fichier paramétré, ou un par
+  produit.
+
+  Deux pièges à connaître avant d'y toucher, tous deux vérifiés sur la donnée réelle : ne jamais
+  renommer un volume Compose, la donnée de production y est attachée ; et **le nom de projet Compose
+  dérive du nom du dossier de travail**, si bien qu'un simple renommage de répertoire détache la pile
+  de ses volumes — les conteneurs survivants masquent la bascule jusqu'à ce qu'on les recrée sur une
+  base vide.
+- [ ] 🟡 **`docs/` est le site d'Échoppe** (`@echoppe/docs`, 22 fichiers), pas la doc du workspace.
+  À trancher avec `prisme-admin`.
+- [ ] 🟡 **La garde d'isolation s'endort sous deux produits.** Elle sort en succès silencieux tant
+  qu'un seul scope possède une application — donc dès que le squelette `prisme-*` disparaîtra, et
+  jusqu'au vrai `prisme-api`.
 - [ ] 🟠 **Passer le serveur PostgreSQL de 17 à 19.** Tant qu'aucune boutique n'est publique, c'est
   le moment le moins cher : seules les bases locales et l'instance `dpc` portent des données. Touche
   les deux piles, le gabarit de `create-echoppe`, la CI et les suites jetables. À vérifier avant : les
