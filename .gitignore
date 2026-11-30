@@ -61,3 +61,7 @@ docs/.vitepress/dist/
 
 # Claude Code — réglages personnels (le CLAUDE.md partagé reste versionné)
 .claude/settings.local.json
+
+# Exports de schéma locaux
+echoppe-schema.dbml
+schema.erd.json
