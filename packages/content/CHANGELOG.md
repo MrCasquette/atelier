@@ -1,5 +1,51 @@
 # @echoppe/content
 
+## 0.6.2
+
+### Patch Changes
+
+- 2ecd3a5: `f.component(x)` et `f.list(x)` appelés **sans options** rendaient facultatifs les champs requis du
+  type imbriqué. `f.component(x, {})`, `f.list(x, {})` et la définition écrite nue restaient justes —
+  la forme fautive était donc la plus naturelle à écrire.
+
+  Un paramètre de type optionnel ne prend pas son défaut quand l'argument manque : il prend le type
+  **contextuel** de l'appel. En position de champ, ce contexte est `Fields`, donc `ComponentField` /
+  `ListField`, dont le `of: Definition` large s'intersecte avec le `of` littéral et l'écrase. Les deux
+  fabriques passent en surcharges : sans second paramètre de type, il n'y a plus d'intersection à
+  contaminer.
+
+  Bug de typage seul — `serialize()` et le validateur dérivé du registre n'ont jamais été touchés.
+  Aucune rupture : la surface est identique, un type redevient juste. Signalé par un consommateur du
+  paquet publié.
+
+## 0.6.1
+
+### Patch Changes
+
+- b44ebfd: Chaque paquet publié déclare le dépôt d'où il vient — `repository`, `directory` compris.
+
+  npm signe la provenance de lui-même sous trusted publishing, et refuse la publication d'un paquet qui
+  ne nomme pas son dépôt d'origine. Rien ne change pour un consommateur : c'est une métadonnée, qui
+  donne à npm le lien vers le source du paquet dans le monorepo.
+
+- Updated dependencies [b44ebfd]
+  - @axiome-apps/atelier-prose@0.1.1
+
+## 0.6.0
+
+### Minor Changes
+
+- 45759ce: Un component imbriqué peut être requis (ADR-0075). `f.component(of, méta)` déclare l'imbrication
+  d'un component nommé et porte `label`, `hint`, `required` — ce que la définition écrite nue
+  (`cta: link`) n'a nulle part où loger, alors que le registre le déclarait, que le validateur
+  l'appliquait et que l'admin le rendait déjà.
+
+  La forme nue reste valide, produit la même donnée et le même type inféré, et pousse exactement le
+  JSON qu'elle poussait : un dépôt qui n'y touche pas ne voit rien changer.
+
+  `FieldNode` (l'union des onze descripteurs) et `FieldValue` (un descripteur ou une définition nue)
+  sont désormais exportés : ils manquaient à la surface, qui exportait déjà chaque membre et `Fields`.
+
 ## 0.5.0
 
 ### Minor Changes
