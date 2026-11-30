@@ -1,6 +1,6 @@
 {
   "name": "create-echoppe",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Scaffolde une boutique Astro connectée à une API Échoppe.",
   "repository": {
     "type": "git",
