@@ -105,10 +105,6 @@ Détail : [ADR-0005](../decisions/ADR-0005-panier-stock.md).
 - [ ] 🟡 Documentation SDK avec exemples compilés en CI et captures de l'admin.
 - [ ] 🟡 Loading states, toasts, alignements et responsive mobile.
 
-- [ ] 🟠 **Un test de l'API dépend de l'ordre des fichiers.** `roles-resources.test.ts` lit le rôle
-  `admin` sans le garantir, et compte sur un autre fichier pour l'avoir créé : la CI a rougi une fois
-  le 2026-11-30 (`administrator` indéfini), puis passé à la relance. Cause probable, non reproduite.
-
 ## Publication
 
 Avant tout bump : migration committée, SDK régénéré, gate d'image vert (base vierge et upgrade) et versions alignées.

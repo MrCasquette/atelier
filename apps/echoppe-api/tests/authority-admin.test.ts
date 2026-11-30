@@ -7,6 +7,7 @@ import { db, eq, sql } from '@repo/db';
 import { invalidatePermissionCache, invalidateSystemRoleCache } from '@repo/auth';
 import {
   createAdminSession,
+  ensureAdminRole,
   migrate,
   record,
   records,
@@ -32,19 +33,10 @@ let administratorRoleId: string;
 
 /**
  * Une session portant le rôle système `admin` — celui que `key` désigne, pas celui que `name`
- * affiche. `key` est unique en base : le rôle est partagé avec les autres fichiers du run, on le
- * réutilise s'il existe déjà.
+ * affiche. Le rôle est partagé avec les autres fichiers du run.
  */
 async function createAdministratorSession(): Promise<string> {
-  const [existing] = await db.select().from(role).where(eq(role.key, 'admin'));
-  const adminRole =
-    existing ??
-    (
-      await db
-        .insert(role)
-        .values({ key: 'admin', name: 'Administrateur', scope: 'admin', isSystem: true })
-        .returning()
-    )[0];
+  const adminRole = await ensureAdminRole();
   administratorRoleId = adminRole.id;
   invalidateSystemRoleCache();
   invalidatePermissionCache();

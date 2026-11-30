@@ -5,6 +5,7 @@ import { db, eq } from '@repo/db';
 import { invalidatePermissionCache, invalidateSystemRoleCache } from '@repo/auth';
 import {
   createAdminSession,
+  ensureAdminRole,
   migrate,
   record,
   records,
@@ -54,7 +55,7 @@ async function sessionFor(userId: string): Promise<string> {
  * principal du socle qui détient un droit sans le détenir entièrement.
  */
 async function administratorSession(): Promise<string> {
-  const [administrator] = await db.select().from(role).where(eq(role.key, 'admin'));
+  const administrator = await ensureAdminRole();
 
   const [created] = await db
     .insert(user)

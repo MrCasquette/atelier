@@ -114,6 +114,21 @@ export async function getJson(path: string, opts: ReqOptions = {}): Promise<unkn
 }
 
 /**
+ * Le rôle système `admin`, créé s'il manque. Une base vierge ne l'a pas — la migration ne le pose
+ * que pour une installation qui avait des comptes. `key` est unique et les fichiers d'un run
+ * partagent la base : aucun ne doit compter sur un autre pour l'avoir créé.
+ */
+export async function ensureAdminRole(): Promise<typeof role.$inferSelect> {
+  await db
+    .insert(role)
+    .values({ key: 'admin', name: 'Administrateur', scope: 'admin', isSystem: true })
+    .onConflictDoNothing();
+  const [adminRole] = await db.select().from(role).where(eq(role.key, 'admin'));
+  if (!adminRole) throw new Error('rôle admin introuvable après création');
+  return adminRole;
+}
+
+/**
  * Injecte en base une session du PROPRIÉTAIRE (autorité totale : il franchit toute vérification) et
  * renvoie le cookie associé. Pas de `/auth/login` → aucune dépendance Redis/rate-limit.
  *

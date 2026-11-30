@@ -1,8 +1,9 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { permission, role, session, user } from '@repo/auth';
-import { db, eq } from '@repo/db';
+import { db } from '@repo/db';
 import {
   createAdminSession,
+  ensureAdminRole,
   migrate,
   record,
   req,
@@ -76,12 +77,7 @@ async function createBoundedSession(): Promise<string> {
  */
 async function createAdminRankSession(): Promise<string> {
   const suffix = crypto.randomUUID().slice(0, 8);
-  // `key` est unique : la base vierge n'a pas de rôle système, on le crée une fois.
-  await db
-    .insert(role)
-    .values({ key: 'admin', name: 'Administrateur', scope: 'admin', isSystem: true })
-    .onConflictDoNothing();
-  const [adminRole] = await db.select().from(role).where(eq(role.key, 'admin'));
+  const adminRole = await ensureAdminRole();
 
   await db
     .insert(permission)
