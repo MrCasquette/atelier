@@ -1,5 +1,12 @@
 # create-echoppe
 
+## 0.2.5
+
+### Patch Changes
+
+- 0c39fd8: La boutique générée affiche de nouveau les images des produits et passe sa vérification des types ;
+  elle utilise TypeScript 6.
+
 ## 0.2.4
 
 ### Patch Changes
