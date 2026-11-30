@@ -42,6 +42,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) | Une décision peut en corriger une autre | Méthode | accepté · corrige [0060](./ADR-0060-natures-de-la-documentation.md) · précisé par [0074](./ADR-0074-une-relation-s-ecrit-des-deux-cotes.md) |
 | [0072](./ADR-0072-un-vocabulaire-se-ferme-a-la-fabrique.md) | Un vocabulaire se ferme à la fabrique, pas à l'appel | Convention | accepté · précise [0070](./ADR-0070-un-produit-compose-son-vocabulaire-de-fautes.md) |
 | [0074](./ADR-0074-une-relation-s-ecrit-des-deux-cotes.md) | Une relation s'écrit des deux côtés | Méthode | accepté · précise [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) |
+| [0076](./ADR-0076-elysia-reste-le-framework-http.md) | Elysia reste le framework HTTP, la version 2 s'adopte à sa sortie stable | Architecture | accepté |
 
 ## Index — `client` · SDK et contrat d'API
 

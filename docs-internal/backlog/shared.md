@@ -304,6 +304,11 @@ c'est la ligne qui suit, et c'est un autre sujet.
   vraiment deux consommateurs. Dépend du vertical slice, qui est un chantier V1 — donc la condition
   se lève pendant la V1, pas après.
 - [ ] 🟡 Compiler en CI les exemples des packages publics et une configuration de contenu témoin.
+- [ ] 🟠 **Migrer vers Elysia 2.** Se déclenche à la publication stable de la 2.0 et de ses
+  extensions, et précède la 1.0
+  ([ADR-0076](../decisions/ADR-0076-elysia-reste-le-framework-http.md)). Deux préalables, faisables
+  avant : réunir en un seul endroit les accès au moteur de validation (`elysia/type-system`), et un
+  essai jetable sur `packages/fields` pour chiffrer le passage à TypeBox 1.x.
 
 ## Sécurité
 
