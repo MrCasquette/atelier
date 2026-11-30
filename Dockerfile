@@ -23,7 +23,7 @@
 # republication amont change la couche de base, et un selfhoster retire l'image entière au lieu
 # des ~6 Mo de la couche applicative. Le relever est un geste manuel : rien ne le fait ici.
 #   docker buildx imagetools inspect oven/bun:1   → le nouveau digest
-FROM oven/bun:1@sha256:5ff609364c049b54eb0ff560ec96319729a972078ef2c755d758f0c6ef89c2d6 AS base
+FROM oven/bun:1@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS base
 WORKDIR /app
 
 # ==============================================================================
@@ -105,7 +105,7 @@ RUN bun build src/index.ts \
     --target bun \
     --cwd apps/echoppe-api
 
-FROM oven/bun:1@sha256:5ff609364c049b54eb0ff560ec96319729a972078ef2c755d758f0c6ef89c2d6 AS api
+FROM oven/bun:1@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS api
 WORKDIR /app
 ENV NODE_ENV=production
 # Racine des données, hors du répertoire applicatif : `/app` porte ce que l'image fabrique, `/data`
