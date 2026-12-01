@@ -164,19 +164,10 @@ c'est la ligne qui suit, et c'est un autre sujet.
 
 ## Couverture des paquets partagés
 
-- [ ] 🔴 **Couvrir `@repo/pages`** : quatorze fonctions exportées, **zéro fichier de test** — mesuré
-  le 2026-08-25, et c'est le seul cas net du dépôt. `@repo/db` n'expose qu'un wrapper de vingt
-  lignes autour de Drizzle, `@axiome-apps/echoppe-client` est généré et gardé par `contracts:check`,
-  `@repo/assets` et `@repo/identity` ne portent qu'un schéma.
-
-  Ce n'est pas une dette de confort. Vérifié le même jour : en retirant le filtre
-  `status = 'published'` de `findPublishedPageBySlug` — une fuite des brouillons sur la surface
-  publique d'Échoppe — `lint`, `type-check`, les tests unitaires, les gardes **et les 197 tests
-  d'intégration** passent tous au vert. Et c'est le paquet qu'un contributeur Prisme touchera en
-  premier, sans avoir aucune raison de regarder du côté d'Échoppe.
-
-  Priorité aux fonctions qui décident d'une **visibilité** : `findPublishedPageBySlug`,
-  `listPublishedPages`, `validateSectionData`.
+- [ ] 🟡 **Finir de couvrir `@repo/pages`.** La visibilité des brouillons et la validation des blocs
+  sont tenues par `apps/prisme-api/tests/pages.test.ts`. Restent sans test : la suppression et sa
+  cascade, le slug déjà pris, les refus de `syncRegistry` et la cible de référence `reference.ts`. Les
+  routes d'administration se testeront quand Prisme les montera.
 
 ## Architecture et contrats
 
