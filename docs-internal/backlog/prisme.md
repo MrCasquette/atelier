@@ -81,9 +81,11 @@ pas le contrat.
   retenue : le vocabulaire d'Axiome (variables `--bg`, `--surface`, `--fg`, `--line`, `--primary`,
   grille de 4, rayons, ton des textes), **plus un thème clair**, qu'Axiome n'a pas, et les
   composants qui lui manquent (liste déroulante, case à cocher, modale, notifications, onglets,
-  pagination, tableau, éditeur). En attente : la conversion de l'artifact « Axiome » du compte
-  `cottalorda.vincent@pm.me`, dont seuls des fichiers sources ont été portés (aucun composant). À
-  relire avant l'ADR.
+  pagination, tableau, éditeur). L'artifact « Axiome » du compte `cottalorda.vincent@pm.me` est
+  converti (2026-12-01) : `tokens.json` fait foi, `tokens.css` en dérive, dix composants y sont
+  décrits en recettes (Button, Input, Toggle, Segmented, Badge, Card, Rail, FloatingPlayer, Stroke,
+  EmptyState), sans code Vue ni React. `tokens.css` prévoit `[data-theme="dark"]` mais aucun thème
+  clair n'existe : c'est à dériver, avec les composants manquants.
 
   Deux défauts d'Échoppe se corrigent en passant dans le code partagé : l'envoi de fichiers sans
   contrôle (tranche 2) et la connexion qui permet de deviner les comptes (tranche 4).
