@@ -1,5 +1,12 @@
 # create-echoppe
 
+## 0.2.6
+
+### Patch Changes
+
+- 5c288b1: La boutique générée transmet `TRUSTED_PROXY_HOPS` et `REDIS_URL` à l'API. Pour une boutique déjà
+  créée, ces deux lignes s'ajoutent à `api.environment` dans `compose.yaml`.
+
 ## 0.2.5
 
 ### Patch Changes
