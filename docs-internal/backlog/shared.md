@@ -78,6 +78,15 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
 - [ ] ⚪ **TypeScript 7 attend ses outils.** La 7.0 ne fournit pas l'interface de programmation dont se
   servent la vérification de Vue, d'Astro et le lint. À réexaminer à la sortie de la 7.1.
 - [ ] ⚪ **9 alertes `bun audit` dans `vite` et `esbuild`**, vraisemblablement tirés par VitePress 1.
+- [ ] 🟠 **La CI refait tout à chaque push sur `main`, documentation comprise** (relevé du
+  2026-12-01). Quatre jobs : qualité (~1 min), API Échoppe (~30 s), API Prisme (~25 s) et **image
+  Docker**, qui pèse plus de la moitié du calcul — 68 s quand le cache de couches tient, **403 s**
+  quand `bun.lock` change. Deux gestes : (1) `paths-ignore` sur `docs/**`, `docs-internal/**` et les
+  `.md` de la racine — **jamais `**.md` en bloc**, les changesets sont des `.md` dans `.changeset/` ;
+  (2) ne reconstruire l'image que si le `Dockerfile`, les manifestes, `bun.lock` ou le code des
+  applications changent. Le workflow `release.yml` se déclenche aussi à chaque push, mais ne fait
+  alors que préparer la proposition de version. À faire **après** avoir vu `release.yml` repasser
+  au vert : sa dernière modification (bloc `env:` vide) l'avait fait échouer sans aucun job.
 - [ ] 🟡 **Dette Biome** : `$schema` toujours figé en 2.3.9 (`biome.json:2`) alors que la dépendance
   est en `^2.6.9` — `biome migrate` reste à passer. Le volet `linter.rules.recommended` est en
   revanche **caduc** : le bloc est désormais réduit à `"linter": { "enabled": false }`, il n'y a plus
