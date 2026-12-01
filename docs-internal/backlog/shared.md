@@ -72,8 +72,8 @@ Le conteneur, distinct des produits qu'il héberge. Le principe qui gouverne cet
   images officielles ont changé l'emplacement des données à partir de la 18, et les volumes montés sur
   `/var/lib/postgresql/data` en dépendent.
 - [ ] 🟡 **Versions majeures en attente** (relevé du 2026-11-30) : `postgres` (le pilote JavaScript,
-  pas le serveur) 3 → 4, `stripe` 22 → 23, `ioredis` 5 → 6, `@tanstack/vue-table` 8 → 9,
-  `@changesets/cli` 2 → 3, et le serveur Redis 7 → 8. Notes de rupture non lues.
+  pas le serveur) 3 → 4, `stripe` 22 → 23, `ioredis` 5 → 6, `@tanstack/vue-table` 8 → 9
+  et le serveur Redis 7 → 8. Notes de rupture non lues.
   `elysia-rate-limit` 5 attend Elysia 2, encore en version candidate.
 - [ ] ⚪ **TypeScript 7 attend ses outils.** La 7.0 ne fournit pas l'interface de programmation dont se
   servent la vérification de Vue, d'Astro et le lint. À réexaminer à la sortie de la 7.1.

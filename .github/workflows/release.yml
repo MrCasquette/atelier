@@ -66,13 +66,15 @@ jobs:
 
       - name: Create Release PR or publish
         id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2
         with:
-          version: bun run version-packages
-          publish: bun run release
-          createGithubReleases: false # ADR-0023 : pas de Release git par paquet (npm = registre)
+          version-script: bun run version-packages
+          publish-script: bun run release
+          # ADR-0023 : ni Release ni tag git par paquet (npm = registre). Les deux se coupent : le
+          # second vaut `true` même quand le premier vaut `false`.
+          create-github-releases: false
+          push-git-tags: false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # PAS de NPM_CONFIG_PROVENANCE, et ce n'est plus un refus : sous trusted publishing, npm
           # signe la provenance DE LUI-MÊME — la variable ne la commanderait pas, elle ne ferait que
           # redire ce qui est déjà le cas. Le dépôt est public, donc l'attestation est vérifiable.

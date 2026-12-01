@@ -64,6 +64,29 @@ pas le contrat.
 
   Restent, dans cet ordre : le **gestionnaire d'erreurs** qui convertit une exception vers le contrat
   de faute, puis **une page, une entité, un média**.
+- [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
+  seule » : l'interface d'administration commence dès la première tranche, parce qu'elle rend les
+  défauts de l'API visibles. Ce qui sert aux deux produits passe dans un paquet commun, jamais
+  recopié ; **l'interface aussi** : un paquet commun d'interface, chaque produit gardant ses appels
+  à sa propre API. À décider avant de coder : un ADR sur ce paquet et sur le design.
+
+  Ordre : (1) socle — connexion, gestionnaire d'erreurs, définitions de blocs, pages, lecture
+  publique, avec leurs écrans ; (2) médias ; (3) entités, menus, réglages du site ; (4) utilisateurs,
+  rôles, invitations, e-mails ; (5) le reste de l'administration ; (6) image Docker et
+  `create-prisme`. Chaque tranche se teste sur une instance locale (`bun run dev prisme`). Ce que
+  Prisme a aujourd'hui : connexion, clés d'API, audit. Rien sur le contenu, et `prisme-admin` comme
+  `create-prisme` sont des coquilles vides.
+
+  **Design** : l'administration d'Échoppe était un prototype, sans design system. Direction
+  retenue : le vocabulaire d'Axiome (variables `--bg`, `--surface`, `--fg`, `--line`, `--primary`,
+  grille de 4, rayons, ton des textes), **plus un thème clair**, qu'Axiome n'a pas, et les
+  composants qui lui manquent (liste déroulante, case à cocher, modale, notifications, onglets,
+  pagination, tableau, éditeur). En attente : la conversion de l'artifact « Axiome » du compte
+  `cottalorda.vincent@pm.me`, dont seuls des fichiers sources ont été portés (aucun composant). À
+  relire avant l'ADR.
+
+  Deux défauts d'Échoppe se corrigent en passant dans le code partagé : l'envoi de fichiers sans
+  contrôle (tranche 2) et la connexion qui permet de deviner les comptes (tranche 4).
 - [ ] 🟠 **Sortir `elysia` des paquets partagés** — cinq paquets le déclarent
   (`fields`, `entities`, `menus`, `pages`, `pages-registry`) et sept fichiers l'importent. Un paquet
   partagé qui exige Elysia ne peut pas servir un produit qui n'est pas une API Elysia : c'est une

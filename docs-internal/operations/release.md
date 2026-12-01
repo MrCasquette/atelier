@@ -31,7 +31,7 @@ prouve **rien** sur ce que l'image embarque. La seule vérité de prod = le doss
 | **cli** | `create-echoppe` | npm | — |
 
 - **Une seule épine de tags git : `v*`** = le runtime déployable. Les packages npm ne sont **pas**
-  taggés en git (`changeset publish --no-git-tag`, action `createGithubReleases: false`) — leur
+  taggés en git (`changeset publish --no-git-tag`, action `create-github-releases` et `push-git-tags` à `false`) — leur
   registre de versions **est npm**.
 - `api`/`admin` sont **privés mais versionnés** par changesets (`privatePackages.version: true`) →
   bump + `CHANGELOG` en repo, sans publication npm. La version `v*` vient de `apps/echoppe-api/package.json`.
