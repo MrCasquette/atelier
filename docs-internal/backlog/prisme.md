@@ -115,16 +115,16 @@ pas le contrat.
   (2026-12-02), pour qui écrit par l'API sans l'écran : refus `not_allowed` au chemin du champ.
   **Dans une entité, une image placée dans un groupe n'est pas vérifiée** : un champ image direct
   devient une colonne liée à la médiathèque, mais un composant, une liste ou un groupe répétable est
-  rangé en `jsonb`, sans lien. Ni l'existence ni le type n'y sont contrôlés. `collectImages`
-  (`@repo/fields`) trouve ces images ; il reste à la brancher à l'écriture d'une entrée, comme pour
-  les pages.
+  rangé en `jsonb`, sans lien. Ni l'existence ni le type n'y sont contrôlés — et un lien placé dans un groupe
+  n'a pas davantage de clé étrangère. `collectLinks` (`@repo/fields`) trouve ces images et ces liens ;
+  il reste à le brancher à l'écriture d'une entrée, comme pour les pages.
 
   **Le champ lien des blocs, côté API** (2026-12-03) : Prisme sert les routes du sélecteur
   (`/content/reference-targets` : les cibles, une recherche, le libellé d'identifiants enregistrés),
   désormais communes dans `@repo/references/http` ; Échoppe y est passée, contrat inchangé. Seule
   cible : `page`. **L'éditeur du champ est fait** : on cherche la page, on la choisit, et un lien
-  dont la cible a été supprimée est signalé. Tous les types de champ des blocs s'éditent désormais. Comme pour les images avant correction, **le serveur ne
-  vérifie pas qu'un champ lien désigne une cible existante** : seulement la forme de l'identifiant.
+  dont la cible a été supprimée est signalé. Tous les types de champ des blocs s'éditent désormais. **Le serveur vérifie qu'un champ lien
+  désigne une entité existante de sa cible**, comme pour les images.
   **Une suppression ne vérifie pas encore qu'une page ou le logo référence le média** : l'identifiant
   resterait en place sans fichier derrière.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
