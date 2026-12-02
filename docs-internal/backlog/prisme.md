@@ -79,7 +79,11 @@ pas le contrat.
   ([ADR-0030](../decisions/ADR-0030-texte-riche-markdown.md),
   [ADR-0061](../decisions/ADR-0061-prose-directives-declarees.md)). Restent deux types qui demandent
   un autre écran — **image** (tranche 2, médias) et **lien** vers une cible — dont la valeur se
-  conserve en attendant. L'insertion de directive (`lib/prose-insert.ts`) est écrite une seconde fois
+  conserve en attendant. **À reprendre, reporté** : le dessin de l'aperçu des directives n'est pas satisfaisant, et
+  certaines directives du noyau n'ont pas de rendu codé. La piste évoquée — traiter les directives
+  par des composants, au cas par cas, et réserver la directive à ce qui infléchit le fil du texte —
+  n'est pas tranchée. Elle toucherait la prose partagée avec Échoppe : un ADR d'abord.
+  L'insertion de directive (`lib/prose-insert.ts`) est écrite une seconde fois
   : Échoppe a la sienne, elle se factorisera avec l'interface commune.
 
   **L'identité du site est faite côté API** (2026-12-02), ouverte avant la lecture publique parce
