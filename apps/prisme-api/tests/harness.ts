@@ -1,5 +1,13 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runMigrations } from '@repo/db';
+
+// Les fichiers téléversés par les tests vont dans un dossier jetable, jamais dans celui de
+// développement. Posé AVANT le premier import de l'application, qui lit `UPLOAD_DIR` en se montant :
+// tous les fichiers de test partagent le même processus, donc le premier import décide pour tous.
+process.env.UPLOAD_DIR ??= mkdtempSync(join(tmpdir(), 'prisme-uploads-'));
 
 // ⚠️ Tout ce qui migre/écrit ici suppose la base JETABLE de `bun run integration prisme api`.
 

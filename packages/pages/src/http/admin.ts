@@ -16,9 +16,14 @@
 // Le paquet garde le reste : les chemins, les verbes, les schémas, les codes de statut, et l'ordre
 // dans lequel les gardes s'appliquent. C'est cela, le contrat.
 
-import { faultBody, successSchema, withCrudErrors } from '@repo/http';
+import {
+  type ErrorResponseSchema,
+  faultBody,
+  successSchema,
+  withCrudErrors,
+} from '@repo/http';
 import type { ValidationIssue } from '@repo/shared';
-import { Elysia, t, type TSchema } from 'elysia';
+import { Elysia, t } from 'elysia';
 import {
   createPage,
   deletePage,
@@ -56,19 +61,7 @@ export type PageAdminCredentials = {
   readonly headers: Record<string, string | undefined>;
 };
 
-/**
- * Le schéma du corps d'erreur, PORTEUR de son type statique.
- *
- * `TSchema` seul ne suffit pas, et le banc d'essai l'a montré : sans `static`, Elysia ne peut rien
- * déduire du modèle enregistré et le corps se réduit à `{ fault: never }` — le symptôme même que
- * `apps/echoppe-api/src/lib/response.ts` documente pour l'élargissement de littéral.
- *
- * Le produit prouve déjà cette égalité de son côté par une garde de compilation
- * (`ContractGuards`) : le schéma décrit exactement la faute qu'il émet.
- */
-export type ErrorResponseSchema<F> = TSchema & {
-  static: { fault: F; incident?: string };
-};
+export type { ErrorResponseSchema };
 
 export type PageAdminDeps<F> = {
   readonly faults: PageAdminFaults<F>;

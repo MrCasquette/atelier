@@ -16,6 +16,7 @@
 export { clientAddress, trustedProxyHops } from './client-address';
 export { cookieValue, readableCookies } from './cookie';
 export { createErrorHandler, type ErrorHandlerDeps } from './error-handler';
+export type { ErrorResponseSchema } from './error-response-schema';
 export { faultBody } from './fault';
 export {
   DEFAULT_LIMIT,

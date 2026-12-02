@@ -13,10 +13,9 @@
 // Le paquet garde les chemins, les schémas, les statuts et la règle qui compte : seules les pages
 // `published` sont visibles, un brouillon est un 404 pour qui n'est pas connecté.
 
-import { faultBody, withNotFound, withReadErrors } from '@repo/http';
+import { type ErrorResponseSchema, faultBody, withNotFound, withReadErrors } from '@repo/http';
 import { Elysia, t } from 'elysia';
 import { findPublishedPageBySlug, listPublishedPages } from '../page-service';
-import type { ErrorResponseSchema } from './admin';
 
 const uuidStr = (description: string) => t.String({ format: 'uuid', description });
 

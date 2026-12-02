@@ -58,6 +58,7 @@ docs/.vitepress/dist/
 
 # Uploads
 /apps/echoppe-api/uploads/
+/apps/prisme-api/uploads/
 
 # Claude Code — réglages personnels (le CLAUDE.md partagé reste versionné)
 .claude/settings.local.json

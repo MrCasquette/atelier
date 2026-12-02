@@ -9,6 +9,7 @@ import { definitionRoutes } from './modules/content/definition';
 import { pageAdminRoutes } from './modules/content/page/admin';
 import { pagePublicRoutesOfPrisme } from './modules/content/page/public';
 import { identityRoutes } from './modules/identity';
+import { mediaModuleRoutes } from './modules/media';
 
 // Application Elysia PURE : construction des routes et plugins, sans aucun effet de bord de
 // bootstrap — ni `listen`, ni migrations, ni timers (cf. `index.ts`). Importable telle quelle dans
@@ -48,6 +49,8 @@ export const app = new Elysia()
           { name: 'Content', description: 'Définitions de blocs et administration des pages' },
           { name: 'Pages', description: 'Lecture publique des pages publiées' },
           { name: 'Identity', description: 'Identité du site et entité légale' },
+          { name: 'Media', description: 'Médiathèque : fichiers et dossiers' },
+          { name: 'Assets', description: 'Livraison publique des fichiers' },
         ],
       },
     }),
@@ -63,6 +66,7 @@ export const app = new Elysia()
   .use(definitionRoutes)
   .use(pageAdminRoutes)
   .use(pagePublicRoutesOfPrisme)
-  .use(identityRoutes);
+  .use(identityRoutes)
+  .use(mediaModuleRoutes);
 
 export type App = typeof app;

@@ -16,6 +16,7 @@
   "dependencies": {
     "@elysiajs/openapi": "^1.4.17",
     "@prisme/core": "workspace:*",
+    "@repo/assets": "workspace:*",
     "@repo/auth": "workspace:*",
     "@repo/db": "workspace:*",
     "@repo/entities": "workspace:*",
