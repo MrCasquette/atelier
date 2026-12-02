@@ -4,10 +4,30 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "type-check": "tsc --noEmit"
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit",
+    "test": "bun test src/lib && vitest run"
+  },
+  "dependencies": {
+    "@elysiajs/eden": "^1.4.9",
+    "@prisme/api": "workspace:*",
+    "@repo/ui": "workspace:*",
+    "vue": "^3.5.46",
+    "vue-router": "^5.6.0"
   },
   "devDependencies": {
-    "typescript": "6.0.3"
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/test-utils": "^2.6.0",
+    "axe-core": "^4.14.1",
+    "bun-types": "^1.4.5",
+    "happy-dom": "^21.0.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
   }
 }

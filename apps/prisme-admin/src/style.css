@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@repo/ui/styles.css";
+/* Tailwind ignore `node_modules`, où vit le lien vers le paquet : on lui montre les sources. */
+@source "../../../packages/ui/src";

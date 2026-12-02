@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "types": ["vite/client", "bun-types"],
+    "noUncheckedSideEffectImports": false
+  },
+  "include": ["src/**/*", "playground/**/*", "*.ts"]
+}

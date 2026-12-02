@@ -1,0 +1,164 @@
+/*
+ * Jetons de couleur d'@repo/ui : trois accents × deux apparences, six blocs.
+ *
+ * Le dépôt fait foi (ADR-0078). Seuls primary, on-primary, primary-soft et primary-ink changent d'un
+ * accent à l'autre ; les gris et les statuts gardent la même teinte. Aucune couleur ne s'écrit en dur
+ * dans un composant : tout passe par ces variables, exposées à Tailwind par styles/index.css.
+ *
+ * Le bloc `:root` sans attribut est celui de lavande clair : le repli quand useAppearance n'a pas encore
+ * posé `data-appearance` et `data-accent`. Les contrastes se vérifient dans tokens.test.ts.
+ */
+:root {
+  color-scheme: light;
+  --bg: oklch(0.974 0.004 286);
+  --surface: oklch(1 0 286);
+  --surface-2: oklch(0.953 0.004 286);
+  --line: oklch(0.915 0.004 286);
+  --fg: oklch(0.22 0.01 286);
+  --fg-2: oklch(0.4 0.004 286);
+  --fg-3: oklch(0.5 0.004 286);
+  --primary: oklch(0.575 0.133 290);
+  --on-primary: oklch(1 0 290);
+  --primary-soft: oklch(0.95 0.035 290);
+  --primary-ink: oklch(0.535 0.133 290);
+  --ok-soft: oklch(0.95 0.04 150);
+  --ok-ink: oklch(0.42 0.12 150);
+  --warn-soft: oklch(0.95 0.04 92);
+  --warn-ink: oklch(0.42 0.12 92);
+  --err-soft: oklch(0.95 0.04 25);
+  --err-ink: oklch(0.42 0.12 25);
+  --field-border: var(--fg-3);
+}
+
+:root[data-appearance="light"][data-accent="lavande"] {
+  color-scheme: light;
+  --bg: oklch(0.974 0.004 286);
+  --surface: oklch(1 0 286);
+  --surface-2: oklch(0.953 0.004 286);
+  --line: oklch(0.915 0.004 286);
+  --fg: oklch(0.22 0.01 286);
+  --fg-2: oklch(0.4 0.004 286);
+  --fg-3: oklch(0.5 0.004 286);
+  --primary: oklch(0.575 0.133 290);
+  --on-primary: oklch(1 0 290);
+  --primary-soft: oklch(0.95 0.035 290);
+  --primary-ink: oklch(0.535 0.133 290);
+  --ok-soft: oklch(0.95 0.04 150);
+  --ok-ink: oklch(0.42 0.12 150);
+  --warn-soft: oklch(0.95 0.04 92);
+  --warn-ink: oklch(0.42 0.12 92);
+  --err-soft: oklch(0.95 0.04 25);
+  --err-ink: oklch(0.42 0.12 25);
+  --field-border: var(--fg-3);
+}
+
+:root[data-appearance="dark"][data-accent="lavande"] {
+  color-scheme: dark;
+  --bg: oklch(0.268 0.004 107);
+  --surface: oklch(0.308 0.004 107);
+  --surface-2: oklch(0.351 0.004 107);
+  --line: oklch(0.41 0.004 107);
+  --fg: oklch(0.95 0.005 107);
+  --fg-2: oklch(0.84 0.004 107);
+  --fg-3: oklch(0.74 0.004 107);
+  --primary: oklch(0.757 0.108 290);
+  --on-primary: oklch(0.18 0.02 290);
+  --primary-soft: oklch(0.3 0.06 290);
+  --primary-ink: oklch(0.757 0.108 290);
+  --ok-soft: oklch(0.3 0.06 150);
+  --ok-ink: oklch(0.85 0.12 150);
+  --warn-soft: oklch(0.3 0.06 92);
+  --warn-ink: oklch(0.85 0.12 92);
+  --err-soft: oklch(0.3 0.06 25);
+  --err-ink: oklch(0.85 0.12 25);
+  --field-border: var(--fg-3);
+}
+
+:root[data-appearance="light"][data-accent="abricot"] {
+  color-scheme: light;
+  --bg: oklch(0.974 0.006 70);
+  --surface: oklch(1 0 70);
+  --surface-2: oklch(0.953 0.006 70);
+  --line: oklch(0.915 0.006 70);
+  --fg: oklch(0.22 0.01 70);
+  --fg-2: oklch(0.4 0.006 70);
+  --fg-3: oklch(0.5 0.006 70);
+  --primary: oklch(0.74 0.125 62);
+  --on-primary: oklch(0.18 0.02 62);
+  --primary-soft: oklch(0.95 0.035 62);
+  --primary-ink: oklch(0.53 0.125 62);
+  --ok-soft: oklch(0.95 0.04 150);
+  --ok-ink: oklch(0.42 0.12 150);
+  --warn-soft: oklch(0.95 0.04 92);
+  --warn-ink: oklch(0.42 0.12 92);
+  --err-soft: oklch(0.95 0.04 25);
+  --err-ink: oklch(0.42 0.12 25);
+  --field-border: var(--fg-3);
+}
+
+:root[data-appearance="dark"][data-accent="abricot"] {
+  color-scheme: dark;
+  --bg: oklch(0.268 0.005 70);
+  --surface: oklch(0.308 0.005 70);
+  --surface-2: oklch(0.351 0.005 70);
+  --line: oklch(0.41 0.005 70);
+  --fg: oklch(0.95 0.005 70);
+  --fg-2: oklch(0.84 0.005 70);
+  --fg-3: oklch(0.74 0.005 70);
+  --primary: oklch(0.77 0.115 62);
+  --on-primary: oklch(0.18 0.02 62);
+  --primary-soft: oklch(0.3 0.06 62);
+  --primary-ink: oklch(0.77 0.115 62);
+  --ok-soft: oklch(0.3 0.06 150);
+  --ok-ink: oklch(0.85 0.12 150);
+  --warn-soft: oklch(0.3 0.06 92);
+  --warn-ink: oklch(0.85 0.12 92);
+  --err-soft: oklch(0.3 0.06 25);
+  --err-ink: oklch(0.85 0.12 25);
+  --field-border: var(--fg-3);
+}
+
+:root[data-appearance="light"][data-accent="sauge"] {
+  color-scheme: light;
+  --bg: oklch(0.974 0.005 150);
+  --surface: oklch(1 0 150);
+  --surface-2: oklch(0.953 0.005 150);
+  --line: oklch(0.915 0.005 150);
+  --fg: oklch(0.22 0.01 150);
+  --fg-2: oklch(0.4 0.005 150);
+  --fg-3: oklch(0.5 0.005 150);
+  --primary: oklch(0.66 0.07 142);
+  --on-primary: oklch(0.18 0.02 142);
+  --primary-soft: oklch(0.95 0.035 142);
+  --primary-ink: oklch(0.52 0.07 142);
+  --ok-soft: oklch(0.95 0.04 150);
+  --ok-ink: oklch(0.42 0.12 150);
+  --warn-soft: oklch(0.95 0.04 92);
+  --warn-ink: oklch(0.42 0.12 92);
+  --err-soft: oklch(0.95 0.04 25);
+  --err-ink: oklch(0.42 0.12 25);
+  --field-border: var(--fg-3);
+}
+
+:root[data-appearance="dark"][data-accent="sauge"] {
+  color-scheme: dark;
+  --bg: oklch(0.268 0.005 150);
+  --surface: oklch(0.308 0.005 150);
+  --surface-2: oklch(0.351 0.005 150);
+  --line: oklch(0.41 0.005 150);
+  --fg: oklch(0.95 0.005 150);
+  --fg-2: oklch(0.84 0.005 150);
+  --fg-3: oklch(0.74 0.005 150);
+  --primary: oklch(0.77 0.07 142);
+  --on-primary: oklch(0.18 0.02 142);
+  --primary-soft: oklch(0.3 0.06 142);
+  --primary-ink: oklch(0.77 0.07 142);
+  --ok-soft: oklch(0.3 0.06 150);
+  --ok-ink: oklch(0.85 0.12 150);
+  --warn-soft: oklch(0.3 0.06 92);
+  --warn-ink: oklch(0.85 0.12 92);
+  --err-soft: oklch(0.3 0.06 25);
+  --err-ink: oklch(0.85 0.12 25);
+  --field-border: var(--fg-3);
+}
+
