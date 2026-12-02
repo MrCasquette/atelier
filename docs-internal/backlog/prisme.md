@@ -88,8 +88,13 @@ pas le contrat.
   `GET /identity` est public, comme chez Échoppe : les mentions légales s'affichent à tout visiteur.
   L'écran **Réglages du site** (`/reglages`) est fait : le site, le contact public, les mentions
   du site, et l'entité légale — facultative, la décocher puis enregistrer la supprime, ce que
-  l'écran dit avant. Le logo attend les médias : sa valeur voyage sans être éditable. Reste la
-  **lecture publique** des pages avec la substitution, puis **une entité, un média**.
+  l'écran dit avant. Le logo attend les médias : sa valeur voyage sans être éditable. La **lecture publique des pages**
+  est faite (2026-12-02) : `GET /pages` et `/pages/by-slug/:slug`, sans connexion, un brouillon est
+  un 404, et `{{ legal.name }}` est substitué à la lecture depuis l'identité. Le code est partagé
+  avec Échoppe — le jeu de variables dans `@repo/identity/variables`, le parcours des sections et la
+  route dans `@repo/pages` — et le contrat d'Échoppe est inchangé. Côté API, le **socle
+  de la tranche 1 est complet** ; côté écran restent les types de champ image, lien et texte enrichi,
+  puis la tranche 2, les médias.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
   seule » : l'interface d'administration commence dès la première tranche, parce qu'elle rend les
   défauts de l'API visibles. Ce qui sert aux deux produits passe dans un paquet commun, jamais

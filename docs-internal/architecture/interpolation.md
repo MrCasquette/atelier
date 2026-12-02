@@ -15,8 +15,15 @@ explicite plutôt qu'un nom d'entreprise mort.
 
 ## Le jeu de variables
 
-Déclaré et **fini**, dans `apps/echoppe-api/src/modules/content/interpolation.ts`. Le type union
-`ContentVariable` en dérive : ajouter une entrée à `VARIABLE_SOURCES` suffit.
+Déclaré et **fini**, dans `packages/identity/src/variables.ts` — c'est l'identité qui sait ce
+qu'elle dit. Le type union `ContentVariable` en dérive : ajouter une entrée à `VARIABLE_SOURCES`
+suffit.
+
+**Deux morceaux, et chaque produit les relie.** Le jeu et sa lecture sont dans `@repo/identity`
+(`/variables`) ; le parcours des sections et l'échappement sont dans `@repo/pages`
+(`interpolation.ts`), qui reçoit les valeurs en paramètre et n'a donc pas à dépendre de l'identité.
+Échoppe et Prisme branchent les deux dans leur lecture publique des pages, et les deux produits
+substituent donc à l'identique.
 
 | Préfixe | Source | Exemples |
 |---|---|---|
@@ -39,7 +46,7 @@ occurrences d'entités. V1 humble.
 
 **Substituer, jamais évaluer — INVARIANT.** Aucune expression, condition, boucle ni appel de
 fonction. C'est une interdiction, pas une orientation : la pente de tout gabarit mène à l'injection
-côté serveur, où quiconque édite du contenu exécute du code. `interpolation.ts` ne doit jamais
+côté serveur, où quiconque édite du contenu exécute du code. `interpolation.ts` (de `@repo/pages`) ne doit jamais
 gagner d'analyseur d'expression — s'il en gagne un, c'est que le besoin était ailleurs. Six cas de
 test verrouillent ça, dont `{{ constructor.constructor("return 1")() }}`.
 
