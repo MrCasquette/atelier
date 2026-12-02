@@ -39,6 +39,7 @@ const router = createRouter({
           component: () => import('@/views/PageEditView.vue'),
           meta: { section: 'pages' },
         },
+        { path: 'mediatheque', name: 'media', component: () => import('@/views/MediaView.vue') },
         { path: 'blocs', name: 'blocks', component: () => import('@/views/BlocksView.vue') },
         {
           path: 'reglages',

@@ -26,6 +26,13 @@ describe('faultText', () => {
     );
   });
 
+  test('dit un fichier ou un dossier qui n’existe plus, et se tait sur une ressource qu’il ne nomme pas', () => {
+    expect(faultText({ code: 'not_found', resource: 'media' })).toContain('fichier');
+    expect(faultText({ code: 'not_found', resource: 'file' })).toContain('fichier');
+    expect(faultText({ code: 'not_found', resource: 'folder' })).toContain('dossier');
+    expect(faultText({ code: 'not_found', resource: 'menu' })).toBeNull();
+  });
+
   test('ne connaît pas un code que ce catalogue n’écrit pas encore', () => {
     expect(faultText({ code: 'empty_patch' })).toBeNull();
   });

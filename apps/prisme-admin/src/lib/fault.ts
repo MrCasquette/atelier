@@ -42,7 +42,17 @@ export function faultText(fault: Fault): string | null {
         ? 'Une page porte déjà cette adresse. Choisissez-en une autre.'
         : null;
     case 'not_found':
-      return fault.resource === 'page' ? 'Cette page n’existe plus. Rechargez la liste.' : null;
+      switch (fault.resource) {
+        case 'page':
+          return 'Cette page n’existe plus. Rechargez la liste.';
+        case 'media':
+        case 'file':
+          return 'Ce fichier n’existe plus. Rechargez la médiathèque.';
+        case 'folder':
+          return 'Ce dossier n’existe plus. Rechargez la médiathèque.';
+        default:
+          return null;
+      }
     case 'permission_denied':
       return 'Vous n’avez pas le droit de faire cela.';
     // Offrir une case que le serveur refuse ne devrait pas arriver : la liste est bornée par le
