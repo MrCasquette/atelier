@@ -24,7 +24,7 @@ aujourd'hui : `1` pour le serveur Vite du dashboard.
 | API — l'image publiée | `8102` | `8202` | **réservé**, plus aucun service (cf. plus bas) |
 | API — le gate d'intégration | `8103` | — | `apps/echoppe-api/scripts/test-image.ts` |
 | Vitrine du dépôt | `3100` | `3200` | `apps/echoppe-store/astro.config.mjs` |
-| Dashboard, serveur Vite | `3110` | `3210` | `apps/echoppe-admin/vite.config.ts` |
+| Dashboard, serveur Vite | `3110` | `3210` | `apps/<produit>-admin/vite.config.ts` |
 | PostgreSQL — publié sur l'hôte | `5432` | `5433` | `infra/<produit>/compose.yaml` |
 | Redis — publié sur l'hôte | `6379` | — | `infra/echoppe/compose.yaml` |
 
@@ -67,7 +67,7 @@ Une pile par produit, sous `infra/<produit>/`, et le dossier donne son nom au pr
 
 ```bash
 bun run dev echoppe    # la pile, les migrations, le seed, puis :8101 · :3110 · :3100
-bun run dev prisme     # la pile, les migrations, puis :8201
+bun run dev prisme     # la pile, les migrations, puis :8201 · :3210
 bun run infra echoppe down
 ```
 

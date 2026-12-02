@@ -14,7 +14,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0003](./ADR-0003-runtime-pm.md) | Runtime & package manager : PM-agnostique, Bun API / Node front | Architecture | accepté · corrige [0001](./ADR-0001-stack-storefront.md) |
 | [0004](./ADR-0004-migrations-release.md) | Migrations au boot + validation release (sources vs artefact) | Architecture | accepté · précisé par [0023](./ADR-0023-versioning-tags.md), [0054](./ADR-0054-ports-rang-de-pile.md), [0066](./ADR-0066-ce-qui-execute-nomme-son-produit.md) |
 | [0015](./ADR-0015-validation-typebox.md) | Validation à la frontière : TypeBox / Elysia (pas Zod) | Architecture | accepté |
-| [0016](./ADR-0016-conventions-front-admin.md) | Conventions front admin (atomic design, imports directs, types Eden) | Convention | accepté |
+| [0016](./ADR-0016-conventions-front-admin.md) | Conventions front admin (atomic design, imports directs, types Eden) | Convention | accepté · précisé par [0078](./ADR-0078-un-paquet-d-interface-commun-des-accents-au-choix.md) |
 | [0023](./ADR-0023-versioning-tags.md) | Versioning : épine `v*` produit, packages versionnés sur npm | Exploitation | accepté · précise [0002](./ADR-0002-distribution.md), [0004](./ADR-0004-migrations-release.md) |
 | [0024](./ADR-0024-portee-adr.md) | Portée des ADR : un compteur unique, un champ de portée | Méthode | accepté · précisé par [0060](./ADR-0060-natures-de-la-documentation.md) |
 | [0025](./ADR-0025-deux-produits-un-repo.md) | Deux produits, un repo : frontière core / packages | Architecture | accepté · précisé par [0058](./ADR-0058-fraternite-des-produits.md) |
@@ -44,6 +44,7 @@ La table ci-dessous est une **vue** : chaque champ vit dans le fichier de la dé
 | [0074](./ADR-0074-une-relation-s-ecrit-des-deux-cotes.md) | Une relation s'écrit des deux côtés | Méthode | accepté · précise [0071](./ADR-0071-une-decision-peut-en-corriger-une-autre.md) |
 | [0076](./ADR-0076-elysia-reste-le-framework-http.md) | Elysia reste le framework HTTP, la version 2 s'adopte à sa sortie stable | Architecture | accepté |
 | [0077](./ADR-0077-la-limitation-de-debit-vaut-sans-redis.md) | La limitation de débit vaut sans Redis | Architecture | accepté · corrige [0008](./ADR-0008-auth-sessions.md), [0011](./ADR-0011-adapters-providers.md) |
+| [0078](./ADR-0078-un-paquet-d-interface-commun-des-accents-au-choix.md) | Un paquet d'interface commun, des accents au choix de l'utilisateur | Architecture | accepté · précise [0016](./ADR-0016-conventions-front-admin.md) |
 
 ## Index — `client` · SDK et contrat d'API
 

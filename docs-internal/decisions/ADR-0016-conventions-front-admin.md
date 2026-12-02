@@ -1,6 +1,6 @@
 # ADR-0016 — Conventions front admin (atomic design, imports directs, types Eden)
 
-Statut : accepté
+Statut : accepté · précisé par [ADR-0078](./ADR-0078-un-paquet-d-interface-commun-des-accents-au-choix.md)
 Portée : socle
 Type : Convention
 

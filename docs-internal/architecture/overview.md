@@ -84,6 +84,7 @@ la recomposition qu'annonce `AGENTS.md` est, depuis, vérifiée par l'exécution
 | `assets` | média |
 | `communication` | envoi de messages, adapters et journal |
 | `adapters` | la mécanique générique : registre de providers et port de credentials |
+| `ui` | les composants d'interface Vue, leurs jetons et les réglages d'apparence et d'accent |
 
 **Les paquets publiés**, ceux qui sortent sur npm :
 

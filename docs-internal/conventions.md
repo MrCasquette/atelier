@@ -196,6 +196,21 @@ fichier source. Dupliquer le raisonnement dans les deux le fait diverger — con
 pas porter d'histoire interne (numéros de tickets, ordre d'extraction, dettes). Leur charte reste
 dans le barrel.
 
+### `packages/ui` — composants d'interface partagés
+
+Le cadre vient d'[ADR-0078](./decisions/ADR-0078-un-paquet-d-interface-commun-des-accents-au-choix.md).
+Ce qui suit est propre à ce dépôt.
+
+**Le statut d'un composant s'écrit dans le composant.** Première ligne du fichier :
+`<!-- @statut mvp -->`, avec l'une des trois valeurs `mvp`, `fait`, `atelier`. Aucune liste ne le
+redit ailleurs : un état tenu à part diverge du code.
+
+**Un composant `mvp` est basique, pas négligé.** Il n'utilise que des jetons, se manipule au clavier,
+porte ses rôles et attributs ARIA, et montre son focus. Ce qu'il reporte, ce sont les finitions.
+
+**Passer à `fait` ou `atelier` se fait composant par composant**, en retirant `mvp` sans changer ses
+propriétés ni ses événements, pour qu'aucun écran qui l'emploie ne bouge.
+
 ### `packages/echoppe-core` — slicing horizontal assumé (pour l'instant)
 
 `core` est organisé par **couche technique** : `db/schema/*`, `adapters/<famille>/*`, `services/*`,
@@ -328,7 +343,10 @@ occurrences déclenchent la factorisation, pas l'anticipation).
 
 ## Tests
 
-Filet **lean anti-régression** (esprit CI/CD, sans gonfler la CI) : `bun test` intégré. Un test qui a
+Filet **lean anti-régression** (esprit CI/CD, sans gonfler la CI) : `bun test` intégré, sauf pour
+`@repo/ui` et pour les composants d'`apps/prisme-admin`, qui utilisent Vitest parce que Bun ne compile pas
+les `.vue`. Dans `prisme-admin`, le partage est lisible au nom : `*.test.ts` (logique pure, `bun test`,
+sous `src/lib`) et `*.spec.ts` (composants, Vitest). Un test qui a
 besoin d'une base vit dans `apps/<produit>-api/tests/`, jamais sous `src/` : `bun run test` doit passer
 sans base. Suite d'intégration via `bun run integration <produit> api` sur **base Postgres jetable
 éphémère** (conteneur dédié, **jamais** la base dev ni `dpc-*`/5432). Les routes auth-gated d'Échoppe se

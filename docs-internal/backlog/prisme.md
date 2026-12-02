@@ -62,30 +62,59 @@ pas le contrat.
     courriel : quand l'envoi est absent ou échoue, il rend le lien à celui qui invite. Aucun
     fournisseur d'envoi n'est donc requis pour l'avoir.
 
-  Restent, dans cet ordre : le **gestionnaire d'erreurs** qui convertit une exception vers le contrat
-  de faute, puis **une page, une entité, un média**.
+  **Le gestionnaire d'erreurs et les routes de contenu sont faits** (2026-12-02). Le gestionnaire
+  descend dans `@repo/http` (`createErrorHandler`) à sa deuxième occurrence : Échoppe et Prisme le
+  montent avec leur seule faute de validation. Prisme monte `/content/registry` (lecture, poussée) et
+  l'administration des pages de `@repo/pages/http`, sous `content` et `schema`, avec un registre de
+  cibles qui n'inscrit que `page`. Un test de bout en bout les traverse sur un vrai serveur.
+
+  L'écran **Blocs** (lecture seule, `GET /content/registry`) est fait côté interface : blocs et
+  composants, champs et types en français, `Disclosure` dans `@repo/ui`. L'écran **Pages** a sa
+  liste, sa création (adresse proposée d'après le titre) et sa suppression confirmée ; l'**éditeur** a
+  ses réglages — titre, adresse, statut, référencement, sur `/pages/:id` ; les **sections**
+  s'éditent par un formulaire généré depuis les définitions (texte, nombre, date, oui/non, choix,
+  composant, liste, groupe répétable ; ajout, ordre, retrait ; refus du serveur rangés par champ).
+  Restent les trois types qui demandent un autre écran — **image** (tranche 2, médias), **lien** vers
+  une cible, **texte enrichi** — dont la valeur se conserve en attendant. Le format du texte enrichi
+  est tranché : Markdown à directives ([ADR-0030](../decisions/ADR-0030-texte-riche-markdown.md),
+  [ADR-0061](../decisions/ADR-0061-prose-directives-declarees.md)), et l'édition est la source plus
+  l'aperçu et les constats, comme dans l'administration d'Échoppe (`ProseField`).
+
+  **L'identité du site est faite côté API** (2026-12-02), ouverte avant la lecture publique parce
+  que celle-ci en dépend (elle substitue `{{ legal.name }}` à la lecture). Le service (lire, écrire,
+  lister les pays) et les schémas de champs passent dans `@repo/identity` (`/service`, `/http`) à leur
+  deuxième occurrence ; Échoppe n'y garde que son exigence de facturation et ses réglages, Prisme
+  n'impose rien — une entité légale partielle est acceptée. Le contrat d'Échoppe est inchangé.
+  `GET /identity` est public, comme chez Échoppe : les mentions légales s'affichent à tout visiteur.
+  Reste l'écran d'administration, puis la **lecture publique** des pages avec la substitution, puis
+  **une entité, un média**.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
   seule » : l'interface d'administration commence dès la première tranche, parce qu'elle rend les
   défauts de l'API visibles. Ce qui sert aux deux produits passe dans un paquet commun, jamais
   recopié ; **l'interface aussi** : un paquet commun d'interface, chaque produit gardant ses appels
-  à sa propre API. À décider avant de coder : un ADR sur ce paquet et sur le design.
+  à sa propre API. Décidé par [ADR-0078](../decisions/ADR-0078-un-paquet-d-interface-commun-des-accents-au-choix.md).
 
   Ordre : (1) socle — connexion, gestionnaire d'erreurs, définitions de blocs, pages, lecture
   publique, avec leurs écrans ; (2) médias ; (3) entités, menus, réglages du site ; (4) utilisateurs,
   rôles, invitations, e-mails ; (5) le reste de l'administration ; (6) image Docker et
   `create-prisme`. Chaque tranche se teste sur une instance locale (`bun run dev prisme`). Ce que
-  Prisme a aujourd'hui : connexion, clés d'API, audit. Rien sur le contenu, et `prisme-admin` comme
-  `create-prisme` sont des coquilles vides.
+  Prisme a aujourd'hui : connexion, clés d'API, audit. Rien sur le contenu, et `create-prisme` est
+  une coquille vide.
 
-  **Design** : l'administration d'Échoppe était un prototype, sans design system. Direction
-  retenue : le vocabulaire d'Axiome (variables `--bg`, `--surface`, `--fg`, `--line`, `--primary`,
-  grille de 4, rayons, ton des textes), **plus un thème clair**, qu'Axiome n'a pas, et les
-  composants qui lui manquent (liste déroulante, case à cocher, modale, notifications, onglets,
-  pagination, tableau, éditeur). L'artifact « Axiome » du compte `cottalorda.vincent@pm.me` est
-  converti (2026-12-01) : `tokens.json` fait foi, `tokens.css` en dérive, dix composants y sont
-  décrits en recettes (Button, Input, Toggle, Segmented, Badge, Card, Rail, FloatingPlayer, Stroke,
-  EmptyState), sans code Vue ni React. `tokens.css` prévoit `[data-theme="dark"]` mais aucun thème
-  clair n'existe : c'est à dériver, avec les composants manquants.
+  **Banc d'essai de l'interface, avant les pages** : `prisme-admin` s'élève en trois étapes, chacune
+  visible en local. Les trois sont faits : la connexion, le gabarit (barre latérale repliable,
+  menu utilisateur avec réglages d'apparence et d'accent, `/layout.html` dans le catalogue), et l'écran
+  des clés d'API (liste, création en fenêtre, secret montré une fois, révocation confirmée,
+  notifications). Il a demandé une route, `GET /api-keys/scopes`, qui offre les portées que la personne
+  peut déléguer : la seule liste, entités déclarées comprises. Les composants sont nés avec ces écrans :
+  fenêtre, confirmation, tableau, en-tête de page, liste vide, notifications. Les composants naissent avec ces écrans.
+
+  **Design** : l'administration d'Échoppe était un prototype, sans design system. Les jetons sont
+  ceux du design system Atelier : trois accents, deux apparences. Prochaine action : lister les
+  composants que la première tranche exige strictement, en lisant ceux d'`echoppe-admin`, puis les
+  construire en `mvp` dans `@repo/ui`. Restent à faire : la garde des contrastes sur les six
+  combinaisons, la commande qui liste les composants encore `mvp`, et l'audit de la police une fois
+  les composants créés.
 
   Deux défauts d'Échoppe se corrigent en passant dans le code partagé : l'envoi de fichiers sans
   contrôle (tranche 2) et la connexion qui permet de deviner les comptes (tranche 4).
