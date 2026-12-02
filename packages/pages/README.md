@@ -44,6 +44,12 @@ le parcours des sections guidé par leurs définitions. Elle reçoit les valeurs
 `@repo/identity/variables` qui les lit, et chaque produit relie les deux. Voir
 [l'architecture](../../docs-internal/architecture/interpolation.md).
 
+**Le contrôle des champs image**, à l'enregistrement des sections. Le paquet relève les identifiants
+placés dans les champs image (`collectImages`, de `@repo/fields`) ; le produit dit lesquels désignent
+une image de sa médiathèque (`knownImages`), en une requête. Les autres sont refusés en
+`not_allowed`, au chemin du champ. Sans `knownImages`, seule la forme de l'identifiant est contrôlée :
+c'est le cas d'Échoppe, pour l'instant.
+
 ## Un point d'implémentation
 
 **Le registre stocké est revalidé au chargement.** Frontière interne assumée : le stockage est censé

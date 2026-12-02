@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
-import { and, asc, count, db, desc, eq, isNull, like, or, type SQL } from '@repo/db';
+import { and, asc, count, db, desc, eq, inArray, isNull, like, or, type SQL } from '@repo/db';
 import { inspectUpload } from './inspect';
 import { folder, media } from './schema';
 
@@ -277,6 +277,21 @@ export function createMediaStore({ dir, maxBytes = DEFAULT_MAX_UPLOAD_BYTES }: M
 }
 
 export type MediaStore = ReturnType<typeof createMediaStore>;
+
+/**
+ * Parmi ces identifiants, ceux qui désignent une image de la médiathèque.
+ *
+ * Le type est celui que l'envoi a lu dans le CONTENU du fichier, jamais celui annoncé par le client :
+ * il est fiable sans relire le fichier. Une requête, quel que soit le nombre d'identifiants.
+ */
+export async function imageIdsAmong(ids: readonly string[]): Promise<ReadonlySet<string>> {
+  if (ids.length === 0) return new Set();
+  const rows = await db
+    .select({ id: media.id })
+    .from(media)
+    .where(and(inArray(media.id, [...ids]), like(media.mimeType, 'image/%')));
+  return new Set(rows.map((row) => row.id));
+}
 
 // ============================================
 // ARBORESCENCE

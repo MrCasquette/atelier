@@ -1,4 +1,6 @@
-import { clientAddress } from '@repo/http';
+import { clientAddress, faultBody } from '@repo/http';
+import { faults } from '@prisme/core';
+import { imageIdsAmong } from '@repo/assets/service';
 import { listCountries, readSiteIdentity, saveSiteIdentity } from '@repo/identity/service';
 import { Elysia } from 'elysia';
 import { withAuthErrors, withReadErrors } from '../../lib/response';
@@ -37,7 +39,15 @@ export const identityRoutes = new Elysia({ prefix: '/identity', detail: { tags: 
   // PUT /identity — crée ou met à jour (upsert)
   .put(
     '/',
-    async ({ body, currentUser, request, server }) => {
+    async ({ body, currentUser, request, server, status }) => {
+      // Le logo doit désigner une image de la médiathèque. L'écran ne propose que celles-là ; ce
+      // contrôle vaut pour qui écrit par l'API sans lui. La clé étrangère garantit l'existence, pas
+      // le type — et elle refuserait un identifiant inconnu par une erreur serveur, pas par un refus.
+      const logo = body.site.logo;
+      if (logo && !(await imageIdsAmong([logo])).has(logo)) {
+        return status(422, faultBody(faults.validationFailed([{ path: '/site/logo', reason: 'not_allowed' }])));
+      }
+
       const result = await saveSiteIdentity(body);
 
       logAudit({

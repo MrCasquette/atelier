@@ -1,6 +1,7 @@
 import { and, asc, db, eq } from '@repo/db';
 import type { ValidationIssue } from '@repo/shared';
-import { validateSectionData } from './definition-service';
+import { collectImages } from '@repo/fields';
+import { loadRegistry, validateSectionData } from './definition-service';
 import { page, section } from './schema';
 
 // Logique du page builder — lecture front et administration —, sans rien savoir du transport.
@@ -133,9 +134,18 @@ export type ReplaceSectionsOutcome =
  * Remplace toutes les sections d'une page d'un bloc — façon « save de la dynamic zone » : plus
  * simple et atomique qu'un CRUD granulaire. L'ordre du tableau devient le rang.
  */
+/**
+ * Rend, parmi les identifiants donnés, ceux qui désignent une image de la médiathèque.
+ *
+ * Fournie par le produit : le paquet ne connaît pas les médias. Elle est appelée UNE fois par
+ * enregistrement, avec tous les identifiants de la page.
+ */
+export type ImageLookup = (ids: readonly string[]) => Promise<ReadonlySet<string>>;
+
 export async function replaceSections(
   pageId: string,
   blocks: SectionInput[],
+  knownImages?: ImageLookup,
 ): Promise<ReplaceSectionsOutcome> {
   const [existing] = await db.select({ id: page.id }).from(page).where(eq(page.id, pageId));
   if (!existing) return { outcome: 'page-not-found' };
@@ -154,6 +164,23 @@ export async function replaceSections(
     issues.push(...result.issues.map((issue) => ({ ...issue, path: `/${index}${issue.path}` })));
   }
   if (issues.length > 0) return { outcome: 'invalid', issues };
+
+  // Un champ image doit désigner une image de la médiathèque. L'écran ne propose que celles-là ;
+  // ce contrôle vaut pour qui écrit par l'API sans lui. Refus `not_allowed` : la valeur est hors de
+  // ce que le champ accepte. Sans `knownImages`, le contrôle n'a pas lieu (Échoppe, pour l'instant).
+  if (knownImages) {
+    const { components, sections } = await loadRegistry();
+    const references = blocks.flatMap((block, index) =>
+      collectImages(sections[block.type]?.fields ?? [], components, block.data, `/${index}`),
+    );
+    if (references.length > 0) {
+      const known = await knownImages([...new Set(references.map((reference) => reference.id))]);
+      const unknown = references.filter((reference) => !known.has(reference.id));
+      if (unknown.length > 0) {
+        return { outcome: 'invalid', issues: unknown.map(({ path }) => ({ path, reason: 'not_allowed' })) };
+      }
+    }
+  }
 
   await db.transaction(async (tx) => {
     await tx.delete(section).where(eq(section.page, pageId));

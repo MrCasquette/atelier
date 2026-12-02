@@ -1,4 +1,5 @@
 import { faults } from '@prisme/core';
+import { imageIdsAmong } from '@repo/assets/service';
 import { pageAdminRoutes as sharedPageAdminRoutes } from '@repo/pages/http';
 import { Elysia } from 'elysia';
 import { errorResponseSchema } from '../../../lib/fault-schema';
@@ -13,6 +14,7 @@ export const pageAdminRoutes = new Elysia().use(models).use(
   sharedPageAdminRoutes({
     faults,
     errorResponseSchema,
+    knownImages: imageIdsAmong,
     authorize: async (action, { cookie, headers }) => {
       const principal = await getPrincipal(cookie, headers.authorization);
       const result = checkPermission(principal, 'content', action);

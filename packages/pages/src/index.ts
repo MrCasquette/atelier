@@ -27,6 +27,7 @@ export {
   type PagePatch,
   type PageWithSections,
   type ReplaceSectionsOutcome,
+  type ImageLookup,
   replaceSections,
   type SectionInput,
   updatePage,

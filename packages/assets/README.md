@@ -52,6 +52,10 @@ HTML ou du SVG depuis le domaine de l'API. `inspect.ts` lit donc les premiers oc
 Un refus est une `validation_failed` localisée (`/file` ou `/file/<n>`, raison `type` ou `too_large`) :
 aucune faute nouvelle n'entre au socle, donc aucun contrat publié ne bouge.
 
+**Le type enregistré est donc fiable.** `imageIdsAmong` s'en sert pour dire, parmi des identifiants,
+lesquels désignent une image, sans relire aucun fichier : c'est ce qu'un produit fournit à
+`@repo/pages` pour contrôler les champs image, et ce qu'il vérifie pour le logo du site.
+
 **Échoppe n'est pas encore sur ce code.** Elle a le sien, qui accepte tout type : y adopter ce paquet
 suppose de décider ce qu'elle admet — ses factures sont aujourd'hui des médias, ce que l'ADR-0056
 laisse ouvert — et c'est un chantier à part. Voir le backlog de Prisme.

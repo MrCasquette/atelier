@@ -29,6 +29,7 @@ import {
   deletePage,
   findPage,
   listPages,
+  type ImageLookup,
   replaceSections,
   updatePage,
 } from '../page-service';
@@ -90,6 +91,11 @@ export type PageAdminDeps<F> = {
    * l'union entière serait recopiée dans CHAQUE réponse d'erreur de chaque route.
    */
   readonly errorResponseSchema: ErrorResponseSchema<F>;
+  /**
+   * Ce qui dit qu'un identifiant désigne une image de la médiathèque, que le paquet ne connaît pas.
+   * Absente, un champ image n'est contrôlé que dans sa forme (un identifiant bien formé).
+   */
+  readonly knownImages?: ImageLookup;
 };
 
 const uuidParam = t.Object({ id: t.String({ format: 'uuid' }) });
@@ -157,6 +163,7 @@ export function pageAdminRoutes<F extends { code: string }>({
   faults,
   authorize,
   errorResponseSchema,
+  knownImages,
 }: PageAdminDeps<F>) {
 
   return (
@@ -230,7 +237,7 @@ export function pageAdminRoutes<F extends { code: string }>({
       .put(
         '/pages/:id/sections',
         async ({ params, body, status }) => {
-          const result = await replaceSections(params.id, body);
+          const result = await replaceSections(params.id, body, knownImages);
 
           switch (result.outcome) {
             case 'page-not-found':
