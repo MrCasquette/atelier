@@ -74,11 +74,13 @@ pas le contrat.
   ses réglages — titre, adresse, statut, référencement, sur `/pages/:id` ; les **sections**
   s'éditent par un formulaire généré depuis les définitions (texte, nombre, date, oui/non, choix,
   composant, liste, groupe répétable ; ajout, ordre, retrait ; refus du serveur rangés par champ).
-  Restent les trois types qui demandent un autre écran — **image** (tranche 2, médias), **lien** vers
-  une cible, **texte enrichi** — dont la valeur se conserve en attendant. Le format du texte enrichi
-  est tranché : Markdown à directives ([ADR-0030](../decisions/ADR-0030-texte-riche-markdown.md),
-  [ADR-0061](../decisions/ADR-0061-prose-directives-declarees.md)), et l'édition est la source plus
-  l'aperçu et les constats, comme dans l'administration d'Échoppe (`ProseField`).
+  Le **texte enrichi** s'édite : la source Markdown, son aperçu (le rendu de production) et les
+  constats, avec une barre qui insère une directive au curseur
+  ([ADR-0030](../decisions/ADR-0030-texte-riche-markdown.md),
+  [ADR-0061](../decisions/ADR-0061-prose-directives-declarees.md)). Restent deux types qui demandent
+  un autre écran — **image** (tranche 2, médias) et **lien** vers une cible — dont la valeur se
+  conserve en attendant. L'insertion de directive (`lib/prose-insert.ts`) est écrite une seconde fois
+  : Échoppe a la sienne, elle se factorisera avec l'interface commune.
 
   **L'identité du site est faite côté API** (2026-12-02), ouverte avant la lecture publique parce
   que celle-ci en dépend (elle substitue `{{ legal.name }}` à la lecture). Le service (lire, écrire,
@@ -93,8 +95,8 @@ pas le contrat.
   un 404, et `{{ legal.name }}` est substitué à la lecture depuis l'identité. Le code est partagé
   avec Échoppe — le jeu de variables dans `@repo/identity/variables`, le parcours des sections et la
   route dans `@repo/pages` — et le contrat d'Échoppe est inchangé. Côté API, le **socle
-  de la tranche 1 est complet** ; côté écran restent les types de champ image, lien et texte enrichi,
-  puis la tranche 2, les médias.
+  de la tranche 1 est complet** ; côté écran restent les types de champ image et lien, puis la
+  tranche 2, les médias.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
   seule » : l'interface d'administration commence dès la première tranche, parce qu'elle rend les
   défauts de l'API visibles. Ce qui sert aux deux produits passe dans un paquet commun, jamais
