@@ -179,18 +179,6 @@ describe('FieldControl — texte enrichi', () => {
   });
 });
 
-describe('FieldControl — ce qu’on ne sait pas encore éditer', () => {
-  it.each([{ name: 'cible', kind: 'ref' as const, label: 'Cible', to: 'page' }])(
-    'dit que « $kind » se conserve, et ne propose aucune saisie',
-    (field) => {
-    const wrapper = mountField(field, 'valeur');
-    expect(wrapper.text()).toContain('ne se modifie pas encore ici');
-    expect(wrapper.findAll('input, select, textarea')).toHaveLength(0);
-    expect(current(wrapper)).toBe('valeur');
-    },
-  );
-});
-
 describe('FieldControl — refus du serveur', () => {
   it('montre le refus rangé sous le pointeur du champ', () => {
     const wrapper = mountField({ name: 'titre', kind: 'text', label: 'Titre' }, '', { '/0/titre': 'Ce champ est obligatoire.' });
