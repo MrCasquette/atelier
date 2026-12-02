@@ -159,6 +159,7 @@ pas le contrat.
 - [ ] 🟠 **Créer le client Prisme** après stabilisation du contrat HTTP et trancher son scope npm.
 - [ ] 🟠 **Définir le cycle de déploiement config-as-code** : `check`, `push`, sauvegarde, concurrence,
   reprise après échec et compatibilité entre code et schéma.
+- [ ] 🟡 **Lire le site de YAMA CMS** (demandé le 2026-12-02). Ce qu'on y cherche reste à préciser.
 - [ ] 🟡 **Documenter un parcours développeur complet** : déclaration, vérification, push, édition et
   lecture depuis un front personnalisé.
 
