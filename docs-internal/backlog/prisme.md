@@ -99,8 +99,16 @@ pas le contrat.
   un 404, et `{{ legal.name }}` est substitué à la lecture depuis l'identité. Le code est partagé
   avec Échoppe — le jeu de variables dans `@repo/identity/variables`, le parcours des sections et la
   route dans `@repo/pages` — et le contrat d'Échoppe est inchangé. Côté API, le **socle
-  de la tranche 1 est complet** ; côté écran restent les types de champ image et lien, puis la
-  tranche 2, les médias.
+  de la tranche 1 est complet** ; côté écran restent les types de champ image et lien.
+
+  **La médiathèque est faite côté API** (tranche 2, 2026-12-02) : `/media` (fichiers, dossiers,
+  déplacement et suppression par lot) et `/assets/:id` (livraison publique), dans `@repo/assets`
+  (`/service`, `/http`). Un téléversement est examiné par son **contenu**, pas par le nom ou le type
+  annoncé : images JPEG, PNG, GIF, WebP, AVIF et PDF, **SVG refusé**, dix mégaoctets, un lot accepté en
+  entier ou refusé en entier. Les dimensions des images sont lues dans l'en-tête. Reste l'écran de la
+  médiathèque, puis le sélecteur d'image des blocs et le logo du site, qui en dépendent.
+  **Une suppression ne vérifie pas encore qu'une page ou le logo référence le média** : l'identifiant
+  resterait en place sans fichier derrière.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
   seule » : l'interface d'administration commence dès la première tranche, parce qu'elle rend les
   défauts de l'API visibles. Ce qui sert aux deux produits passe dans un paquet commun, jamais

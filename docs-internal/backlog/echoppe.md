@@ -24,6 +24,14 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
 
 ### Sécurité et durcissement
 
+- [ ] 🟠 **La médiathèque accepte n'importe quel fichier, sous le type que le client annonce.** Un
+  HTML ou un SVG téléversé par qui a `media:create` est servi par `/assets/:id` avec ce type, depuis
+  le domaine de l'API ; les dimensions des images ne sont jamais calculées (`null`) ; l'extension
+  disque vient du nom envoyé. Prisme a corrigé les trois dans `@repo/assets`
+  ([README](../../packages/assets/README.md)). Adopter ce code ici demande de décider **ce qu'Échoppe
+  admet** — ses factures sont des médias, ce que l'[ADR-0056](../decisions/ADR-0056-racine-de-donnees.md)
+  laisse ouvert → [conservation des factures](../backlog/conservation-factures.md) — et que
+  `order/admin.ts` cesse d'importer le dossier d'envoi.
 - Timing du login → consolidé dans le [backlog socle](./shared.md) § Sécurité, avec l'oracle
   explicite du même code : `authenticate` vit dans `@repo/auth`, et les deux se corrigent ensemble.
 - [ ] 🔴 **La garde anti-survente ne couvre qu'un chemin.** `order/admin.ts` décrémente sans
