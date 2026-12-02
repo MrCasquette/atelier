@@ -7,6 +7,7 @@ import { apiKeyRoutes } from './modules/api-key';
 import { authAdminRoutes } from './modules/auth/admin';
 import { definitionRoutes } from './modules/content/definition';
 import { pageAdminRoutes } from './modules/content/page/admin';
+import { pagePublicRoutesOfPrisme } from './modules/content/page/public';
 import { identityRoutes } from './modules/identity';
 
 // Application Elysia PURE : construction des routes et plugins, sans aucun effet de bord de
@@ -44,7 +45,8 @@ export const app = new Elysia()
           { name: 'General', description: 'Informations générales' },
           { name: 'Auth', description: 'Session d’administration' },
           { name: 'API Keys', description: 'Clés machine — accès non interactif' },
-          { name: 'Content', description: 'Définitions de blocs et pages' },
+          { name: 'Content', description: 'Définitions de blocs et administration des pages' },
+          { name: 'Pages', description: 'Lecture publique des pages publiées' },
           { name: 'Identity', description: 'Identité du site et entité légale' },
         ],
       },
@@ -60,6 +62,7 @@ export const app = new Elysia()
   .use(apiKeyRoutes)
   .use(definitionRoutes)
   .use(pageAdminRoutes)
+  .use(pagePublicRoutesOfPrisme)
   .use(identityRoutes);
 
 export type App = typeof app;

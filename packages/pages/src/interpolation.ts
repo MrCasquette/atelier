@@ -1,15 +1,15 @@
-import { legalEntity, site } from '@repo/identity';
-import { db } from '@repo/db';
 import type { SerializedField } from '@repo/fields';
-import { loadRegistry } from '@repo/pages';
 import { isRecord } from '@repo/shared';
+import { loadRegistry } from './definition-service';
 
-// Interpolation de variables dans le contenu (ADR-0035, V1 humble).
+// Substituer des variables dans le texte des sections (ADR-0035, V1 humble).
 //
-// Une mention légale cite la raison sociale et le SIREN. Sans mécanisme, l'utilisateur les recopie
-// à la main et elles se périment en silence. On stocke donc `{{ legal.name }}` EN CLAIR, jamais
-// résolu à l'écriture — un outil externe lit une référence explicite plutôt qu'un nom mort —, et on
-// substitue **à la lecture**, côté API : le front reçoit du texte prêt à afficher.
+// Le stockage garde `{{ legal.name }}` EN CLAIR, jamais résolu à l'écriture — un outil externe lit
+// une référence explicite plutôt qu'un nom mort —, et on substitue **à la lecture** : le front
+// reçoit du texte prêt à afficher.
+//
+// Ce paquet ne sait pas D'OÙ viennent les valeurs : il les reçoit. C'est `@repo/identity/variables`
+// qui les lit, et chaque produit relie les deux — les pages n'ont pas à dépendre de l'identité.
 //
 // ────────────────────────────────────────────────────────────────────────────────────────────────
 // SUBSTITUER, JAMAIS ÉVALUER — INVARIANT (ADR-0035).
@@ -22,49 +22,6 @@ import { isRecord } from '@repo/shared';
 // Ce fichier ne doit donc JAMAIS gagner d'analyseur d'expression. S'il en gagne un, c'est que le
 // besoin était ailleurs.
 // ────────────────────────────────────────────────────────────────────────────────────────────────
-
-type Identity = {
-  site: typeof site.$inferSelect | undefined;
-  legal: typeof legalEntity.$inferSelect | undefined;
-};
-
-/**
- * Le jeu de variables : **déclaré et fini**. Pas de chemin libre vers la base — `{{ user.passwordHash }}`
- * ou `{{ settings.stripeSecret }}` fuiterait dans du contenu public.
- *
- * Cet objet est la SSOT : le type union `ContentVariable` en dérive, donc ajouter une variable ici
- * suffit — la validation à l'écriture et l'autocomplétion de l'éditeur liront le même jeu.
- */
-const VARIABLE_SOURCES = {
-  'site.name': (i: Identity) => i.site?.name,
-  'site.url': (i: Identity) => i.site?.url,
-  'site.description': (i: Identity) => i.site?.description,
-  'site.email': (i: Identity) => i.site?.publicEmail,
-  'site.phone': (i: Identity) => i.site?.publicPhone,
-  'site.publisher': (i: Identity) => i.site?.publisherName,
-  'site.host': (i: Identity) => i.site?.hostName,
-  'site.hostAddress': (i: Identity) => i.site?.hostAddress,
-  'site.hostPhone': (i: Identity) => i.site?.hostPhone,
-  'legal.name': (i: Identity) => i.legal?.name,
-  'legal.form': (i: Identity) => i.legal?.legalForm,
-  'legal.siren': (i: Identity) => i.legal?.siren,
-  'legal.siret': (i: Identity) => i.legal?.siret,
-  'legal.tva': (i: Identity) => i.legal?.tvaIntra,
-  'legal.capital': (i: Identity) => i.legal?.shareCapital,
-  'legal.rcsCity': (i: Identity) => i.legal?.rcsCity,
-  'legal.street': (i: Identity) => i.legal?.street,
-  'legal.postalCode': (i: Identity) => i.legal?.postalCode,
-  'legal.city': (i: Identity) => i.legal?.city,
-} as const satisfies Record<string, (identity: Identity) => string | null | undefined>;
-
-/** Le jeu exposé, en union — SSOT unique (ADR-0035). */
-export type ContentVariable = keyof typeof VARIABLE_SOURCES;
-
-// `Object.keys` rend `string[]` : c'est une limite de sa signature, pas une inconnue. Les clés
-// sont énumérées à partir du Record qui les déclare, ce qui reste exhaustif par construction.
-export const CONTENT_VARIABLES: ContentVariable[] = Object.keys(VARIABLE_SOURCES).filter(
-  (key): key is ContentVariable => key in VARIABLE_SOURCES,
-);
 
 // `{{ nom.chemin }}`, espaces tolérés. Rien d'autre : pas d'argument, pas de filtre, pas d'appel.
 const PLACEHOLDER = /\{\{\s*([a-z][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+)*)\s*\}\}/g;
@@ -104,23 +61,11 @@ export function interpolate(
   });
 }
 
-/**
- * Lit l'identité et résout le jeu. Une variable dont la source est vide n'entre PAS dans la carte :
- * elle est alors traitée comme inconnue, donc laissée en littéral — c'est le comportement voulu,
- * un SIREN non renseigné doit se voir.
- */
-export async function loadVariables(): Promise<ReadonlyMap<string, string>> {
-  const [siteRow] = await db.select().from(site).limit(1);
-  const [legalRow] = await db.select().from(legalEntity).limit(1);
-  const identity: Identity = { site: siteRow, legal: legalRow };
-
-  const values = new Map<string, string>();
-  for (const [name, read] of Object.entries(VARIABLE_SOURCES)) {
-    const value = read(identity);
-    if (value !== null && value !== undefined && value !== '') values.set(name, value);
-  }
-  return values;
-}
+/** Ce qu'il faut sous la main pour descendre : les valeurs, et de quoi résoudre un composant. */
+type Context = {
+  values: ReadonlyMap<string, string>;
+  components: Record<string, { fields: readonly SerializedField[] }>;
+};
 
 /**
  * Parcourt la donnée d'une section EN SUIVANT SA DÉCLARATION : seuls les champs `text` et `richText`
@@ -175,22 +120,19 @@ function interpolateFields(
   return result;
 }
 
-/** Ce qu'il faut sous la main pour descendre : les valeurs, et de quoi résoudre un composant. */
-type Context = {
-  values: ReadonlyMap<string, string>;
-  components: Record<string, { fields: readonly SerializedField[] }>;
-};
-
 export type ResolvedSection = { id: string; type: string; data: unknown };
 
 /**
  * Substitue dans les sections d'une page. Une section dont le type n'est plus au registre passe
  * intacte : le contenu ne se perd pas parce qu'une déclaration a disparu.
  */
-export async function interpolateSections<T extends ResolvedSection>(sections: T[]): Promise<T[]> {
+export async function interpolateSections<T extends ResolvedSection>(
+  sections: T[],
+  values: ReadonlyMap<string, string>,
+): Promise<T[]> {
   if (sections.length === 0) return sections;
 
-  const [registry, values] = await Promise.all([loadRegistry(), loadVariables()]);
+  const registry = await loadRegistry();
   const context: Context = { values, components: registry.components };
 
   return sections.map((section) => {

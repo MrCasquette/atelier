@@ -6,7 +6,7 @@ import { collectionModels } from './modules/catalog/collection/model';
 import { catalogModels } from './modules/catalog/model';
 import { checkoutModels } from './modules/checkout/model';
 import { entityModels } from './modules/content/entity/model';
-import { pageModels } from './modules/content/page/model';
+import { pageModels } from '@repo/pages/http/public';
 import { countryModels } from './modules/country/model';
 import { addressModels } from './modules/customer/address/model';
 import { customerModels } from './modules/customer/model';

@@ -8,13 +8,15 @@
   "exports": {
     ".": "./src/index.ts",
     "./schema": "./src/schema.ts",
-    "./http": "./src/http/admin.ts"
+    "./http": "./src/http/admin.ts",
+    "./http/public": "./src/http/public.ts"
   },
   "scripts": {
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "@repo/db": "workspace:*",
+    "@repo/fields": "workspace:*",
     "@repo/http": "workspace:*",
     "@repo/pages-registry": "workspace:*",
     "@repo/references": "workspace:*",

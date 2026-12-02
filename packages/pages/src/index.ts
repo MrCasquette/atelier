@@ -13,6 +13,7 @@ export {
   syncRegistry,
   validateSectionData,
 } from './definition-service';
+export { interpolate, interpolateSections, type ResolvedSection } from './interpolation';
 export {
   type CreatePageOutcome,
   createPage,

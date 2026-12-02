@@ -34,6 +34,16 @@ source d'autorité reste les fichiers du dev ; la table n'en est que le miroir.
 paquet ne s'inscrit jamais tout seul, il n'a pas d'effet de bord à l'import, et c'est le produit qui
 décide de ce que son registre contient.
 
+**La lecture publique** (`@repo/pages/http/public`) : l'aperçu des pages publiées et une page par
+son adresse, avec leur contrat de lecture (`Page`, `PageList`). Un brouillon est un 404 pour qui n'est
+pas connecté. Le produit apporte sa faute et **la résolution des sections** : le paquet ne sait pas
+d'où viennent les valeurs d'une mention légale.
+
+**La substitution des variables** (`interpolation.ts`, [ADR-0035](../../docs-internal/decisions/ADR-0035-interpolation-variables.md)) :
+le parcours des sections guidé par leurs définitions. Elle reçoit les valeurs ; c'est
+`@repo/identity/variables` qui les lit, et chaque produit relie les deux. Voir
+[l'architecture](../../docs-internal/architecture/interpolation.md).
+
 ## Un point d'implémentation
 
 **Le registre stocké est revalidé au chargement.** Frontière interne assumée : le stockage est censé
@@ -48,4 +58,4 @@ Postgres qu'ils exigent. La logique éprouvable sans base est partie avec `@repo
 
 ## Dépendances
 
-`@repo/db`, `@repo/pages-registry`, `@repo/references`, `drizzle-orm`, `elysia`.
+`@repo/db`, `@repo/fields`, `@repo/http`, `@repo/pages-registry`, `@repo/references`, `@repo/shared`, `drizzle-orm`, `elysia`.

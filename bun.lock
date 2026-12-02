@@ -370,6 +370,7 @@
       "version": "0.0.1",
       "dependencies": {
         "@repo/db": "workspace:*",
+        "@repo/fields": "workspace:*",
         "@repo/http": "workspace:*",
         "@repo/pages-registry": "workspace:*",
         "@repo/references": "workspace:*",
