@@ -27,8 +27,6 @@ const migrationsFolder = fileURLToPath(
 /** Migre la base jetable depuis `packages/prisme-core/drizzle` (idempotent). */
 export const migrate = (): Promise<void> => runMigrations(migrationsFolder);
 
-const OWNER_PASSWORD = 'mot-de-passe-de-test-suffisant';
-
 export type OwnerSession = {
   readonly baseUrl: string;
   /** Le cookie de session, prêt à poser dans un en-tête `cookie`. */
@@ -40,15 +38,22 @@ export type OwnerSession = {
 /**
  * Sert l'application sur un port libre et s'y connecte en PROPRIÉTAIRE.
  *
+ * La session est écrite en base, sans passer par `/auth/login` : la connexion est limitée à dix
+ * tentatives par quart d'heure, et tous les fichiers de test tournent dans le même processus. Un
+ * fichier de plus suffisait à faire refuser la connexion du dernier — dont toutes les requêtes
+ * tombaient alors en 403. La connexion elle-même est éprouvée par `auth-admin.test.ts`. Sans
+ * navigateur ni adresse enregistrés, la session n'est rattachée à aucun client.
+ *
  * Le propriétaire est le seul moyen d'avoir l'autorité complète sans dépendre d'un seed de rôles que
  * Prisme n'a pas encore. La contrainte `user_single_owner` garantit qu'il n'y en a qu'un : la base de
  * test en compte zéro au départ, et la session le rend.
  */
 export async function signInAsOwner(email: string): Promise<OwnerSession> {
-  const [{ apiKey, auditLog, role, user }, { db, eq }, { app }] = await Promise.all([
+  const [{ apiKey, auditLog, role, session, user }, { db, eq }, { app }, { COOKIE_NAME }] = await Promise.all([
     import('@repo/auth'),
     import('@repo/db'),
     import('../src/app'),
+    import('../src/modules/auth/session'),
   ]);
 
   let [adminRole] = await db.select().from(role).where(eq(role.key, 'admin'));
@@ -81,11 +86,8 @@ export async function signInAsOwner(email: string): Promise<OwnerSession> {
     .insert(user)
     .values({
       email,
-      passwordHash: await Bun.password.hash(OWNER_PASSWORD, {
-        algorithm: 'argon2id',
-        memoryCost: 19456,
-        timeCost: 2,
-      }),
+      // Jamais vérifié : la session est écrite directement.
+      passwordHash: 'x',
       firstName: 'Sonde',
       lastName: 'Prisme',
       role: adminRole.id,
@@ -98,12 +100,10 @@ export async function signInAsOwner(email: string): Promise<OwnerSession> {
   const server = Bun.serve({ port: 0, fetch: app.fetch });
   const baseUrl = `http://localhost:${server.port}`;
 
-  const login = await fetch(`${baseUrl}/auth/login`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ email, password: OWNER_PASSWORD }),
-  });
-  const cookie = login.headers.get('set-cookie')?.split(';')[0] ?? '';
+  if (!userId) throw new Error('propriétaire non créé');
+  const token = crypto.randomUUID().replace(/-/g, '');
+  await db.insert(session).values({ token, user: userId, expiresAt: new Date(Date.now() + 60 * 60 * 1000) });
+  const cookie = `${COOKIE_NAME}=${token}`;
 
   return {
     baseUrl,
