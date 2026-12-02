@@ -110,7 +110,7 @@ pas le contrat.
   par type, tri, envoi par bouton ou par dépôt, refus nommés fichier par fichier, détail et
   métadonnées, déplacement et suppression par lot. **Le champ image des blocs s'édite**
   (2026-12-02) : on choisit parmi les images de toute la médiathèque, ou on en envoie une sans
-  quitter la page ; une image supprimée depuis est signalée et se retire. Reste le logo du site.
+  quitter la page ; une image supprimée depuis est signalée et se retire. Le logo du site se choisit de la même façon dans les réglages ; la base garantit qu'il existe (clé étrangère, remise à vide si le média est supprimé), pas que c'est une image.
   **Le serveur ne vérifie pas ce qu'un champ image désigne** : seulement que la valeur a la forme d'un
   identifiant (`@repo/fields`, `compile.ts`). Un identifiant inconnu, ou celui d'un PDF, passe.
   **Une suppression ne vérifie pas encore qu'une page ou le logo référence le média** : l'identifiant
