@@ -122,7 +122,8 @@ pas le contrat.
   **Le champ lien des blocs, côté API** (2026-12-03) : Prisme sert les routes du sélecteur
   (`/content/reference-targets` : les cibles, une recherche, le libellé d'identifiants enregistrés),
   désormais communes dans `@repo/references/http` ; Échoppe y est passée, contrat inchangé. Seule
-  cible : `page`. Reste l'éditeur du champ. Comme pour les images avant correction, **le serveur ne
+  cible : `page`. **L'éditeur du champ est fait** : on cherche la page, on la choisit, et un lien
+  dont la cible a été supprimée est signalé. Tous les types de champ des blocs s'éditent désormais. Comme pour les images avant correction, **le serveur ne
   vérifie pas qu'un champ lien désigne une cible existante** : seulement la forme de l'identifiant.
   **Une suppression ne vérifie pas encore qu'une page ou le logo référence le média** : l'identifiant
   resterait en place sans fichier derrière.
