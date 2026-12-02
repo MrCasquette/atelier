@@ -39,7 +39,7 @@ export type LegalDraft = Record<LegalField, string>;
 
 export interface IdentityDraft {
   site: SiteDraft;
-  /** Le média du logo : l'écran n'en propose pas encore l'édition, la valeur voyage telle quelle. */
+  /** L'identifiant du média du logo, `null` sans logo. */
   logo: string | null;
   /** Décoché puis enregistré, l'entité légale est supprimée. */
   hasLegal: boolean;

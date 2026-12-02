@@ -7,6 +7,7 @@ import Select from '@repo/ui/components/atoms/Select.vue';
 import Spinner from '@repo/ui/components/atoms/Spinner.vue';
 import Textarea from '@repo/ui/components/atoms/Textarea.vue';
 import FormField from '@repo/ui/components/molecules/FormField.vue';
+import ImageField from '@/components/organisms/ImageField.vue';
 import PageHeader from '@repo/ui/components/molecules/PageHeader.vue';
 import { useToasts } from '@repo/ui/composables/useToasts';
 import { computed, nextTick, onMounted, ref } from 'vue';
@@ -156,6 +157,12 @@ onMounted(reload);
           v-model="draft.site.description"
         />
       </FormField>
+      <ImageField
+        label="Logo"
+        hint="Une image de la médiathèque. Le site l’affiche où son thème le prévoit."
+        :model-value="draft.logo"
+        @update:model-value="(value) => { draft.logo = typeof value === 'string' ? value : null; }"
+      />
     </fieldset>
 
     <fieldset class="flex flex-col gap-4 border-t border-line pt-6">

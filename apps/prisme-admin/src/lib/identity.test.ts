@@ -76,7 +76,7 @@ describe('draftFromIdentity', () => {
     expect(draftFromIdentity(stored).hasLegal).toBe(true);
   });
 
-  test('conserve le logo, que l’écran ne sait pas encore éditer', () => {
+  test('reprend le logo enregistré', () => {
     expect(draftFromIdentity(stored).logo).toBe('11111111-1111-4111-8111-111111111111');
   });
 });
@@ -108,8 +108,9 @@ describe('toIdentityBody', () => {
     expect(toIdentityBody(draft).legal).toBeNull();
   });
 
-  test('renvoie le logo tel qu’il était', () => {
+  test('envoie le logo du brouillon, ou null pour le retirer', () => {
     expect(toIdentityBody(draftFromIdentity(stored)).site.logo).toBe(stored.site?.logo ?? null);
+    expect(toIdentityBody({ ...draftFromIdentity(stored), logo: null }).site.logo).toBeNull();
   });
 
   test('couvre tous les champs du site', () => {
