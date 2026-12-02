@@ -108,8 +108,11 @@ pas le contrat.
   entier ou refusé en entier. Les dimensions des images sont lues dans l'en-tête. **L'écran de la
   médiathèque est fait** (2026-12-02) : dossiers en arbre, recherche dans toute la médiathèque, filtre
   par type, tri, envoi par bouton ou par dépôt, refus nommés fichier par fichier, détail et
-  métadonnées, déplacement et suppression par lot. Restent le sélecteur d'image des blocs et le logo
-  du site, qui en dépendent.
+  métadonnées, déplacement et suppression par lot. **Le champ image des blocs s'édite**
+  (2026-12-02) : on choisit parmi les images de toute la médiathèque, ou on en envoie une sans
+  quitter la page ; une image supprimée depuis est signalée et se retire. Reste le logo du site.
+  **Le serveur ne vérifie pas ce qu'un champ image désigne** : seulement que la valeur a la forme d'un
+  identifiant (`@repo/fields`, `compile.ts`). Un identifiant inconnu, ou celui d'un PDF, passe.
   **Une suppression ne vérifie pas encore qu'une page ou le logo référence le média** : l'identifiant
   resterait en place sans fichier derrière.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
