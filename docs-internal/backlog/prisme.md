@@ -22,6 +22,29 @@ publiées ([ADR-0023](../decisions/ADR-0023-versioning-tags.md), amendement). Pr
 pas le contrat.
 
 
+### L'ordre du moment (décidé le 2026-12-03)
+
+Les tranches 1 (socle) et 2 (médias) sont faites. Avant la tranche 3, dans cet ordre :
+
+1. **Remettre ce backlog à jour** — fait le 2026-12-03.
+2. **Fignoler les restes des tranches 1 et 2** :
+   - le rendu des directives du texte enrichi (dessin de l'aperçu, directives du noyau sans rendu ;
+     la piste « composants au cas par cas » touche la prose partagée avec Échoppe) ;
+   - supprimer un média ou une page sans vérifier qu'une autre page s'en sert ;
+   - brancher chez Échoppe la vérification des liens (`knownReferences`, la fonction existe).
+     **Pas** l'adoption de la médiathèque commune par Échoppe : elle demande de décider ce qu'Échoppe
+     admet (ses factures sont des médias), elle reste après Prisme ;
+   - la page d'accueil de l'administration, aujourd'hui une page d'attente.
+3. **Trancher Storybook ou Histoire**, renseignement fait : l'activité d'Histoire n'avait pas été
+   vérifiée, seulement supposée. Critères : maintenance réelle en 2026, Vue 3 et Vite, accessibilité
+   (axe), la matrice des six thèmes, et le statut `mvp/fait/atelier` qui reste dans le composant
+   (un script le lit, pas de liste recopiée). Mérite un ADR (ADR-0078 s'y prolonge).
+4. **Finir `@repo/ui`** avec cet outil : les composants existants y entrent, la garde des contrastes
+   sur les six combinaisons, la commande qui liste les composants encore `mvp`, l'audit de la police,
+   et le passage de `mvp` à `fait`. Borné aux composants qu'un écran emploie : on n'en crée pas
+   d'avance ([ADR-0078](../decisions/ADR-0078-un-paquet-d-interface-commun-des-accents-au-choix.md)).
+5. **Alors seulement, la tranche 3** : entités et menus (les réglages du site sont faits).
+
 - [ ] 🔴 **Poursuivre le vertical slice.** Le squelette boote (2026-08-24) : `prisme-core` possède
   ses migrations — dix-sept tables, aucune du commerce —, `prisme-api` sert `/`, `/-/health` et
   `/-/docs` sur le rang 1, applique ses migrations au boot et refuse de démarrer sans
@@ -77,9 +100,8 @@ pas le contrat.
   Le **texte enrichi** s'édite : la source Markdown, son aperçu (le rendu de production) et les
   constats, avec une barre qui insère une directive au curseur
   ([ADR-0030](../decisions/ADR-0030-texte-riche-markdown.md),
-  [ADR-0061](../decisions/ADR-0061-prose-directives-declarees.md)). Restent deux types qui demandent
-  un autre écran — **image** (tranche 2, médias) et **lien** vers une cible — dont la valeur se
-  conserve en attendant. **À reprendre, reporté** : le dessin de l'aperçu des directives n'est pas satisfaisant, et
+  [ADR-0061](../decisions/ADR-0061-prose-directives-declarees.md)). Les champs **image** et **lien** ont
+  suivi avec les médias (voir plus bas). **À reprendre, reporté** : le dessin de l'aperçu des directives n'est pas satisfaisant, et
   certaines directives du noyau n'ont pas de rendu codé. La piste évoquée — traiter les directives
   par des composants, au cas par cas, et réserver la directive à ce qui infléchit le fil du texte —
   n'est pas tranchée. Elle toucherait la prose partagée avec Échoppe : un ADR d'abord.
@@ -94,12 +116,12 @@ pas le contrat.
   `GET /identity` est public, comme chez Échoppe : les mentions légales s'affichent à tout visiteur.
   L'écran **Réglages du site** (`/reglages`) est fait : le site, le contact public, les mentions
   du site, et l'entité légale — facultative, la décocher puis enregistrer la supprime, ce que
-  l'écran dit avant. Le logo attend les médias : sa valeur voyage sans être éditable. La **lecture publique des pages**
+  l'écran dit avant. Le logo se choisit dans la médiathèque (voir plus bas). La **lecture publique des pages**
   est faite (2026-12-02) : `GET /pages` et `/pages/by-slug/:slug`, sans connexion, un brouillon est
   un 404, et `{{ legal.name }}` est substitué à la lecture depuis l'identité. Le code est partagé
   avec Échoppe — le jeu de variables dans `@repo/identity/variables`, le parcours des sections et la
-  route dans `@repo/pages` — et le contrat d'Échoppe est inchangé. Côté API, le **socle
-  de la tranche 1 est complet** ; côté écran restent les types de champ image et lien.
+  route dans `@repo/pages` — et le contrat d'Échoppe est inchangé. Le **socle de la tranche 1
+  est complet**, API et écrans.
 
   **La médiathèque est faite côté API** (tranche 2, 2026-12-02) : `/media` (fichiers, dossiers,
   déplacement et suppression par lot) et `/assets/:id` (livraison publique), dans `@repo/assets`
@@ -173,7 +195,6 @@ pas le contrat.
   tenir par plage de version ou alias de paquet. C'est ce qu'il faut instruire avant d'agir.
 - [ ] 🔴 **Définir la topologie de déploiement V1** : images, base dédiée, migrations, bootstrap et
   stratégie de mise à jour.
-- [ ] 🟠 **Créer `prisme-admin`** sur les surfaces V1 réellement nécessaires.
 - [ ] 🟠 **Créer le client Prisme** après stabilisation du contrat HTTP et trancher son scope npm.
 - [ ] 🟠 **Définir le cycle de déploiement config-as-code** : `check`, `push`, sauvegarde, concurrence,
   reprise après échec et compatibilité entre code et schéma.
