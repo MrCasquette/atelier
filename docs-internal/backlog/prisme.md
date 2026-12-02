@@ -105,8 +105,11 @@ pas le contrat.
   déplacement et suppression par lot) et `/assets/:id` (livraison publique), dans `@repo/assets`
   (`/service`, `/http`). Un téléversement est examiné par son **contenu**, pas par le nom ou le type
   annoncé : images JPEG, PNG, GIF, WebP, AVIF et PDF, **SVG refusé**, dix mégaoctets, un lot accepté en
-  entier ou refusé en entier. Les dimensions des images sont lues dans l'en-tête. Reste l'écran de la
-  médiathèque, puis le sélecteur d'image des blocs et le logo du site, qui en dépendent.
+  entier ou refusé en entier. Les dimensions des images sont lues dans l'en-tête. **L'écran de la
+  médiathèque est fait** (2026-12-02) : dossiers en arbre, recherche dans toute la médiathèque, filtre
+  par type, tri, envoi par bouton ou par dépôt, refus nommés fichier par fichier, détail et
+  métadonnées, déplacement et suppression par lot. Restent le sélecteur d'image des blocs et le logo
+  du site, qui en dépendent.
   **Une suppression ne vérifie pas encore qu'une page ou le logo référence le média** : l'identifiant
   resterait en place sans fichier derrière.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
