@@ -9,14 +9,25 @@ import { onMounted, useId, useTemplateRef, watch } from 'vue';
 // Échap et le clic sur le fond demandent la fermeture par `close` ; c'est le parent qui ferme, en
 // passant `open` à faux. `dismissible` à faux les retire : pour une fenêtre qu'on ne doit pas quitter
 // par mégarde, comme celle qui montre un secret une seule fois.
+//
+// `size` élargit la fenêtre pour ce qui se parcourt (une grille d'images) ; un formulaire garde la
+// largeur par défaut, qui tient la ligne lisible.
+type ModalSize = 'md' | 'lg';
+
+const SIZE_CLASSES: Record<ModalSize, string> = {
+  md: 'max-w-lg',
+  lg: 'max-w-3xl',
+};
+
 const props = withDefaults(
   defineProps<{
     open: boolean;
     title: string;
     description?: string;
     dismissible?: boolean;
+    size?: ModalSize;
   }>(),
-  { description: undefined, dismissible: true },
+  { description: undefined, dismissible: true, size: 'md' },
 );
 
 const emit = defineEmits<{ close: [] }>();
@@ -53,7 +64,7 @@ function onClick(event: MouseEvent): void {
     ref="dialog"
     :aria-labelledby="titleId"
     :aria-describedby="description ? descriptionId : undefined"
-    class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border border-line bg-surface p-0 text-fg shadow-float backdrop:bg-fg/40"
+    :class="['m-auto w-[calc(100%-2rem)] rounded-xl border border-line bg-surface p-0 text-fg shadow-float backdrop:bg-fg/40', SIZE_CLASSES[size]]"
     @cancel="onCancel"
     @click="onClick"
   >
