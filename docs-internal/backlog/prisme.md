@@ -86,8 +86,10 @@ pas le contrat.
   deuxième occurrence ; Échoppe n'y garde que son exigence de facturation et ses réglages, Prisme
   n'impose rien — une entité légale partielle est acceptée. Le contrat d'Échoppe est inchangé.
   `GET /identity` est public, comme chez Échoppe : les mentions légales s'affichent à tout visiteur.
-  Reste l'écran d'administration, puis la **lecture publique** des pages avec la substitution, puis
-  **une entité, un média**.
+  L'écran **Réglages du site** (`/reglages`) est fait : le site, le contact public, les mentions
+  du site, et l'entité légale — facultative, la décocher puis enregistrer la supprime, ce que
+  l'écran dit avant. Le logo attend les médias : sa valeur voyage sans être éditable. Reste la
+  **lecture publique** des pages avec la substitution, puis **une entité, un média**.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
   seule » : l'interface d'administration commence dès la première tranche, parce qu'elle rend les
   défauts de l'API visibles. Ce qui sert aux deux produits passe dans un paquet commun, jamais
