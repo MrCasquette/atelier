@@ -1,7 +1,7 @@
 import { category, collection, product } from '@echoppe/core';
 import { db, getTableName, ilike, inArray } from '@repo/db';
 import { pageReferenceTarget } from '@repo/pages';
-import { createReferenceRegistry, type EntityProjection } from '@repo/references';
+import { createReferenceRegistry } from '@repo/references';
 
 // Le registre de cibles référençables d'ÉCHOPPE (ADR-0032) : le socle sait qu'il existe des cibles,
 // c'est ici qu'on dit lesquelles. Prisme aura son pendant, et n'inscrira pas `product`.
@@ -22,8 +22,6 @@ import { createReferenceRegistry, type EntityProjection } from '@repo/references
 // (ADR-0045). Le nom est LU sur la table Drizzle, jamais recopié : le schéma reste la seule source,
 // et un renommage ne peut pas laisser un littéral périmé derrière lui. Une cible dont le stockage
 // ne se nomme pas si simplement se tait, et son champ garde un `uuid` nu.
-
-const SEARCH_LIMIT_MAX = 100;
 
 export const references = createReferenceRegistry();
 
@@ -85,46 +83,3 @@ references.register({
     return term ? rows.where(ilike(category.name, `%${term}%`)).limit(limit) : rows.limit(limit);
   },
 });
-
-export type ReferenceTargetSummary = {
-  name: string;
-  label: string;
-  /** Route déclarée, ou `null` pour les modes qui ne produisent pas d'URL depuis la seule entité. */
-  route: string | null;
-};
-
-export function listReferenceTargets(): ReferenceTargetSummary[] {
-  return references.list().map((target) => ({
-    name: target.name,
-    label: target.label,
-    route: target.link.mode === 'route' ? target.link.route : null,
-  }));
-}
-
-export type ReferenceLookup =
-  | { outcome: 'found'; entities: EntityProjection[] }
-  | { outcome: 'unknown-target' };
-
-/** Cherche des entités d'une cible par terme libre. Cible inconnue = issue typée, pas une exception. */
-export async function searchTarget(
-  name: string,
-  term: string,
-  limit: number,
-): Promise<ReferenceLookup> {
-  const target = references.get(name);
-  if (!target) return { outcome: 'unknown-target' };
-
-  return {
-    outcome: 'found',
-    entities: await target.search(term, Math.min(limit, SEARCH_LIMIT_MAX)),
-  };
-}
-
-/** Projette des identifiants déjà stockés — sert au libellé d'une référence sélectionnée. */
-export async function projectTarget(name: string, ids: string[]): Promise<ReferenceLookup> {
-  const target = references.get(name);
-  if (!target) return { outcome: 'unknown-target' };
-  if (ids.length === 0) return { outcome: 'found', entities: [] };
-
-  return { outcome: 'found', entities: await target.project(ids) };
-}

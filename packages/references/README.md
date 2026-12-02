@@ -15,8 +15,13 @@ résoudre. Échoppe inscrit les siennes, Prisme inscrira les siennes.
 
 ## Frontière
 
-Ce fichier ne connaît **ni base, ni HTTP** : il déclare le contrat, le produit l'implémente. Une
+Le barrel ne connaît **ni base, ni HTTP** : il déclare le contrat, le produit l'implémente. Une
 cible fournit elle-même `project()` et `search()`, parce qu'elle seule sait interroger sa table.
+
+**La surface HTTP a son entrée à part**, `@repo/references/http` : les trois routes que le
+sélecteur de lien de l'administration interroge (les cibles, une recherche, le libellé
+d'identifiants déjà enregistrés). Le produit y apporte son registre, ses fautes et son garde. Elle a
+vécu côté Échoppe ; Prisme en avait besoin à son tour.
 
 ## Deux principes structurants
 
@@ -41,4 +46,4 @@ le front du dev. Un lien cassé est un 404, pas une corruption.
 
 ## Dépendances
 
-Aucune.
+Aucune pour le barrel. L'entrée `/http` dépend de `@repo/http` et d'`elysia`.
