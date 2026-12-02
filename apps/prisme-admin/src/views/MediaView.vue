@@ -115,7 +115,7 @@ async function send(list: FileList | null | undefined): Promise<void> {
   refusals.value = [];
   const result = await media.upload(files, query.folder);
   if (result.ok) {
-    toast.success(result.count === 1 ? 'Fichier envoyé.' : `${result.count} fichiers envoyés.`);
+    toast.success(result.items.length === 1 ? 'Fichier envoyé.' : `${result.items.length} fichiers envoyés.`);
     await reload();
   } else {
     refusals.value = result.messages;
@@ -283,9 +283,10 @@ async function deleteFolder(): Promise<void> {
   <input
     ref="fileInput"
     type="file"
+    aria-label="Fichiers à envoyer"
     multiple
     :accept="ACCEPTED_TYPES"
-    class="hidden"
+    hidden
     @change="onPick"
   />
 

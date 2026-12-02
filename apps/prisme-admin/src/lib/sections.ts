@@ -87,8 +87,8 @@ export function emptyFields(fields: readonly Field[], registry: Registry): Secti
 // échouerait. On omet donc les valeurs vides avant l'envoi — un champ obligatoire vide devient une
 // clé absente, ce que le validateur signale en `required`, au bon endroit.
 //
-// Ce qu'on ne sait pas éditer (texte enrichi, image, lien) traverse TEL QUEL : une valeur qu'on ne
-// montre pas ne doit jamais être perdue à l'enregistrement.
+// Ce dont la valeur n'est pas examinée ici (texte enrichi, image, lien) traverse TEL QUEL : une
+// valeur qu'on ne comprend pas ne doit jamais être perdue à l'enregistrement.
 
 const OMIT = Symbol('omit');
 type Pruned = unknown | typeof OMIT;

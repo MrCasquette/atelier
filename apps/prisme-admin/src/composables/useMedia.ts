@@ -17,6 +17,8 @@ export interface MediaQuery {
   type: MediaTypeFilter;
   sort: MediaSort;
   page: number;
+  /** Toute la médiathèque, sans tenir compte du dossier : ce que parcourt un sélecteur d'image. */
+  everywhere?: boolean;
 }
 
 export interface MediaMetadata {
@@ -27,7 +29,7 @@ export interface MediaMetadata {
 }
 
 /** Un envoi refusé dit pourquoi, fichier par fichier ; un échec d'une autre nature, en une phrase. */
-export type UploadResult = { ok: true; count: number } | { ok: false; messages: string[] };
+export type UploadResult = { ok: true; items: MediaItem[] } | { ok: false; messages: string[] };
 
 const UNREACHABLE = 'Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.';
 const PAGE_SIZE = 24;
@@ -70,11 +72,13 @@ export function useMedia() {
     loading.value = true;
     loadError.value = undefined;
     const searching = query.search.trim() !== '';
+    const everywhere = searching || query.everywhere === true;
     try {
       const { data, error } = await api.media.get({
         query: {
-          ...(searching ? { all: 'true', search: query.search.trim() } : {}),
-          ...(!searching && query.folder ? { folder: query.folder } : {}),
+          ...(everywhere ? { all: 'true' } : {}),
+          ...(searching ? { search: query.search.trim() } : {}),
+          ...(!everywhere && query.folder ? { folder: query.folder } : {}),
           ...(query.type === 'all' ? {} : { type: query.type }),
           ...SORT_PARAMS[query.sort],
           page: query.page,
@@ -92,14 +96,27 @@ export function useMedia() {
     loading.value = false;
   }
 
+  /** Un fichier par son identifiant. `null` s'il n'existe plus : un champ peut garder un identifiant orphelin. */
+  async function findOne(id: string): Promise<Result<MediaItem | null>> {
+    try {
+      const { data, error } = await api.media({ id }).get();
+      if (!error) return { ok: true, value: data };
+      if (error.status === 404) return { ok: true, value: null };
+      return { ok: false, message: errorMessage(error, 'Le fichier n’a pas pu être chargé.') };
+    } catch {
+      return { ok: false, message: UNREACHABLE };
+    }
+  }
+
+  /** Les fichiers envoyés, tels que le serveur les a enregistrés : un sélecteur choisit le premier. */
   async function upload(files: File[], folder: string | null): Promise<UploadResult> {
     uploading.value = true;
     try {
-      const { error } = await api.media.upload.post({
+      const { data, error } = await api.media.upload.post({
         file: files.length === 1 && files[0] ? files[0] : files,
         ...(folder ? { folder } : {}),
       });
-      if (!error) return { ok: true, count: files.length };
+      if (!error) return { ok: true, items: Array.isArray(data) ? data : [data] };
       const fault = faultOf(error);
       if (fault?.code === 'validation_failed') {
         const messages = uploadRefusals(files.map((file) => file.name), fault.details);
@@ -184,6 +201,7 @@ export function useMedia() {
     uploading,
     loadFolders,
     loadItems,
+    findOne,
     upload,
     updateMetadata,
     removeMany,

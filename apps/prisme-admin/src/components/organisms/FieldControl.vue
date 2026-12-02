@@ -9,6 +9,7 @@ import { computed, inject } from 'vue';
 import type { Field } from '@/lib/blocks';
 import { fieldTypeLabel } from '@/lib/blocks';
 import { emptyFields, isRecord, moveItem, type SectionData } from '@/lib/sections';
+import ImageField from './ImageField.vue';
 import ProseEditor from './ProseEditor.vue';
 import { issuesKey, registryKey } from './sections-context';
 
@@ -153,6 +154,16 @@ const canAdd = computed(() => limits.value.max === undefined || items.value.leng
       @update:model-value="model = $event"
     />
   </FormField>
+
+  <!-- Image : un fichier de la médiathèque, par son identifiant. -->
+  <ImageField
+    v-else-if="field.kind === 'image'"
+    v-model="model"
+    :label="label"
+    :hint="field.hint"
+    :required="field.required"
+    :error="error"
+  />
 
   <!-- Oui / non. -->
   <div
@@ -339,7 +350,7 @@ const canAdd = computed(() => limits.value.max === undefined || items.value.leng
     </template>
   </fieldset>
 
-  <!-- Image, lien vers une cible : pas encore éditables ici. La valeur existante est conservée. -->
+  <!-- Lien vers une cible : pas encore éditable ici. La valeur existante est conservée. -->
   <div
     v-else
     class="flex flex-col gap-1 rounded-md bg-surface-2 px-3 py-2"

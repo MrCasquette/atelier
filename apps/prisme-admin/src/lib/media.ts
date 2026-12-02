@@ -106,7 +106,8 @@ export const PDF_TYPE = 'application/pdf';
 export const isImage = (mimeType: string): boolean => mimeType.startsWith(IMAGE_PREFIX);
 
 /** Ce que le sélecteur de fichier propose d'abord : un indice, le serveur reste seul juge. */
-export const ACCEPTED_TYPES = 'image/jpeg,image/png,image/gif,image/webp,image/avif,application/pdf';
+export const ACCEPTED_IMAGE_TYPES = 'image/jpeg,image/png,image/gif,image/webp,image/avif';
+export const ACCEPTED_TYPES = `${ACCEPTED_IMAGE_TYPES},${PDF_TYPE}`;
 
 /** Tient à ce que le serveur accepte (`@repo/assets`) : un refus de taille doit pouvoir le citer. */
 export const MAX_UPLOAD_MEGABYTES = 10;
