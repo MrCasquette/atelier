@@ -113,6 +113,11 @@ pas le contrat.
   quitter la page ; une image supprimée depuis est signalée et se retire. Le logo du site se choisit de la même façon dans les réglages ; la base garantit qu'il existe (clé étrangère, remise à vide si le média est supprimé).
   **Le serveur vérifie qu'un champ image ou le logo désigne bien une image** de la médiathèque
   (2026-12-02), pour qui écrit par l'API sans l'écran : refus `not_allowed` au chemin du champ.
+  **Dans une entité, une image placée dans un groupe n'est pas vérifiée** : un champ image direct
+  devient une colonne liée à la médiathèque, mais un composant, une liste ou un groupe répétable est
+  rangé en `jsonb`, sans lien. Ni l'existence ni le type n'y sont contrôlés. `collectImages`
+  (`@repo/fields`) trouve ces images ; il reste à la brancher à l'écriture d'une entrée, comme pour
+  les pages.
   **Une suppression ne vérifie pas encore qu'une page ou le logo référence le média** : l'identifiant
   resterait en place sans fichier derrière.
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
