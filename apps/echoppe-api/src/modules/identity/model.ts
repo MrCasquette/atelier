@@ -1,3 +1,9 @@
+import {
+  legalEntityFields,
+  legalEntitySchema,
+  siteInput,
+  siteSchema,
+} from '@repo/identity/http';
 import { t } from 'elysia';
 
 // Schémas d'entité du domaine identité — SOURCE UNIQUE (ADR-0040).
@@ -6,40 +12,9 @@ import { t } from 'elysia';
 // s'exprime l'exigence propre à Échoppe. La liste de champs est écrite UNE FOIS, les profils
 // d'exigence en dérivent par t.Partial / t.Required / t.Composite.
 //
-// Elle vit dans l'app plutôt que dans @repo/identity pour deux raisons : conventions.md situe la
-// SSOT du contrat dans le model.ts du module, et TypeBox n'est présent qu'en dépendance transitive — en faire
-// une dépendance directe du paquet inviterait un décalage de version avec Elysia. On l'extraira sur
-// duplication réelle, quand prisme-api existera.
-
-export const siteSchema = t.Object({
-  id: t.String({ format: 'uuid', description: 'Identifiant unique de la fiche site.' }),
-  name: t.String({ description: 'Nom du site.' }),
-  logo: t.Nullable(t.String({ format: 'uuid', description: 'UUID du média du logo.' })),
-  url: t.Nullable(t.String({ description: 'URL publique du site.' })),
-  description: t.Nullable(t.String({ description: 'Description courte du site.' })),
-  publicEmail: t.Nullable(t.String({ description: 'E-mail de contact public.' })),
-  publicPhone: t.Nullable(t.String({ description: 'Téléphone de contact public.' })),
-  publisherName: t.Nullable(t.String({ description: 'Nom du directeur de la publication.' })),
-  hostName: t.Nullable(t.String({ description: "Nom de l'hébergeur du site." })),
-  hostAddress: t.Nullable(t.String({ description: "Adresse de l'hébergeur." })),
-  hostPhone: t.Nullable(t.String({ description: "Téléphone de l'hébergeur." })),
-});
-
-export const legalEntitySchema = t.Object({
-  id: t.String({ format: 'uuid', description: "Identifiant unique de l'entité légale." }),
-  name: t.Nullable(t.String({ description: 'Raison sociale, ou prénom et nom.' })),
-  legalForm: t.Nullable(t.String({ description: 'Forme juridique (ex. « SASU », « AE »).' })),
-  siren: t.Nullable(t.String({ description: 'Numéro SIREN (9 chiffres).' })),
-  siret: t.Nullable(t.String({ description: 'Numéro SIRET (14 chiffres).' })),
-  tvaIntra: t.Nullable(t.String({ description: 'Numéro de TVA intracommunautaire.' })),
-  rcsCity: t.Nullable(t.String({ description: "Ville d'immatriculation au RCS." })),
-  shareCapital: t.Nullable(t.String({ description: 'Capital social, décimal en chaîne.' })),
-  street: t.Nullable(t.String({ description: 'Rue et numéro du siège.' })),
-  street2: t.Nullable(t.String({ description: "Complément d'adresse." })),
-  postalCode: t.Nullable(t.String({ description: 'Code postal.' })),
-  city: t.Nullable(t.String({ description: 'Ville.' })),
-  country: t.Nullable(t.String({ format: 'uuid', description: 'UUID du pays du siège.' })),
-});
+// La liste de champs, elle, est extraite dans `@repo/identity/http` : Prisme est venu, c'était la
+// deuxième occurrence. Il reste ici ce qui est propre à Échoppe — l'exigence de facturation et les
+// réglages.
 
 // Réglages de facturation — propres à Échoppe (ADR-0034), exposés sur la même surface tant qu'ils
 // partagent le même écran.
@@ -60,35 +35,6 @@ export const identitySchema = t.Object({
 // ============================================
 // PROFILS D'EXIGENCE
 // ============================================
-
-const siteInput = t.Object({
-  name: t.String({ minLength: 1, maxLength: 255 }),
-  logo: t.Optional(t.Nullable(t.String({ format: 'uuid' }))),
-  url: t.Optional(t.Nullable(t.String({ maxLength: 255 }))),
-  description: t.Optional(t.Nullable(t.String({ maxLength: 500 }))),
-  publicEmail: t.Optional(t.Nullable(t.String({ format: 'email', maxLength: 255 }))),
-  publicPhone: t.Optional(t.Nullable(t.String({ maxLength: 20 }))),
-  publisherName: t.Optional(t.Nullable(t.String({ maxLength: 255 }))),
-  hostName: t.Optional(t.Nullable(t.String({ maxLength: 255 }))),
-  hostAddress: t.Optional(t.Nullable(t.String({ maxLength: 500 }))),
-  hostPhone: t.Optional(t.Nullable(t.String({ maxLength: 20 }))),
-});
-
-// La liste complète, écrite une fois. Prisme en dérivera `t.Partial(legalEntityFields)`.
-const legalEntityFields = t.Object({
-  name: t.String({ minLength: 1, maxLength: 255 }),
-  legalForm: t.String({ maxLength: 50 }),
-  siren: t.String({ maxLength: 9 }),
-  siret: t.String({ maxLength: 14 }),
-  tvaIntra: t.String({ maxLength: 20 }),
-  rcsCity: t.String({ maxLength: 100 }),
-  shareCapital: t.String(),
-  street: t.String({ minLength: 1, maxLength: 255 }),
-  street2: t.String({ maxLength: 255 }),
-  postalCode: t.String({ minLength: 1, maxLength: 10 }),
-  city: t.String({ minLength: 1, maxLength: 100 }),
-  country: t.String({ format: 'uuid' }),
-});
 
 // Ce qu'une facture impose (ADR-0040). Échoppe refuse d'enregistrer une entité légale partielle ;
 // `generateInvoice` reste le garde-fou pour le cas « aucune entité du tout ».

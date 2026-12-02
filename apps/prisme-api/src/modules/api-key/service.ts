@@ -1,4 +1,9 @@
-import { type ApiKeyScope as Scope, createApiKeyService } from '@repo/auth';
+import {
+  type ApiKeyScope as Scope,
+  createApiKeyService,
+  type Principal,
+  undelegatableScopes,
+} from '@repo/auth';
 import { type Resource, RESOURCE_LIST } from '@prisme/core';
 
 // Les clés d'API de Prisme : le service du socle, fermé sur le vocabulaire RBAC du produit.
@@ -32,3 +37,21 @@ export const {
 } = service;
 
 export type { ApiKeyPrincipal } from '@repo/auth';
+
+/**
+ * Les scopes que ce principal peut offrir à une clé : le vocabulaire, entités déclarées comprises,
+ * borné à ce qu'il peut déléguer.
+ *
+ * Le filtre est `undelegatableScopes` lui-même, le prédicat que la création applique : ce que la
+ * liste propose, la création l'accepte. Une case offerte puis refusée à l'enregistrement est un
+ * refus qu'on ne comprend qu'après coup.
+ */
+export function delegatableScopes(principal: Principal<unknown>, entityNames: string[]): string[] {
+  const entityScopes = entityNames.flatMap((name) => [
+    `read:entity:${name}`,
+    `write:entity:${name}`,
+  ]);
+  return [...SCOPES, ...entityScopes].filter(
+    (scope) => undelegatableScopes(principal, [scope]).length === 0,
+  );
+}

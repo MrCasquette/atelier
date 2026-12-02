@@ -5,12 +5,14 @@ Trois définitions de tables : `site`, `legalEntity`, `country`
 
 ## Frontière
 
-Ce paquet ne livre **que des définitions de tables**. Chaque cœur les inclut dans son barrel, et donc
+Le barrel ne livre **que des définitions de tables**. Le service — lire et écrire le site et l'entité
+légale, lister les pays — est un point d'entrée à part, `@repo/identity/service` : il a besoin de
+`@repo/db`, que les cœurs n'ont pas à tirer quand ils n'incluent que le schéma dans leurs migrations. Chaque cœur les inclut dans son barrel, et donc
 dans ses migrations ([ADR-0025](../../docs-internal/decisions/ADR-0025-deux-produits-un-repo.md)).
 
 Il ne contient volontairement **aucun modèle de validation** : la liste de champs TypeBox vit dans
-l'app, où `conventions.md` la situe, et n'a qu'un seul consommateur tant que `prisme-api` n'existe
-pas. On l'extraira sur duplication réelle, pas par anticipation.
+l'app, où `conventions.md` la situe — chaque produit écrit la sienne, avec son exigence. Le service,
+lui, est partagé depuis que Prisme est le second consommateur.
 
 ## Le principe qui gouverne la nullabilité
 

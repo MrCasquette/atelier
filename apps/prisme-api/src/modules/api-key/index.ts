@@ -7,7 +7,7 @@ import { Elysia, t } from 'elysia';
 import { withCrudErrors } from '../../lib/response';
 import { models } from '../../model';
 import { permissionGuard } from '../auth/rbac';
-import { type ApiKeyScope, generateApiKey, isValidScopeFor } from './service';
+import { type ApiKeyScope, delegatableScopes, generateApiKey, isValidScopeFor } from './service';
 
 // Gestion des clés d'API machine, protégée par le RBAC `api_key`.
 //
@@ -73,6 +73,15 @@ export const apiKeyRoutes = new Elysia({ prefix: '/api-keys', detail: { tags: ['
         .where(selfOnly && currentUser ? eq(apiKey.createdBy, currentUser.id) : undefined)
         .orderBy(asc(apiKey.dateCreated)),
     { permission: true, response: { 200: t.Array(apiKeyListItem) } },
+  )
+
+  // Les portées qu'on peut offrir à une nouvelle clé : c'est la SEULE liste, l'écran n'en tient pas
+  // une seconde. Sous la garde de lecture : la lire ne crée rien, et l'écran de liste en a besoin
+  // pour afficher ses portées par leur nom.
+  .get(
+    '/scopes',
+    async ({ principal }) => delegatableScopes(principal, await listEntityNames()),
+    { permission: true, response: { 200: t.Array(t.String()) } },
   )
 
   .use(permissionGuard('api_key', 'create'))

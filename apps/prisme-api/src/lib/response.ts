@@ -1,4 +1,9 @@
-import { type ResponseMap, withCrudErrors as baseCrudErrors } from '@repo/http';
+import {
+  type ResponseMap,
+  withAuthErrors as baseAuthErrors,
+  withCrudErrors as baseCrudErrors,
+  withReadErrors as baseReadErrors,
+} from '@repo/http';
 import type { ModelName } from '../model';
 
 // La FERMETURE des helpers de `@repo/http` sur le vocabulaire de Prisme, et rien d'autre.
@@ -11,8 +16,8 @@ import type { ModelName } from '../model';
 // Sans cet enrobage, `response: { 200: 'Pgae' }` compilerait et ne se verrait qu'à l'exécution,
 // dans un OpenAPI où la référence ne résout pas.
 //
-// Un seul helper aujourd'hui, parce qu'une seule famille de routes en a besoin. Les autres
-// descendront d'un cran à mesure que les surfaces arrivent — ils existent déjà dans `@repo/http`.
+// Les helpers descendent d'un cran à mesure que les surfaces en ont besoin — les autres existent déjà
+// dans `@repo/http`.
 
 /** Une réponse de Prisme : un schéma, ou un nom de modèle de SON registre. */
 type PrismeResponses = ResponseMap<ModelName>;
@@ -20,4 +25,14 @@ type PrismeResponses = ResponseMap<ModelName>;
 /** Routes CRUD protégées : 401 + 403 + 404 + 422 (+ socle). */
 export function withCrudErrors<const T extends PrismeResponses>(responses: T) {
   return baseCrudErrors(responses);
+}
+
+/** Routes publiques de lecture, sans not-found : uniquement le socle. */
+export function withReadErrors<const T extends PrismeResponses>(responses: T) {
+  return baseReadErrors(responses);
+}
+
+/** Routes protégées par auth : 401 + 403 (+ socle). */
+export function withAuthErrors<const T extends PrismeResponses>(responses: T) {
+  return baseAuthErrors(responses);
 }

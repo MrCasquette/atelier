@@ -1,9 +1,13 @@
 import { openapi } from '@elysiajs/openapi';
 import { securityHeaders } from '@repo/http';
 import { Elysia } from 'elysia';
+import { errorHandler } from './error-handler';
 import { models } from './model';
 import { apiKeyRoutes } from './modules/api-key';
 import { authAdminRoutes } from './modules/auth/admin';
+import { definitionRoutes } from './modules/content/definition';
+import { pageAdminRoutes } from './modules/content/page/admin';
+import { identityRoutes } from './modules/identity';
 
 // Application Elysia PURE : construction des routes et plugins, sans aucun effet de bord de
 // bootstrap — ni `listen`, ni migrations, ni timers (cf. `index.ts`). Importable telle quelle dans
@@ -11,16 +15,16 @@ import { authAdminRoutes } from './modules/auth/admin';
 //
 // Ce qu'elle ne fait PAS encore, et qui n'est pas un oubli :
 //
-// - **pas de gestionnaire d'erreurs.** Prisme a désormais SON contrat de faute — `@prisme/core` le
-//   compose, `lib/fault-schema.ts` le décrit, et il est publié comme modèle nommé ci-dessous. Ce
-//   qui manque est le gestionnaire qui convertit une exception vers lui (ADR-0050), et il viendra
-//   avec la première surface qui refuse quelque chose.
+// - **le gestionnaire d'erreurs est là**, celui de `@repo/http` : il convertit une exception vers le
+//   contrat de faute de Prisme (ADR-0050). Monté en premier, pour couvrir tout ce qui suit.
 // - **les en-têtes de sécurité sont là**, montés depuis `@repo/http` : le plugin ne connaît que
 //   l'espace réservé `/-/` (ADR-0052), donc aucun produit. La deuxième occurrence a déclenché son
 //   extraction plutôt que sa copie.
 // - **pas de CORS.** Il n'y a pas encore de front à autoriser, et une liste d'origines écrite
 //   d'avance est une liste que personne ne vérifie.
 export const app = new Elysia()
+  // En premier : le gestionnaire doit couvrir tout ce qui est monté ensuite.
+  .use(errorHandler)
   .use(securityHeaders)
   // Le contrat de faute d'abord : ADR-0069 §3 interdit de monter une route partagée sans lui.
   .use(models)
@@ -40,6 +44,8 @@ export const app = new Elysia()
           { name: 'General', description: 'Informations générales' },
           { name: 'Auth', description: 'Session d’administration' },
           { name: 'API Keys', description: 'Clés machine — accès non interactif' },
+          { name: 'Content', description: 'Définitions de blocs et pages' },
+          { name: 'Identity', description: 'Identité du site et entité légale' },
         ],
       },
     }),
@@ -51,6 +57,9 @@ export const app = new Elysia()
     detail: { tags: ['General'], summary: 'Health check' },
   })
   .use(authAdminRoutes)
-  .use(apiKeyRoutes);
+  .use(apiKeyRoutes)
+  .use(definitionRoutes)
+  .use(pageAdminRoutes)
+  .use(identityRoutes);
 
 export type App = typeof app;
