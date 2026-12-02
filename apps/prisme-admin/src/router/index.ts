@@ -40,6 +40,11 @@ const router = createRouter({
           meta: { section: 'pages' },
         },
         { path: 'blocs', name: 'blocks', component: () => import('@/views/BlocksView.vue') },
+        {
+          path: 'reglages',
+          name: 'site-settings',
+          component: () => import('@/views/SiteSettingsView.vue'),
+        },
         { path: 'cles-api', name: 'api-keys', component: () => import('@/views/ApiKeysView.vue') },
       ],
     },

@@ -79,6 +79,19 @@ async function logout(): Promise<void> {
       </RouterLink>
       <RouterLink
         v-slot="{ href, navigate, isActive }"
+        :to="{ name: 'site-settings' }"
+        custom
+      >
+        <NavLink
+          :href="href"
+          :active="isActive"
+          @click="navigate"
+        >
+          Réglages du site
+        </NavLink>
+      </RouterLink>
+      <RouterLink
+        v-slot="{ href, navigate, isActive }"
         :to="{ name: 'api-keys' }"
         custom
       >
