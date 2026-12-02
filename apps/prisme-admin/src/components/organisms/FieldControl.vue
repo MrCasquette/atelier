@@ -9,6 +9,7 @@ import { computed, inject } from 'vue';
 import type { Field } from '@/lib/blocks';
 import { fieldTypeLabel } from '@/lib/blocks';
 import { emptyFields, isRecord, moveItem, type SectionData } from '@/lib/sections';
+import ProseEditor from './ProseEditor.vue';
 import { issuesKey, registryKey } from './sections-context';
 
 // Le contrôle d'UN champ de bloc, choisi d'après son type. Il se rappelle lui-même pour les champs qui
@@ -132,6 +133,22 @@ const canAdd = computed(() => limits.value.max === undefined || items.value.leng
       v-else
       v-bind="slot"
       :type="field.time ? 'datetime-local' : 'date'"
+      :model-value="text"
+      @update:model-value="model = $event"
+    />
+  </FormField>
+
+  <!-- Texte enrichi : la source, son aperçu, et ce qui ne va pas. -->
+  <FormField
+    v-else-if="field.kind === 'richText'"
+    v-slot="slot"
+    :label="label"
+    :required="field.required"
+    :help="field.hint"
+    :error="error"
+  >
+    <ProseEditor
+      v-bind="slot"
       :model-value="text"
       @update:model-value="model = $event"
     />
@@ -322,7 +339,7 @@ const canAdd = computed(() => limits.value.max === undefined || items.value.leng
     </template>
   </fieldset>
 
-  <!-- Texte enrichi, image, lien : pas encore éditables ici. La valeur existante est conservée. -->
+  <!-- Image, lien vers une cible : pas encore éditables ici. La valeur existante est conservée. -->
   <div
     v-else
     class="flex flex-col gap-1 rounded-md bg-surface-2 px-3 py-2"

@@ -109,6 +109,7 @@
       "name": "@prisme/admin",
       "version": "0.0.0",
       "dependencies": {
+        "@axiome-apps/atelier-prose": "workspace:*",
         "@elysiajs/eden": "^1.4.9",
         "@prisme/api": "workspace:*",
         "@repo/ui": "workspace:*",

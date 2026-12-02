@@ -154,9 +154,33 @@ describe('FieldControl — groupes', () => {
   });
 });
 
+describe('FieldControl — texte enrichi', () => {
+  it('édite la source, nommée par son libellé, avec son aide', async () => {
+    const wrapper = mountField({ name: 'corps', kind: 'richText', label: 'Corps', hint: 'En Markdown.' }, 'Bonjour');
+    expect(wrapper.get('label').text()).toContain('Corps');
+    expect(wrapper.text()).toContain('En Markdown.');
+    await wrapper.get('textarea').setValue('Bonjour **vous**');
+    expect(current(wrapper)).toBe('Bonjour **vous**');
+  });
+
+  it('est accessible avec son libellé, son aide et son refus', async () => {
+    const wrapper = mountField(
+      { name: 'corps', kind: 'richText', label: 'Corps', hint: 'En Markdown.' },
+      'Un :warning[mot] ici.',
+      { '/0/corps': 'Trop long.' },
+    );
+    await expectAccessible(wrapper.element);
+  });
+
+  it('montre le refus du serveur sous le champ', () => {
+    const wrapper = mountField({ name: 'corps', kind: 'richText', label: 'Corps' }, '', { '/0/corps': 'Trop long.' });
+    expect(wrapper.text()).toContain('Trop long.');
+    expect(wrapper.get('textarea').attributes('aria-invalid')).toBe('true');
+  });
+});
+
 describe('FieldControl — ce qu’on ne sait pas encore éditer', () => {
   it.each([
-    { name: 'corps', kind: 'richText' as const, label: 'Corps' },
     { name: 'photo', kind: 'image' as const, label: 'Photo' },
     { name: 'cible', kind: 'ref' as const, label: 'Cible', to: 'page' },
   ])('dit que « $kind » se conserve, et ne propose aucune saisie', (field) => {

@@ -11,6 +11,7 @@
     "test": "bun test src/lib && vitest run"
   },
   "dependencies": {
+    "@axiome-apps/atelier-prose": "workspace:*",
     "@elysiajs/eden": "^1.4.9",
     "@prisme/api": "workspace:*",
     "@repo/ui": "workspace:*",
