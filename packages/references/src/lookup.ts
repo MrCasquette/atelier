@@ -55,3 +55,19 @@ export async function projectTarget(
 
   return { outcome: 'found', entities: await target.project(ids) };
 }
+
+/**
+ * Parmi ces identifiants, ceux qui désignent une entité existante de la cible `name`.
+ *
+ * Passe par `project()`, que chaque cible implémente déjà : le paquet n'apprend rien de sa table.
+ * Une cible inconnue ne reconnaît rien — un champ lien qui la viserait n'a pu passer le registre,
+ * qui refuse une cible non inscrite, mais le silence vaut refus plutôt qu'acceptation.
+ */
+export async function existingIds(
+  registry: ReferenceRegistry,
+  name: string,
+  ids: readonly string[],
+): Promise<ReadonlySet<string>> {
+  const result = await projectTarget(registry, name, [...ids]);
+  return new Set(result.outcome === 'found' ? result.entities.map((entity) => entity.id) : []);
+}

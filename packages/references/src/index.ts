@@ -16,6 +16,7 @@ export {
   storageOf,
 } from './registry';
 export {
+  existingIds,
   listReferenceTargets,
   projectTarget,
   type ReferenceLookup,

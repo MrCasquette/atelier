@@ -30,6 +30,7 @@ import {
   findPage,
   listPages,
   type ImageLookup,
+  type ReferenceLookup,
   replaceSections,
   updatePage,
 } from '../page-service';
@@ -96,6 +97,8 @@ export type PageAdminDeps<F> = {
    * Absente, un champ image n'est contrôlé que dans sa forme (un identifiant bien formé).
    */
   readonly knownImages?: ImageLookup;
+  /** Ce qui dit qu'un identifiant désigne une entité existante d'une cible. Même règle d'absence. */
+  readonly knownReferences?: ReferenceLookup;
 };
 
 const uuidParam = t.Object({ id: t.String({ format: 'uuid' }) });
@@ -164,6 +167,7 @@ export function pageAdminRoutes<F extends { code: string }>({
   authorize,
   errorResponseSchema,
   knownImages,
+  knownReferences,
 }: PageAdminDeps<F>) {
 
   return (
@@ -237,7 +241,7 @@ export function pageAdminRoutes<F extends { code: string }>({
       .put(
         '/pages/:id/sections',
         async ({ params, body, status }) => {
-          const result = await replaceSections(params.id, body, knownImages);
+          const result = await replaceSections(params.id, body, { knownImages, knownReferences });
 
           switch (result.outcome) {
             case 'page-not-found':

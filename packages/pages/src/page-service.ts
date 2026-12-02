@@ -1,6 +1,6 @@
 import { and, asc, db, eq } from '@repo/db';
 import type { ValidationIssue } from '@repo/shared';
-import { collectImages } from '@repo/fields';
+import { collectLinks, type FieldLink } from '@repo/fields';
 import { loadRegistry, validateSectionData } from './definition-service';
 import { page, section } from './schema';
 
@@ -131,21 +131,72 @@ export type ReplaceSectionsOutcome =
   | { outcome: 'invalid'; issues: ValidationIssue[] };
 
 /**
- * Remplace toutes les sections d'une page d'un bloc — façon « save de la dynamic zone » : plus
- * simple et atomique qu'un CRUD granulaire. L'ordre du tableau devient le rang.
- */
-/**
  * Rend, parmi les identifiants donnés, ceux qui désignent une image de la médiathèque.
  *
- * Fournie par le produit : le paquet ne connaît pas les médias. Elle est appelée UNE fois par
- * enregistrement, avec tous les identifiants de la page.
+ * Fournie par le produit : le paquet ne connaît pas les médias. Appelée UNE fois par
+ * enregistrement, avec tous les identifiants d'image de la page.
  */
 export type ImageLookup = (ids: readonly string[]) => Promise<ReadonlySet<string>>;
 
+/**
+ * Rend, parmi les identifiants donnés, ceux qui désignent une entité existante de la cible `to`.
+ *
+ * Fournie par le produit, qui connaît ses cibles. Appelée une fois par cible présente dans la page.
+ */
+export type ReferenceLookup = (to: string, ids: readonly string[]) => Promise<ReadonlySet<string>>;
+
+/** Ce que le produit sait vérifier de ce qu'un champ désigne. Une vérification absente n'a pas lieu. */
+export type LinkChecks = {
+  readonly knownImages?: ImageLookup;
+  readonly knownReferences?: ReferenceLookup;
+};
+
+/** Les identifiants d'un groupe de liens que la vérification reconnaît. */
+async function knownAmong(links: readonly FieldLink[], lookup: (ids: readonly string[]) => Promise<ReadonlySet<string>>) {
+  return links.length === 0 ? new Set<string>() : lookup([...new Set(links.map((link) => link.id))]);
+}
+
+/**
+ * Un champ image doit désigner une image de la médiathèque, un champ lien une entité existante de sa
+ * cible. L'écran ne propose que celles-là ; ce contrôle vaut pour qui écrit par l'API sans lui.
+ * Refus `not_allowed` : la valeur est hors de ce que le champ accepte.
+ */
+async function unknownLinks(blocks: readonly SectionInput[], checks: LinkChecks): Promise<ValidationIssue[]> {
+  const { knownImages, knownReferences } = checks;
+  if (!knownImages && !knownReferences) return [];
+
+  const { components, sections } = await loadRegistry();
+  const links = blocks.flatMap((block, index) =>
+    collectLinks(sections[block.type]?.fields ?? [], components, block.data, `/${index}`),
+  );
+
+  const refused = new Set<string>();
+  if (knownImages) {
+    const images = links.filter((link) => link.kind === 'image');
+    const known = await knownAmong(images, knownImages);
+    for (const link of images) if (!known.has(link.id)) refused.add(link.path);
+  }
+  if (knownReferences) {
+    const refs = links.filter((link) => link.kind === 'ref');
+    for (const to of new Set(refs.map((link) => link.to))) {
+      const ofTarget = refs.filter((link) => link.to === to);
+      const known = await knownAmong(ofTarget, (ids) => knownReferences(to, ids));
+      for (const link of ofTarget) if (!known.has(link.id)) refused.add(link.path);
+    }
+  }
+
+  // Dans l'ordre de la page, pas dans celui des vérifications.
+  return links.filter((link) => refused.has(link.path)).map(({ path }) => ({ path, reason: 'not_allowed' }));
+}
+
+/**
+ * Remplace toutes les sections d'une page d'un bloc — façon « save de la dynamic zone » : plus
+ * simple et atomique qu'un CRUD granulaire. L'ordre du tableau devient le rang.
+ */
 export async function replaceSections(
   pageId: string,
   blocks: SectionInput[],
-  knownImages?: ImageLookup,
+  checks: LinkChecks = {},
 ): Promise<ReplaceSectionsOutcome> {
   const [existing] = await db.select({ id: page.id }).from(page).where(eq(page.id, pageId));
   if (!existing) return { outcome: 'page-not-found' };
@@ -165,22 +216,9 @@ export async function replaceSections(
   }
   if (issues.length > 0) return { outcome: 'invalid', issues };
 
-  // Un champ image doit désigner une image de la médiathèque. L'écran ne propose que celles-là ;
-  // ce contrôle vaut pour qui écrit par l'API sans lui. Refus `not_allowed` : la valeur est hors de
-  // ce que le champ accepte. Sans `knownImages`, le contrôle n'a pas lieu (Échoppe, pour l'instant).
-  if (knownImages) {
-    const { components, sections } = await loadRegistry();
-    const references = blocks.flatMap((block, index) =>
-      collectImages(sections[block.type]?.fields ?? [], components, block.data, `/${index}`),
-    );
-    if (references.length > 0) {
-      const known = await knownImages([...new Set(references.map((reference) => reference.id))]);
-      const unknown = references.filter((reference) => !known.has(reference.id));
-      if (unknown.length > 0) {
-        return { outcome: 'invalid', issues: unknown.map(({ path }) => ({ path, reason: 'not_allowed' })) };
-      }
-    }
-  }
+  // Sans vérification fournie (Échoppe, pour l'instant), seule la forme de l'identifiant est contrôlée.
+  const refused = await unknownLinks(blocks, checks);
+  if (refused.length > 0) return { outcome: 'invalid', issues: refused };
 
   await db.transaction(async (tx) => {
     await tx.delete(section).where(eq(section.page, pageId));

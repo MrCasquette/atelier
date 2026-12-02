@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { collectImages } from './collect';
+import { collectLinks } from './collect';
 import type { Components } from './compile';
 import type { SerializedField } from './model';
 
@@ -14,11 +14,12 @@ const fields: SerializedField[] = [
   { name: 'bandeau', kind: 'component', of: 'bandeau' },
   { name: 'cartes', kind: 'list', of: 'carte' },
   { name: 'etapes', kind: 'repeater', fields: [{ name: 'icone', kind: 'image' }] },
+  { name: 'suite', kind: 'ref', to: 'page' },
 ];
 
-describe('collectImages', () => {
-  it('relève chaque champ image rempli, avec son pointeur, à toute profondeur', () => {
-    const found = collectImages(
+describe('collectLinks', () => {
+  it('relève chaque champ image ou lien rempli, avec son pointeur, à toute profondeur', () => {
+    const found = collectLinks(
       fields,
       components,
       {
@@ -27,27 +28,29 @@ describe('collectImages', () => {
         bandeau: { fond: 'f', carte: { visuel: 'bc', texte: 'x' } },
         cartes: [{ visuel: 'c0' }, { texte: 'sans image' }, { visuel: 'c2' }],
         etapes: [{ icone: 'e0' }],
+        suite: 'pg',
       },
       '/3',
     );
     expect(found).toEqual([
-      { path: '/3/photo', id: 'p' },
-      { path: '/3/bandeau/fond', id: 'f' },
-      { path: '/3/bandeau/carte/visuel', id: 'bc' },
-      { path: '/3/cartes/0/visuel', id: 'c0' },
-      { path: '/3/cartes/2/visuel', id: 'c2' },
-      { path: '/3/etapes/0/icone', id: 'e0' },
+      { kind: 'image', path: '/3/photo', id: 'p' },
+      { kind: 'image', path: '/3/bandeau/fond', id: 'f' },
+      { kind: 'image', path: '/3/bandeau/carte/visuel', id: 'bc' },
+      { kind: 'image', path: '/3/cartes/0/visuel', id: 'c0' },
+      { kind: 'image', path: '/3/cartes/2/visuel', id: 'c2' },
+      { kind: 'image', path: '/3/etapes/0/icone', id: 'e0' },
+      { kind: 'ref', path: '/3/suite', id: 'pg', to: 'page' },
     ]);
   });
 
-  it('ignore un champ image vide ou absent', () => {
-    expect(collectImages(fields, components, { photo: '' })).toEqual([]);
-    expect(collectImages(fields, components, {})).toEqual([]);
+  it('ignore un champ image ou lien vide ou absent', () => {
+    expect(collectLinks(fields, components, { photo: '', suite: '' })).toEqual([]);
+    expect(collectLinks(fields, components, {})).toEqual([]);
   });
 
   it('ignore ce qui n’a pas la forme attendue, et un composant inconnu', () => {
-    expect(collectImages(fields, components, { cartes: 'pas une liste', bandeau: null })).toEqual([]);
-    expect(collectImages([{ name: 'x', kind: 'component', of: 'disparu' }], components, { x: { visuel: 'v' } })).toEqual([]);
-    expect(collectImages(fields, components, 'pas un objet')).toEqual([]);
+    expect(collectLinks(fields, components, { cartes: 'pas une liste', bandeau: null })).toEqual([]);
+    expect(collectLinks([{ name: 'x', kind: 'component', of: 'disparu' }], components, { x: { visuel: 'v' } })).toEqual([]);
+    expect(collectLinks(fields, components, 'pas un objet')).toEqual([]);
   });
 });

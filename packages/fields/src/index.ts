@@ -11,7 +11,7 @@ export {
   fieldsToSchema,
   unresolvedComponents,
 } from './compile';
-export { collectImages, type ImageReference } from './collect';
+export { collectLinks, type FieldLink } from './collect';
 export { issuesFrom, issuesOf } from './issues';
 export {
   type SerializedField,

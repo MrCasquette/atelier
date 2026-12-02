@@ -6,12 +6,12 @@ import { invalidateRegistryCache, syncRegistry } from '@repo/pages';
 import { page } from '@repo/pages/schema';
 import { migrate, type OwnerSession, requireDisposableDb, signInAsOwner } from './harness';
 
-// Un champ image désigne une image de la médiathèque — dans un bloc comme pour le logo du site.
-// L'écran ne propose que des images ; ces tests écrivent par l'API, sans lui, ce qui est le seul cas
-// où le contrôle sert. Le type contrôlé est celui que l'envoi a lu dans le contenu du fichier : les
+// Un champ image désigne une image de la médiathèque — dans un bloc comme pour le logo du site —, et
+// un champ lien une entité existante de sa cible. L'écran ne propose que celles-là ; ces tests
+// écrivent par l'API, sans lui, ce qui est le seul cas où le contrôle sert. Le type contrôlé est celui que l'envoi a lu dans le contenu du fichier : les
 // médias sont donc insérés directement, avec le type qu'ils auraient reçu.
 
-const EMAIL = 'test-image-fields-probe@prisme.invalid';
+const EMAIL = 'test-field-links-probe@prisme.invalid';
 const SLUG = `galerie-${crypto.randomUUID().slice(0, 8)}`;
 const UNKNOWN = '00000000-0000-4000-8000-0000000000ff';
 
@@ -63,11 +63,12 @@ beforeAll(async () => {
           fields: [
             { name: 'photo', kind: 'image' },
             { name: 'cartes', kind: 'list', of: 'carte' },
+            { name: 'suite', kind: 'ref', to: 'page' },
           ],
         },
       },
     },
-    [],
+    ['page'],
   );
   if (pushed.outcome !== 'synced') throw new Error(`registre refusé : ${pushed.outcome}`);
   invalidateRegistryCache();
@@ -102,6 +103,25 @@ describe('un champ image de bloc', () => {
     expect(details).toEqual([
       { path: '/0/photo', reason: 'not_allowed' },
       { path: '/0/cartes/1/visuel', reason: 'not_allowed' },
+    ]);
+  });
+});
+
+describe('un champ lien de bloc', () => {
+  it('accepte une page qui existe', async () => {
+    expect((await putSections({ suite: pageId })).status).toBe(200);
+  });
+
+  it('refuse une page qui n’existe pas, au chemin du champ', async () => {
+    const details = await refusedPaths(await putSections({ suite: UNKNOWN }));
+    expect(details).toEqual([{ path: '/0/suite', reason: 'not_allowed' }]);
+  });
+
+  it('rend les refus d’images et de liens dans l’ordre de la page', async () => {
+    const details = await refusedPaths(await putSections({ photo: UNKNOWN, suite: UNKNOWN }));
+    expect(details).toEqual([
+      { path: '/0/photo', reason: 'not_allowed' },
+      { path: '/0/suite', reason: 'not_allowed' },
     ]);
   });
 });

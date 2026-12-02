@@ -28,6 +28,8 @@ export {
   type PageWithSections,
   type ReplaceSectionsOutcome,
   type ImageLookup,
+  type LinkChecks,
+  type ReferenceLookup,
   replaceSections,
   type SectionInput,
   updatePage,
