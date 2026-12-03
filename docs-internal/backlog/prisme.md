@@ -216,6 +216,23 @@ Les tranches 1 (socle) et 2 (médias) sont faites. Avant la tranche 3, dans cet 
 - [ ] 🟡 **Documenter un parcours développeur complet** : déclaration, vérification, push, édition et
   lecture depuis un front personnalisé.
 
+## Retours d'essai et idées (2026-12-03)
+
+- [ ] 🟠 **Personnaliser son compte** : prénom, nom, adresse e-mail, mot de passe, préférences de
+  thème et d'accent. Aujourd'hui l'accueil dit « Bonjour Admin ». Le choix d'accent ne suit pas
+  l'utilisateur d'un appareil à l'autre
+  ([ADR-0078](../decisions/ADR-0078-un-paquet-d-interface-commun-des-accents-au-choix.md)) : le
+  ranger dans son profil est à décider ici.
+- [ ] 🟡 **Mieux présenter le site sur l'accueil**, à la place de la ligne « Adresse du site ». Avec un
+  logo : le logo mène au site. Sans logo : un affichage en grand — à réfléchir : le nom du site et
+  son lien, ou « Aller sur le site ». Touche le rôle du logo, pas encore tranché.
+- [ ] 🟠 **Aider au référencement dans les pages**, à la manière de Yoast : une aide à l'édition, et un
+  rappel de ses chiffres sur l'accueil. Le référencement des pages est à retravailler pour cela.
+- [ ] 🟡 **Clarifier le message d'une suppression de fichiers en partie refusée** (« Un fichier est
+  gardé : une page l'affiche… »), jugé peu clair à l'essai. Formulation à discuter.
+- [ ] 🟡 **Une meilleure expérience qu'un simple panneau d'administration.** Réflexion à part.
+- [ ] 🟢 **Des profils par activité** (restauration, artisanat…) : V2, voire V3.
+
 ## Décisions encore nécessaires
 
 - **Le mode d'identité reste ouvert, et c'est délibéré.**
