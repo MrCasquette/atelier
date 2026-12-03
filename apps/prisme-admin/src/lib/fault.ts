@@ -41,6 +41,17 @@ export function faultText(fault: Fault): string | null {
       return fault.resource === 'page' && fault.field === 'slug'
         ? 'Une page porte déjà cette adresse. Choisissez-en une autre.'
         : null;
+    // Refus simple : la page désigne la chose dans un bloc, on l'en retire d'abord.
+    case 'in_use':
+      if (fault.usedBy !== 'page') return null;
+      switch (fault.resource) {
+        case 'page':
+          return 'Une autre page renvoie vers celle-ci. Retirez ce lien avant de la supprimer.';
+        case 'media':
+          return 'Une page affiche ce fichier. Retirez-le de la page avant de le supprimer.';
+        default:
+          return null;
+      }
     case 'not_found':
       switch (fault.resource) {
         case 'page':

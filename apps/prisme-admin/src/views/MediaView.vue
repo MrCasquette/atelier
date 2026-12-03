@@ -178,9 +178,18 @@ function askDelete(ids: string[]): void {
 
 const deleteMessage = computed(() =>
   pendingDelete.value?.length === 1
-    ? 'Le fichier sera supprimé, et son adresse ne répondra plus. Une page qui l’affiche le perdra.'
-    : `Les ${pendingDelete.value?.length ?? 0} fichiers seront supprimés, et leurs adresses ne répondront plus. Une page qui les affiche les perdra.`,
+    ? 'Le fichier sera supprimé, et son adresse ne répondra plus. S’il est affiché par une page, il sera gardé.'
+    : `Les ${pendingDelete.value?.length ?? 0} fichiers seront supprimés, et leurs adresses ne répondront plus. Ceux qu’une page affiche seront gardés.`,
 );
+
+function deleteSummary({ deleted, kept }: { deleted: number; kept: number }): string {
+  const done = deleted === 1 ? 'Fichier supprimé.' : `${deleted} fichiers supprimés.`;
+  if (kept === 0) return done;
+  const held = kept === 1
+    ? 'Un fichier est gardé : une page l’affiche. Retirez-le de la page avant de le supprimer.'
+    : `${kept} fichiers sont gardés : des pages les affichent. Retirez-les des pages avant de les supprimer.`;
+  return deleted === 0 ? held : `${done} ${held}`;
+}
 
 async function confirmDelete(): Promise<void> {
   const ids = pendingDelete.value;
@@ -193,8 +202,10 @@ async function confirmDelete(): Promise<void> {
     toast.error(result.message);
     return;
   }
-  detail.value = null;
-  toast.success(result.value === 1 ? 'Fichier supprimé.' : `${result.value} fichiers supprimés.`);
+  if (result.value.deleted > 0) detail.value = null;
+  const message = deleteSummary(result.value);
+  if (result.value.kept === 0) toast.success(message);
+  else toast.error(message);
   await reload();
 }
 

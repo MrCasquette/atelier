@@ -146,11 +146,12 @@ export function useMedia() {
     }
   }
 
-  async function removeMany(ids: string[]): Promise<Result<number>> {
+  /** Supprime ce qui est libre ; ce qu'une page affiche est gardé, et compté à part. */
+  async function removeMany(ids: string[]): Promise<Result<{ deleted: number; kept: number }>> {
     try {
       const { data, error } = await api.media.batch.delete({ ids });
       if (error) return { ok: false, message: errorMessage(error, 'Les fichiers n’ont pas pu être supprimés. Réessayez.') };
-      return { ok: true, value: data.count };
+      return { ok: true, value: { deleted: data.count, kept: data.inUse.length } };
     } catch {
       return { ok: false, message: UNREACHABLE };
     }
