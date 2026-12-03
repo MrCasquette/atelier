@@ -6,6 +6,7 @@ import {
   LEGAL_FIELDS,
   type LegalField,
   SITE_FIELDS,
+  siteHref,
   snapshotOfIdentity,
   toIdentityBody,
   validateIdentity,
@@ -147,5 +148,19 @@ describe('validateIdentity', () => {
     draft.site.name = 'Atelier';
     draft.hasLegal = true;
     expect(validateIdentity(draft)).toEqual({});
+  });
+});
+
+describe('siteHref', () => {
+  test('garde une adresse http ou https', () => {
+    expect(siteHref('https://atelier.example')).toBe('https://atelier.example');
+    expect(siteHref('http://localhost:4321')).toBe('http://localhost:4321');
+  });
+
+  test('refuse ce qui ne serait pas un lien sûr', () => {
+    expect(siteHref('javascript:alert(1)')).toBeNull();
+    expect(siteHref('atelier.example')).toBeNull();
+    expect(siteHref('')).toBeNull();
+    expect(siteHref(null)).toBeNull();
   });
 });

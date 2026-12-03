@@ -145,3 +145,17 @@ export function toIdentityBody(draft: IdentityDraft): IdentityBody {
 
 /** Sert à savoir si le formulaire a bougé depuis le dernier état connu du serveur. */
 export const snapshotOfIdentity = (draft: IdentityDraft): string => JSON.stringify(draft);
+
+/**
+ * L'adresse du site si elle peut devenir un lien : `http` ou `https` seulement. Le serveur ne valide
+ * pas sa forme, et une valeur comme `javascript:…` exécuterait du script au clic.
+ */
+export function siteHref(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    const { protocol } = new URL(url);
+    return protocol === 'http:' || protocol === 'https:' ? url : null;
+  } catch {
+    return null;
+  }
+}
