@@ -56,6 +56,14 @@ aucune faute nouvelle n'entre au socle, donc aucun contrat publié ne bouge.
 lesquels désignent une image, sans relire aucun fichier : c'est ce qu'un produit fournit à
 `@repo/pages` pour contrôler les champs image, et ce qu'il vérifie pour le logo du site.
 
+## Ce qu'une suppression refuse
+
+Un média qu'une page affiche ne se supprime pas : `DELETE /media/:id` répond `in_use` (409), et la
+suppression par lot garde ces médias, supprime le reste et les rend dans `inUse`. Le paquet ne
+connaît pas les pages : le produit fournit `usedByPages` à `MediaDeps` — Prisme y branche
+`imagesInUse` de `@repo/pages`. Le logo du site n'en fait pas partie : sa clé étrangère le vide à la
+suppression, tant que son rôle n'est pas tranché.
+
 **Échoppe n'est pas encore sur ce code.** Elle a le sien, qui accepte tout type : y adopter ce paquet
 suppose de décider ce qu'elle admet — ses factures sont aujourd'hui des médias, ce que l'ADR-0056
 laisse ouvert — et c'est un chantier à part. Voir le backlog de Prisme.

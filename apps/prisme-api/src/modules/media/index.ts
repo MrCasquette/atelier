@@ -1,6 +1,7 @@
 import { faults } from '@prisme/core';
 import { assetRoutes, mediaRoutes } from '@repo/assets/http';
 import { createMediaStore } from '@repo/assets/service';
+import { imagesInUse } from '@repo/pages';
 import { join } from 'node:path';
 import { Elysia } from 'elysia';
 import { errorResponseSchema } from '../../lib/fault-schema';
@@ -34,6 +35,9 @@ const deps = {
       : { allowed: false as const, fault: faults.permissionDenied(action, 'media') };
   },
   audit: (event: Parameters<typeof logAudit>[0]) => void logAudit(event),
+  // Les champs image des blocs. Le logo du site n'y est pas : sa clé étrangère le vide à la
+  // suppression, tant que son rôle n'est pas tranché.
+  usedByPages: imagesInUse,
 };
 
 export const mediaModuleRoutes = new Elysia()

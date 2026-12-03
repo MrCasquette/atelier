@@ -41,6 +41,7 @@ export type MediaAction = 'read' | 'create' | 'update' | 'delete';
 /** Les fautes que ces routes émettent, et rien de plus. Structurel : voir `PageAdminFaults`. */
 export type MediaFaults<F> = {
   notFound(resource: 'media' | 'folder' | 'file'): F;
+  inUse(resource: 'media', usedBy: 'page'): F;
   validationFailed(details: ValidationIssue[]): F;
 };
 
@@ -73,6 +74,11 @@ export type MediaDeps<F> = {
   readonly audit: (event: MediaAuditEvent) => void;
   /** La médiathèque du produit : son dossier, sa limite de taille. */
   readonly store: MediaStore;
+  /**
+   * Rend, parmi les médias donnés, ceux qu'une page emploie — ceux-là ne se suppriment pas. Fournie
+   * par le produit : le paquet ne connaît pas les pages.
+   */
+  readonly usedByPages: (ids: readonly string[]) => Promise<ReadonlySet<string>>;
 };
 
 // ── Schémas ───────────────────────────────────────────────────────────────────────────────────
@@ -138,7 +144,12 @@ const batchMoveBody = t.Object({
 const batchDeleteBody = t.Object({ ids: t.Array(t.String({ format: 'uuid' })) });
 
 const batchMoveResult = t.Object({ moved: t.Array(t.String()), count: t.Number() });
-const batchDeleteResult = t.Object({ deleted: t.Array(t.String()), count: t.Number() });
+const batchDeleteResult = t.Object({
+  deleted: t.Array(t.String()),
+  count: t.Number(),
+  /** Les médias qu'une page emploie : gardés, le reste du lot est supprimé quand même. */
+  inUse: t.Array(t.String()),
+});
 
 /**
  * La médiathèque côté administration : l'arborescence et les fichiers, sous `/media`. Surface
@@ -152,6 +163,7 @@ export function mediaRoutes<F extends { code: string }>({
   authorize,
   audit,
   store,
+  usedByPages,
 }: MediaDeps<F>) {
   return (
     new Elysia({ name: 'media-admin', prefix: '/media', detail: { tags: ['Media'] } })
@@ -314,8 +326,9 @@ export function mediaRoutes<F extends { code: string }>({
       .delete(
         '/batch',
         async ({ body }) => {
-          const deleted = await store.removeBatch(body.ids);
-          return { deleted, count: deleted.length };
+          const used = await usedByPages(body.ids);
+          const deleted = await store.removeBatch(body.ids.filter((id) => !used.has(id)));
+          return { deleted, count: deleted.length, inUse: [...used] };
         },
         { permission: 'delete', body: batchDeleteBody, response: withAuthErrors({ 200: batchDeleteResult }) },
       )
@@ -323,6 +336,11 @@ export function mediaRoutes<F extends { code: string }>({
       .delete(
         '/:id',
         async ({ params, status, actorId, request, server }) => {
+          // Refus simple : retirer le média de la page d'abord. Le remplacer partout où il sert est
+          // un autre outil, à venir.
+          if ((await usedByPages([params.id])).size > 0) {
+            return status(409, faultBody(faults.inUse('media', 'page')));
+          }
           const deleted = await store.remove(params.id);
           if (!deleted) return status(404, faultBody(faults.notFound('media')));
 
@@ -336,7 +354,11 @@ export function mediaRoutes<F extends { code: string }>({
           });
           return { success: true as const };
         },
-        { permission: 'delete', params: uuidParam, response: withCrudErrors({ 200: successSchema }) },
+        {
+          permission: 'delete',
+          params: uuidParam,
+          response: withCrudErrors({ 200: successSchema, 409: 'ErrorResponse' }),
+        },
       )
   );
 }
