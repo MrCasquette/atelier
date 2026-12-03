@@ -35,7 +35,10 @@ Les tranches 1 (socle) et 2 (médias) sont faites. Avant la tranche 3, dans cet 
    - brancher chez Échoppe la vérification des liens — fait le 2026-12-03.
      **Pas** l'adoption de la médiathèque commune par Échoppe : elle demande de décider ce qu'Échoppe
      admet (ses factures sont des médias), elle reste après Prisme ;
-   - la page d'accueil de l'administration, aujourd'hui une page d'attente.
+   - la page d'accueil de l'administration — faite le 2026-12-03 : salutation, adresse du site (ou
+     « à remplir »), et le compte des pages, des médias, des blocs et des composants réutilisables,
+     chacun menant à son écran (`GET /dashboard`). Les autres cartes viendront, dont le
+     référencement une fois retravaillé côté pages.
 3. **Trancher Storybook ou Histoire**, renseignement fait : l'activité d'Histoire n'avait pas été
    vérifiée, seulement supposée. Critères : maintenance réelle en 2026, Vue 3 et Vite, accessibilité
    (axe), la matrice des six thèmes, et le statut `mvp/fait/atelier` qui reste dans le composant
@@ -208,7 +211,8 @@ Les tranches 1 (socle) et 2 (médias) sont faites. Avant la tranche 3, dans cet 
 - [ ] 🟠 **Créer le client Prisme** après stabilisation du contrat HTTP et trancher son scope npm.
 - [ ] 🟠 **Définir le cycle de déploiement config-as-code** : `check`, `push`, sauvegarde, concurrence,
   reprise après échec et compatibilité entre code et schéma.
-- [ ] 🟡 **Lire le site de YAMA CMS** (demandé le 2026-12-02). Ce qu'on y cherche reste à préciser.
+- [ ] 🟡 **Lire le site de YAMA CMS** (demandé le 2026-12-02) en entier, comme source d'inspiration :
+  sa vision d'architecture surtout. Après le dessin de l'accueil (précisé le 2026-12-03).
 - [ ] 🟡 **Documenter un parcours développeur complet** : déclaration, vérification, push, édition et
   lecture depuis un front personnalisé.
 

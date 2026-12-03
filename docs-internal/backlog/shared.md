@@ -292,6 +292,11 @@ circonstancielle plutôt que sur une garde.
   l'administrateur — liens, pixels de traçage, mise en page usurpée. Les clients mail bloquent les
   scripts, donc pas de XSS : le risque réel est un hameçonnage qui paraît émis par la boutique
   elle-même. Vérifier au passage les autres gabarits, qui interpolent selon le même motif.
+- [ ] 🟡 **Valider la forme de l'adresse du site** (`packages/identity/src/http.ts`, champ `url`).
+  N'importe quelle chaîne est acceptée, `javascript:…` compris. L'accueil de Prisme n'en fait un lien
+  que si elle est en `http(s)` (`siteHref`, relevé le 2026-12-03) ; un front qui l'afficherait sans
+  ce filtre exécuterait du script au clic. La valider à l'écriture change le contrat des deux
+  produits.
 - [ ] 🟠 **Fermer les deux oracles d'énumération de `authenticate`**
   (`packages/auth/src/service.ts:162-167`). Deux problèmes distincts :
   - **Explicite** — `account-disabled` est rendu **avant** la vérification du mot de passe : on
