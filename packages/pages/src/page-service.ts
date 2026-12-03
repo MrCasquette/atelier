@@ -1,4 +1,4 @@
-import { and, asc, db, eq, ne } from '@repo/db';
+import { and, asc, count, db, eq, ne } from '@repo/db';
 import type { ValidationIssue } from '@repo/shared';
 import { collectLinks, type FieldLink } from '@repo/fields';
 import { loadRegistry, validateSectionData } from './definition-service';
@@ -85,6 +85,12 @@ export async function findPublishedPageBySlug(slug: string) {
 
 export function listPages() {
   return db.select().from(page).orderBy(asc(page.title));
+}
+
+/** Le nombre de pages, brouillons compris — ce que résume l'accueil de l'administration. */
+export async function countPages(): Promise<number> {
+  const [row] = await db.select({ total: count(page.id) }).from(page);
+  return row?.total ?? 0;
 }
 
 export async function findPage(id: string) {

@@ -5,6 +5,7 @@ import { errorHandler } from './error-handler';
 import { models } from './model';
 import { apiKeyRoutes } from './modules/api-key';
 import { authAdminRoutes } from './modules/auth/admin';
+import { dashboardRoutes } from './modules/dashboard';
 import { definitionRoutes } from './modules/content/definition';
 import { pageAdminRoutes } from './modules/content/page/admin';
 import { pagePublicRoutesOfPrisme } from './modules/content/page/public';
@@ -52,6 +53,7 @@ export const app = new Elysia()
           { name: 'Identity', description: 'Identité du site et entité légale' },
           { name: 'Media', description: 'Médiathèque : fichiers et dossiers' },
           { name: 'Assets', description: 'Livraison publique des fichiers' },
+          { name: 'Dashboard', description: 'Accueil de l’administration : le site en un coup d’œil' },
         ],
       },
     }),
@@ -69,6 +71,7 @@ export const app = new Elysia()
   .use(pagePublicRoutesOfPrisme)
   .use(identityRoutes)
   .use(mediaModuleRoutes)
-  .use(referenceRoutes);
+  .use(referenceRoutes)
+  .use(dashboardRoutes);
 
 export type App = typeof app;

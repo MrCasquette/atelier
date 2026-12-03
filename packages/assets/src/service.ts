@@ -293,6 +293,12 @@ export async function imageIdsAmong(ids: readonly string[]): Promise<ReadonlySet
   return new Set(rows.map((row) => row.id));
 }
 
+/** Le nombre de fichiers de la médiathèque, tous dossiers confondus. */
+export async function countMedia(): Promise<number> {
+  const [row] = await db.select({ total: count(media.id) }).from(media);
+  return row?.total ?? 0;
+}
+
 // ============================================
 // ARBORESCENCE
 // ============================================

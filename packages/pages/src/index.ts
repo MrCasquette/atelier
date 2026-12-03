@@ -15,6 +15,7 @@ export {
 } from './definition-service';
 export { interpolate, interpolateSections, type ResolvedSection } from './interpolation';
 export {
+  countPages,
   type CreatePageOutcome,
   createPage,
   type DeletePageOutcome,
