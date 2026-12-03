@@ -54,6 +54,7 @@ export type PageAdminAction = 'read' | 'create' | 'update' | 'delete';
 export type PageAdminFaults<F> = {
   notFound(resource: 'page' | 'section'): F;
   alreadyExists(resource: 'page', field: string): F;
+  inUse(resource: 'page', usedBy: 'page'): F;
   validationFailed(details: ValidationIssue[]): F;
 };
 
@@ -268,12 +269,24 @@ export function pageAdminRoutes<F extends { code: string }>({
       .delete(
         '/pages/:id',
         async ({ params, status }) => {
-          const deleted = await deletePage(params.id);
-          if (!deleted) return status(404, faultBody(faults.notFound('page')));
+          const result = await deletePage(params.id);
 
-          return { success: true };
+          switch (result.outcome) {
+            case 'not-found':
+              return status(404, faultBody(faults.notFound('page')));
+            case 'in-use':
+              // Refus simple : retirer le lien d'abord. Remplacer la page partout où elle sert est
+              // un autre outil, à venir.
+              return status(409, faultBody(faults.inUse('page', 'page')));
+            case 'deleted':
+              return { success: true };
+          }
         },
-        { permission: 'delete', params: uuidParam, response: withCrudErrors({ 200: successSchema }) },
+        {
+          permission: 'delete',
+          params: uuidParam,
+          response: withCrudErrors({ 200: successSchema, 409: 'ErrorResponse' }),
+        },
       )
   );
 }

@@ -1,7 +1,8 @@
-import { and, asc, db, eq } from '@repo/db';
+import { and, asc, db, eq, ne } from '@repo/db';
 import type { ValidationIssue } from '@repo/shared';
 import { collectLinks, type FieldLink } from '@repo/fields';
 import { loadRegistry, validateSectionData } from './definition-service';
+import { PAGE_TARGET } from './reference';
 import { page, section } from './schema';
 
 // Logique du page builder — lecture front et administration —, sans rien savoir du transport.
@@ -239,10 +240,55 @@ export async function replaceSections(
   return { outcome: 'replaced', sections: await loadSections(pageId) };
 }
 
-export async function deletePage(id: string): Promise<boolean> {
+export type DeletePageOutcome =
+  | { outcome: 'deleted' }
+  | { outcome: 'not-found' }
+  /** Un bloc d'une autre page la désigne : la supprimer laisserait ce lien orphelin. */
+  | { outcome: 'in-use' };
+
+export async function deletePage(id: string): Promise<DeletePageOutcome> {
   const [existing] = await db.select({ id: page.id }).from(page).where(eq(page.id, id));
-  if (!existing) return false;
+  if (!existing) return { outcome: 'not-found' };
+
+  // Ses propres liens vers elle-même partent avec elle : ils ne la retiennent pas.
+  const links = await sectionLinks(id);
+  if (links.some((link) => link.kind === 'ref' && link.to === PAGE_TARGET && link.id === id)) {
+    return { outcome: 'in-use' };
+  }
 
   await db.delete(page).where(eq(page.id, id)); // sections supprimées en cascade
-  return true;
+  return { outcome: 'deleted' };
+}
+
+// ============================================
+// USAGES
+// ============================================
+
+/**
+ * Les liens que portent les blocs de toutes les pages, sauf ceux de `exceptPage`.
+ *
+ * Parcours en code, pas requête sur le JSON : un lien vit à toute profondeur (composant, liste,
+ * répéteur), et seule la définition du bloc dit où — la requête devrait recopier la grammaire des
+ * champs. À l'échelle d'un site, la table des sections se lit en entier.
+ */
+async function sectionLinks(exceptPage?: string): Promise<FieldLink[]> {
+  const { components, sections } = await loadRegistry();
+  const rows = await db
+    .select({ type: section.type, data: section.data })
+    .from(section)
+    .where(exceptPage ? ne(section.page, exceptPage) : undefined);
+
+  return rows.flatMap((row) => collectLinks(sections[row.type]?.fields ?? [], components, row.data));
+}
+
+/**
+ * Rend, parmi les identifiants donnés, ceux qu'un champ image d'un bloc emploie. Le produit la
+ * fournit à sa médiathèque, qui ne connaît pas les pages, pour refuser d'y supprimer ce qui sert.
+ */
+export async function imagesInUse(ids: readonly string[]): Promise<ReadonlySet<string>> {
+  if (ids.length === 0) return new Set();
+  const wanted = new Set(ids);
+  const links = await sectionLinks();
+
+  return new Set(links.filter((link) => link.kind === 'image' && wanted.has(link.id)).map((link) => link.id));
 }

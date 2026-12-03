@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
-import { db, eq } from '@repo/db';
+import { db, inArray } from '@repo/db';
 import { invalidateRegistryCache, page, syncRegistry } from '@repo/pages';
 import { createAdminSession, ensureCategory, migrate, record, req, requireDisposableDb } from './harness';
 
@@ -12,6 +12,7 @@ import { createAdminSession, ensureCategory, migrate, record, req, requireDispos
 requireDisposableDb();
 
 const SLUG = `liens-${crypto.randomUUID().slice(0, 8)}`;
+const TARGET_SLUG = `${SLUG}-cible`;
 const UNKNOWN = '00000000-0000-4000-8000-0000000000ff';
 
 let adminCookie = '';
@@ -39,10 +40,16 @@ beforeAll(async () => {
       version: 1,
       components: {},
       sections: {
-        vitrine: { name: 'vitrine', fields: [{ name: 'rayon', kind: 'ref', to: 'category' }] },
+        vitrine: {
+          name: 'vitrine',
+          fields: [
+            { name: 'rayon', kind: 'ref', to: 'category' },
+            { name: 'suite', kind: 'ref', to: 'page' },
+          ],
+        },
       },
     },
-    ['category'],
+    ['category', 'page'],
   );
   if (pushed.outcome !== 'synced') throw new Error(`registre refusé : ${pushed.outcome}`);
   invalidateRegistryCache();
@@ -53,7 +60,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await db.delete(page).where(eq(page.slug, SLUG));
+  await db.delete(page).where(inArray(page.slug, [SLUG, TARGET_SLUG]));
 });
 
 describe('un champ lien de bloc', () => {
@@ -64,5 +71,21 @@ describe('un champ lien de bloc', () => {
   it('refuse une entité inconnue, au chemin du champ', async () => {
     const details = await refusedPaths(await putSections({ rayon: UNKNOWN }));
     expect(details).toEqual([{ path: '/0/rayon', reason: 'not_allowed' }]);
+  });
+});
+
+// La route de suppression est celle de `@repo/pages` : le refus vaut chez Échoppe comme chez Prisme.
+describe('une page vers laquelle une autre renvoie', () => {
+  it('ne se supprime pas tant que le lien reste', async () => {
+    const [target] = await db.insert(page).values({ slug: TARGET_SLUG, title: 'Cible' }).returning();
+    if (!target) throw new Error('page non créée');
+    expect((await putSections({ suite: target.id })).status).toBe(200);
+
+    const refused = await req('DELETE', `/content/pages/${target.id}`, { cookie: adminCookie });
+    expect(refused.status).toBe(409);
+    expect(record(await refused.json()).fault).toEqual({ code: 'in_use', resource: 'page', usedBy: 'page' });
+
+    expect((await putSections({})).status).toBe(200);
+    expect((await req('DELETE', `/content/pages/${target.id}`, { cookie: adminCookie })).status).toBe(200);
   });
 });

@@ -51,6 +51,13 @@ de leur cible (`knownReferences`, une requête par cible). Les autres sont refus
 chemin du champ. Sans ces fonctions, seule la forme de l'identifiant est contrôlée : c'est le cas
 des champs image chez Échoppe, pour l'instant — elle fournit `knownReferences`, pas `knownImages`.
 
+**Ce que les blocs emploient ne se supprime pas.** Une page vers laquelle un bloc d'une **autre** page
+renvoie est refusée en `in_use` (409) — ses liens vers elle-même ne la retiennent pas. `imagesInUse`
+dit, parmi des médias, ceux qu'un champ image emploie : le produit la fournit à sa médiathèque. Les
+deux parcourent les sections avec `collectLinks`, toutes pages confondues, plutôt que d'interroger le
+JSON : un lien vit à toute profondeur, et seule la définition du bloc dit où. Les menus et les champs
+lien des entités ne sont pas comptés.
+
 ## Un point d'implémentation
 
 **Le registre stocké est revalidé au chargement.** Frontière interne assumée : le stockage est censé

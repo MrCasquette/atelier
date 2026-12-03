@@ -9,6 +9,9 @@ import { page } from './schema';
 // d'effet de bord à l'import, et c'est le produit qui décide de ce que son registre contient. Les
 // deux produits appellent `pageReferenceTarget()` ; aucun ne réécrit les requêtes.
 
+/** Le nom sous lequel la page s'inscrit comme cible — celui que déclare un champ `ref` vers elle. */
+export const PAGE_TARGET = 'page';
+
 export type PageReferenceOptions = {
   /**
    * Où le front sert ses pages. Le schéma d'URL appartient au produit, pas au paquet — d'où le
@@ -20,7 +23,7 @@ export type PageReferenceOptions = {
 
 export function pageReferenceTarget(options: PageReferenceOptions = {}): ReferenceTarget {
   return {
-    name: 'page',
+    name: PAGE_TARGET,
     label: options.label ?? 'Page',
     link: { mode: 'route', route: options.route ?? '/:slug' },
     // Déclaré ici pour la même raison que le reste du descripteur : la table vit dans ce paquet.

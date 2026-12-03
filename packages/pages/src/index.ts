@@ -17,8 +17,10 @@ export { interpolate, interpolateSections, type ResolvedSection } from './interp
 export {
   type CreatePageOutcome,
   createPage,
+  type DeletePageOutcome,
   deletePage,
   findPage,
+  imagesInUse,
   findPublishedPageBySlug,
   listPages,
   listPublishedPages,
