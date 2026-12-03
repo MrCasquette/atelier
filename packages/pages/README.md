@@ -49,7 +49,7 @@ identifiants placés dans ces champs (`collectLinks`, de `@repo/fields`) ; le pr
 désignent une image de sa médiathèque (`knownImages`, une requête) et lesquels une entité existante
 de leur cible (`knownReferences`, une requête par cible). Les autres sont refusés en `not_allowed`, au
 chemin du champ. Sans ces fonctions, seule la forme de l'identifiant est contrôlée : c'est le cas
-d'Échoppe, pour l'instant.
+des champs image chez Échoppe, pour l'instant — elle fournit `knownReferences`, pas `knownImages`.
 
 ## Un point d'implémentation
 

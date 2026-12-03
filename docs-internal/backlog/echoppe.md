@@ -32,11 +32,11 @@ leurs [backlogs dédiés](../../BACKLOG.md) ; ce qui vient après la V1 vit dans
   admet** — ses factures sont des médias, ce que l'[ADR-0056](../decisions/ADR-0056-racine-de-donnees.md)
   laisse ouvert → [conservation des factures](../backlog/conservation-factures.md) — et que
   `order/admin.ts` cesse d'importer le dossier d'envoi.
-- [ ] 🟡 **Les champs image et lien des pages ne sont contrôlés que dans leur forme.** Prisme vérifie
-  qu'ils désignent une image de la médiathèque ou une entité existante ; Échoppe ne fournit pas encore
-  `knownImages` ni `knownReferences` à `@repo/pages` ([README](../../packages/pages/README.md)).
-  `knownReferences` se branche tout de suite (`existingIds` de `@repo/references`) ; `knownImages`
-  avec l'adoption de `@repo/assets`, puisque la fonction en vient. Prisme d'abord, Échoppe ensuite (décidé le 2026-12-02).
+- [ ] 🟡 **Les champs image des pages ne sont contrôlés que dans leur forme.** Prisme vérifie
+  qu'ils désignent une image de la médiathèque ; Échoppe ne fournit pas encore `knownImages` à
+  `@repo/pages` ([README](../../packages/pages/README.md)). Il se branche avec l'adoption de
+  `@repo/assets`, puisque la fonction en vient. Prisme d'abord, Échoppe ensuite (décidé le 2026-12-02).
+  Les champs lien, eux, sont vérifiés chez Échoppe aussi (`knownReferences`, 2026-12-03).
 - Timing du login → consolidé dans le [backlog socle](./shared.md) § Sécurité, avec l'oracle
   explicite du même code : `authenticate` vit dans `@repo/auth`, et les deux se corrigent ensemble.
 - [ ] 🔴 **La garde anti-survente ne couvre qu'un chemin.** `order/admin.ts` décrémente sans

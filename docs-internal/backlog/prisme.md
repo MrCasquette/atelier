@@ -31,7 +31,7 @@ Les tranches 1 (socle) et 2 (médias) sont faites. Avant la tranche 3, dans cet 
    - le rendu des directives du texte enrichi (dessin de l'aperçu, directives du noyau sans rendu ;
      la piste « composants au cas par cas » touche la prose partagée avec Échoppe) ;
    - supprimer un média ou une page sans vérifier qu'une autre page s'en sert ;
-   - brancher chez Échoppe la vérification des liens (`knownReferences`, la fonction existe).
+   - brancher chez Échoppe la vérification des liens — fait le 2026-12-03.
      **Pas** l'adoption de la médiathèque commune par Échoppe : elle demande de décider ce qu'Échoppe
      admet (ses factures sont des médias), elle reste après Prisme ;
    - la page d'accueil de l'administration, aujourd'hui une page d'attente.
