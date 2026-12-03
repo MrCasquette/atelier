@@ -30,7 +30,8 @@ Les tranches 1 (socle) et 2 (médias) sont faites. Avant la tranche 3, dans cet 
 2. **Fignoler les restes des tranches 1 et 2** :
    - le rendu des directives du texte enrichi (dessin de l'aperçu, directives du noyau sans rendu ;
      la piste « composants au cas par cas » touche la prose partagée avec Échoppe) ;
-   - supprimer un média ou une page sans vérifier qu'une autre page s'en sert ;
+   - refuser de supprimer un média ou une page qu'une autre page emploie — fait le 2026-12-03,
+     l'outil de remplacement est au backlog ;
    - brancher chez Échoppe la vérification des liens — fait le 2026-12-03.
      **Pas** l'adoption de la médiathèque commune par Échoppe : elle demande de décider ce qu'Échoppe
      admet (ses factures sont des médias), elle reste après Prisme ;
@@ -147,8 +148,17 @@ Les tranches 1 (socle) et 2 (médias) sont faites. Avant la tranche 3, dans cet 
   cible : `page`. **L'éditeur du champ est fait** : on cherche la page, on la choisit, et un lien
   dont la cible a été supprimée est signalé. Tous les types de champ des blocs s'éditent désormais. **Le serveur vérifie qu'un champ lien
   désigne une entité existante de sa cible**, comme pour les images.
-  **Une suppression ne vérifie pas encore qu'une page ou le logo référence le média** : l'identifiant
-  resterait en place sans fichier derrière.
+  **Ce qu'un bloc emploie ne se supprime pas** (2026-12-03) : un média qu'une page affiche, une page
+  vers laquelle une autre renvoie — refus `in_use`, et la suppression par lot garde ces médias en
+  supprimant le reste. Le logo n'est pas compté : sa clé étrangère le vide, tant que son rôle n'est
+  pas tranché.
+- [ ] 🟠 **Remplacer un média ou une page partout où il sert.** Le refus de suppression est simple :
+  il ne dit pas quelles pages emploient l'élément, et la seule issue est de le retirer à la main. Il
+  faut un outil actionnable depuis le refus : la liste des pages et des champs concernés, le choix d'un
+  remplaçant (ou du vide, si le champ l'admet), puis la suppression. La faute `in_use` ne porte pas
+  la liste aujourd'hui : l'y ajouter change le contrat des deux produits. Restent hors du compte des
+  usages : les menus et les champs lien des entités (dont la clé `restrict` d'un champ obligatoire
+  ferait échouer la suppression d'une page en erreur serveur, plutôt qu'en refus nommé).
 - [ ] 🔴 **Prisme complet, administration comprise** (décidé le 2026-12-01). Pas de version « API
   seule » : l'interface d'administration commence dès la première tranche, parce qu'elle rend les
   défauts de l'API visibles. Ce qui sert aux deux produits passe dans un paquet commun, jamais
