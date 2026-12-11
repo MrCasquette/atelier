@@ -18,8 +18,13 @@ function bail(message: string): never {
   process.exit(1);
 }
 
-/** Contenu du .env généré : front + backend (compose), clé de chiffrement incluse. */
-function buildEnv(projectName: string, apiUrl: string, encryptionKey: string): string {
+/** Contenu du .env généré : front + backend (compose), clé de chiffrement et mot de passe de base inclus. */
+function buildEnv(
+  projectName: string,
+  apiUrl: string,
+  encryptionKey: string,
+  postgresPassword: string,
+): string {
   return `# ─── Docker Compose ─────────────────────────────────────────────────────
 # Préfixe des conteneurs/réseau/volumes (noms propres, sans suffixe « -1 »).
 COMPOSE_PROJECT_NAME=${projectName}
@@ -40,7 +45,8 @@ ECHOPPE_VERSION=latest
 
 # ─── Base de données ────────────────────────────────────────────────────
 POSTGRES_USER=echoppe
-POSTGRES_PASSWORD=echoppe
+# Mot de passe de la base — généré automatiquement, propre à cette boutique.
+POSTGRES_PASSWORD=${postgresPassword}
 POSTGRES_DB=echoppe
 
 # ─── Port exposé sur l'hôte ────────────────────────────────────────────
@@ -129,7 +135,12 @@ async function scaffold(projectName: string, apiUrl: string, targetDir: string):
   await writeFile(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
 
   const encryptionKey = randomBytes(32).toString('base64');
-  await writeFile(join(targetDir, '.env'), buildEnv(projectName, apiUrl, encryptionKey));
+  // Hexadécimal : il entre tel quel dans le DATABASE_URL du compose, sans échappement d'URL.
+  const postgresPassword = randomBytes(24).toString('hex');
+  await writeFile(
+    join(targetDir, '.env'),
+    buildEnv(projectName, apiUrl, encryptionKey, postgresPassword),
+  );
   await adoptPackageManager(join(targetDir, 'README.md'), detectPackageManager());
 }
 

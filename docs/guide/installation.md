@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: echoppe
-      POSTGRES_PASSWORD: echoppe
+      POSTGRES_PASSWORD: votre-mot-de-passe-ici  # Générer avec: openssl rand -hex 24
       POSTGRES_DB: echoppe
     volumes:
       - echoppe-data:/var/lib/postgresql/data
@@ -49,7 +49,7 @@ services:
     image: ghcr.io/mrcasquette/echoppe-api:latest
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://echoppe:echoppe@db:5432/echoppe
+      DATABASE_URL: postgresql://echoppe:votre-mot-de-passe-ici@db:5432/echoppe  # le même
       ADMIN_URL: http://localhost:8100/-/admin
       # Proxys devant l'API : 0 en accès direct, 1 derrière Caddy, Traefik ou nginx.
       # Mal réglé derrière un proxy, tous les visiteurs partagent les mêmes limites d'essais.
@@ -72,13 +72,12 @@ volumes:
   echoppe-uploads:
 ```
 
-### 2. Renseignez la clé de chiffrement
+### 2. Renseignez les secrets
 
-Dans la section `api.environment` :
-
-| Variable | Description | Exemple |
-|----------|-------------|---------|
-| `ENCRYPTION_KEY` | Clé de chiffrement AES-256 | Voir ci-dessous |
+| Variable | Où | Description |
+|----------|----|-------------|
+| `POSTGRES_PASSWORD` | `db.environment`, et dans le `DATABASE_URL` de l'API | Mot de passe de la base, le même aux deux endroits : `openssl rand -hex 24` |
+| `ENCRYPTION_KEY` | `api.environment` | Clé de chiffrement AES-256 : voir ci-dessous |
 
 Le compte administrateur, lui, ne se configure pas ici : il se crée après le démarrage (étape 4),
 pour qu'aucun mot de passe ne soit écrit dans un fichier.
